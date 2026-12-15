@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" fill="none">
+  <rect x="1" y="1" width="34" height="34" rx="8.5" fill="#0b1019" stroke="#dfb07a" stroke-opacity="0.38" stroke-width="1"/>
+  <!-- Subtle dance orbit whisper -->
+  <path d="M9.6 10.8A11.4 11.4 0 0 1 26.4 10.8M26.4 25.2A11.4 11.4 0 0 1 9.6 25.2" stroke="#f0ece4" stroke-opacity="0.22" stroke-width="0.9" stroke-linecap="round"/>
+  <!-- Left facet: cool night shadow (Nox) -->
+  <path d="M17.3 5.4C16.5 13.7 13.2 17.1 5.2 18C13.2 18.9 16.5 22.3 17.3 30.6Z" fill="#7cb7e8" fill-opacity="0.18" stroke="#7cb7e8" stroke-width="1.15" stroke-linejoin="round"/>
+  <!-- Right facet: lone warm starlight (Sola) -->
+  <path d="M18.7 5.4C19.5 13.7 22.8 17.1 30.8 18C22.8 18.9 19.5 22.3 18.7 30.6Z" fill="#dfb07a" fill-opacity="0.24" stroke="#dfb07a" stroke-width="1.15" stroke-linejoin="round"/>
+  <!-- Center cutout diamond & luminous core -->
+  <path d="M18 14.2L21.8 18L18 21.8L14.2 18Z" fill="#0b1019"/>
+  <circle cx="18" cy="18" r="1.8" fill="#f0ece4"/>
+</svg>

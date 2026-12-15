@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.."
+
+# Prefer the existing portable Ruby on this Mac; leave system Ruby untouched.
+portable=/opt/homebrew/Library/Homebrew/vendor/portable-ruby/current/bin
+if [[ -x "$portable/ruby" && -x "$portable/bundle" ]]; then
+  export PATH="$portable:$PATH"
+fi
+export BUNDLE_PATH="$PWD/vendor/bundle"
+export LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8
+
+case "${1:-build}" in
+  install) exec bundle install ;;
+  build) exec bundle exec jekyll build ;;
+  serve) exec bundle exec jekyll serve --host 127.0.0.1 ;;
+  *) echo "Usage: bash bin/site {install|build|serve}" >&2; exit 2 ;;
+esac

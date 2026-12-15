@@ -1,0 +1,113 @@
+{%- assign locale = page.locale | default: 'en' -%}
+{%- assign copy = site.data.i18n[locale] -%}
+{%- if locale == 'zh' -%}
+  {%- assign language = 'zh-Hans' -%}
+  {%- assign home_file = 'zh.html' -%}
+  {%- assign cv_file = 'cv-zh.html' -%}
+  {%- assign other_home = 'index.html' -%}
+  {%- assign other_cv = 'cv.html' -%}
+  {%- assign other_code = 'en' -%}
+{%- else -%}
+  {%- assign language = 'en' -%}
+  {%- assign home_file = 'index.html' -%}
+  {%- assign cv_file = 'cv.html' -%}
+  {%- assign other_home = 'zh.html' -%}
+  {%- assign other_cv = 'cv-zh.html' -%}
+  {%- assign other_code = 'zh-Hans' -%}
+{%- endif -%}
+{%- if page.kind == 'cv' -%}
+  {%- assign this_file = cv_file -%}
+  {%- assign other_file = other_cv -%}
+  {%- assign section_prefix = home_file -%}
+  {%- assign description = copy.cv_description -%}
+  {%- capture page_title -%}{{ copy.page_cv }} · {{ copy.name }} · {{ copy.brand_primary }}{%- endcapture -%}
+{%- else -%}
+  {%- assign this_file = home_file -%}
+  {%- assign other_file = other_home -%}
+  {%- assign section_prefix = '' -%}
+  {%- assign description = copy.home_description -%}
+  {%- assign page_title = copy.home_title -%}
+{%- endif -%}
+{%- if this_file == 'index.html' -%}
+  {%- assign canonical_path = '/' -%}
+{%- else -%}
+  {%- assign canonical_path = '/' | append: this_file -%}
+{%- endif -%}
+<!doctype html>
+<html lang="{{ language }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page_title | escape }}</title>
+  <meta name="description" content="{{ description | escape }}">
+  <meta name="theme-color" content="#070a10">
+  {%- if site.url and site.url != '' -%}
+  <link rel="canonical" href="{{ site.url }}{{ canonical_path }}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ page_title | escape }}">
+  <meta property="og:description" content="{{ description | escape }}">
+  <meta property="og:url" content="{{ site.url }}{{ canonical_path }}">
+  <meta property="og:image" content="{{ site.url }}/assets/img/portrait-color.webp">
+  <meta name="twitter:card" content="summary">
+  {%- endif -%}
+  <link rel="alternate" hreflang="{{ other_code }}" href="{{ other_file }}">
+  <link rel="icon" href="assets/img/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/research-site.css">
+  <script defer src="assets/vendor/gsap.min.js"></script>
+  <script defer src="assets/js/language-switch.js"></script>
+  <script defer src="assets/js/site-motion.js"></script>
+</head>
+<body class="research-site {{ page.kind | escape }}-page locale-{{ locale | escape }}">
+  <a class="skip-link" href="#main-content">{{ copy.skip | escape }}</a>
+
+  <header class="site-header" id="site-header">
+    <div class="site-wrap masthead">
+      <a class="masthead-name" href="{{ home_file }}">
+        <img src="assets/img/mark.svg" width="30" height="30" alt="">
+        <span class="masthead-title">{{ copy.brand_primary | escape }}</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="{{ copy.primary_nav | escape }}">
+        <a href="{{ section_prefix }}#about">{{ copy.about | escape }}</a>
+        <a href="{{ section_prefix }}#research">{{ copy.research | escape }}</a>
+        <a href="{{ section_prefix }}#publications">{{ copy.publications | escape }}</a>
+        <a href="{{ section_prefix }}#projects">{{ copy.nav_projects | escape }}</a>
+        <a href="{{ section_prefix }}#after-hours">{{ copy.nav_after_hours | escape }}</a>
+        <a href="{{ cv_file }}"{% if page.kind == 'cv' %} aria-current="page"{% endif %}>{{ copy.cv | escape }}</a>
+        <a href="{{ section_prefix }}#contact">{{ copy.contact | escape }}</a>
+      </nav>
+
+      <nav class="locale-nav" aria-label="{{ copy.language_nav | escape }}">
+        <a class="locale-toggle" href="{{ other_file }}" data-language-target="{{ other_file }}" lang="{{ other_code }}" hreflang="{{ other_code }}" title="{{ copy.language_switch | escape }}">
+          <span class="locale-active">{{ copy.lang_short | escape }}</span>
+          <span class="locale-sep" aria-hidden="true">/</span>
+          <span class="locale-target">{{ copy.lang_other_short | escape }}</span>
+        </a>
+      </nav>
+    </div>
+    <div class="scroll-progress" aria-hidden="true"><span class="scroll-progress-bar"></span></div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    {{ content }}
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-wrap footer-inner">
+      <div class="footer-left">
+        <a class="footer-home" href="{{ home_file }}">
+          <img src="assets/img/mark.svg" width="20" height="20" alt="">
+          <span>{{ copy.brand_primary | escape }}</span>
+        </a>
+        <span class="footer-dot" aria-hidden="true">·</span>
+        <span class="footer-motto" lang="la">{{ copy.brand_motto | escape }}</span>
+      </div>
+      <div class="footer-right">
+        <a href="mailto:{{ site.data.profile.email | escape }}">{{ site.data.profile.email | escape }}</a>
+        <span class="footer-dot" aria-hidden="true">·</span>
+        <a href="{{ site.data.profile.github | escape }}" lang="en" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

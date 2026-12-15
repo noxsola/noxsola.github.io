@@ -1,0 +1,147 @@
+---
+layout: research-site
+---
+{%- assign locale = page.locale -%}
+{%- assign copy = site.data.i18n[locale] -%}
+{%- if locale == 'zh' -%}
+  {%- assign home_file = 'zh.html' -%}
+{%- else -%}
+  {%- assign home_file = 'index.html' -%}
+{%- endif -%}
+
+<article class="cv-shell">
+  <header class="cv-hero" id="overview" data-locale-section>
+    <div class="site-wrap cv-hero-inner">
+      <div class="cv-hero-copy" data-hero-anim>
+        <a class="return-link" href="{{ home_file }}"><span aria-hidden="true">←</span> {{ copy.back_home | escape }}</a>
+        <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span><span>{{ copy.page_cv | escape }}</span></p>
+        <div class="hero-identity">
+          <h1 class="cv-name">{{ copy.name | escape }}</h1>
+          <span class="hero-name-alt" lang="{{ copy.name_alt_lang | escape }}">{{ copy.name_alt | escape }}</span>
+        </div>
+        <p class="cv-lead">{{ copy.cv_lead | escape }}</p>
+        <div class="cv-affiliations">
+          {% include affiliations.html locale=locale %}
+        </div>
+        <div class="cv-contact-strip">
+          <a href="mailto:{{ site.data.profile.email | escape }}">{{ site.data.profile.email | escape }}</a>
+          <button type="button" class="copy-btn" data-copy-email="{{ site.data.profile.email | escape }}" data-label-default="{{ copy.copy_email | escape }}" data-label-copied="{{ copy.copied | escape }}">{{ copy.copy_email | escape }}</button>
+          <span class="footer-dot" aria-hidden="true">·</span>
+          <a href="{{ site.data.profile.github | escape }}" lang="en" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+
+      <figure class="cv-portrait" data-hero-anim>
+        <img src="assets/img/portrait-color.webp" width="360" height="450" alt="{{ copy.portrait_alt | escape }}">
+      </figure>
+    </div>
+  </header>
+
+  <div class="site-wrap cv-sheet">
+    <nav class="cv-index" aria-label="{{ copy.cv_index | escape }}">
+      <p class="section-kicker">{{ copy.cv_index | escape }}</p>
+      <ol>
+        <li><a href="#education"><span>01</span> {{ copy.education | escape }}</a></li>
+        <li><a href="#interests"><span>02</span> {{ copy.interests | escape }}</a></li>
+        <li><a href="#publications"><span>03</span> {{ copy.publications_title | escape }}</a></li>
+        <li><a href="#projects"><span>04</span> {{ copy.experience | escape }}</a></li>
+        <li><a href="#skills"><span>05</span> {{ copy.skills | escape }}</a></li>
+      </ol>
+    </nav>
+
+    <div class="cv-body">
+      <section class="cv-section" id="education" data-locale-section aria-labelledby="cv-education">
+        <h2 id="cv-education">{{ copy.education | escape }}</h2>
+        <dl class="cv-timeline">
+          {% for school in site.data.profile.education %}
+            <div class="cv-entry" data-reveal>
+              <dt>{{ school.period[locale] | escape }}</dt>
+              <dd>
+                <strong>{{ school.institution[locale] | escape }}</strong>
+                <span class="cv-program">{{ school.program[locale] | escape }}</span>
+                {% assign note = copy.education_notes[forloop.index0] %}
+                {% if note %}<p class="cv-note">{{ note | escape }}</p>{% endif %}
+              </dd>
+            </div>
+          {% endfor %}
+        </dl>
+      </section>
+
+      <section class="cv-section" id="interests" data-locale-section aria-labelledby="cv-interests">
+        <h2 id="cv-interests">{{ copy.interests | escape }}</h2>
+        <dl class="cv-list">
+          {% for item in copy.interest_items %}
+            <div class="cv-entry" data-reveal>
+              <dt>{{ item.title | escape }}</dt>
+              <dd>{{ item.text | escape }}</dd>
+            </div>
+          {% endfor %}
+        </dl>
+      </section>
+
+      <section class="cv-section" id="publications" data-locale-section aria-labelledby="cv-pubs">
+        <h2 id="cv-pubs">{{ copy.publications_title | escape }}</h2>
+        <div class="publication-list">
+          {% bibliography %}
+        </div>
+        <div class="ongoing-block cv-ongoing" data-reveal>
+          <p class="ongoing-kicker"><span class="status-dot dot-cool" aria-hidden="true"></span><span>{{ copy.ongoing_title | escape }}</span></p>
+          <div class="ongoing-grid">
+            {% for item in copy.ongoing %}
+              <article class="ongoing-card">
+                <h3>{{ item.title | escape }}</h3>
+                <p>{{ item.text | escape }}</p>
+              </article>
+            {% endfor %}
+          </div>
+        </div>
+      </section>
+
+      <section class="cv-section" id="projects" data-locale-section aria-labelledby="cv-projects">
+        <h2 id="cv-projects">{{ copy.experience | escape }}</h2>
+        <dl class="cv-timeline">
+          <div class="cv-entry" data-reveal>
+            <dt>{{ copy.featured.period | escape }}</dt>
+            <dd>
+              <strong>{{ copy.featured.name | escape }} · {{ copy.featured.title | escape }}</strong>
+              <span class="cv-program">{{ copy.featured.org | escape }}</span>
+              <p class="cv-note">{{ copy.featured.text | escape }}</p>
+            </dd>
+          </div>
+          {% for proj in copy.projects %}
+            <div class="cv-entry" data-reveal>
+              <dt>{{ proj.period | escape }}</dt>
+              <dd>
+                <strong>{{ proj.name | escape }}</strong>
+                <span class="cv-program">{{ proj.org | escape }}</span>
+                <p class="cv-note">{{ proj.text | escape }}</p>
+              </dd>
+            </div>
+          {% endfor %}
+          {% for proj in copy.cv_projects_extra %}
+            <div class="cv-entry" data-reveal>
+              <dt>{{ proj.period | escape }}</dt>
+              <dd>
+                <strong>{{ proj.name | escape }}</strong>
+                <span class="cv-program">{{ proj.org | escape }}</span>
+                <p class="cv-note">{{ proj.text | escape }}</p>
+              </dd>
+            </div>
+          {% endfor %}
+        </dl>
+      </section>
+
+      <section class="cv-section" id="skills" data-locale-section aria-labelledby="cv-skills">
+        <h2 id="cv-skills">{{ copy.skills | escape }}</h2>
+        <dl class="cv-list">
+          {% for item in copy.skill_groups %}
+            <div class="cv-entry" data-reveal>
+              <dt>{{ item.title | escape }}</dt>
+              <dd>{{ item.text | escape }}</dd>
+            </div>
+          {% endfor %}
+        </dl>
+      </section>
+    </div>
+  </div>
+</article>

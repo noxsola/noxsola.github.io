@@ -1,0 +1,538 @@
+---
+layout: research-site
+---
+{%- assign locale = page.locale -%}
+{%- assign copy = site.data.i18n[locale] -%}
+{%- if locale == 'zh' -%}
+  {%- assign cv_file = 'cv-zh.html' -%}
+{%- else -%}
+  {%- assign cv_file = 'cv.html' -%}
+{%- endif -%}
+
+<section class="hero" id="overview" data-locale-section aria-labelledby="hero-title">
+  <div class="hero-canvas-layer" aria-hidden="true">
+    <canvas id="inference-field" data-phases='{{ copy.field_phases | jsonify }}'></canvas>
+    <div class="hero-vignette"></div>
+  </div>
+
+  <div class="site-wrap hero-inner">
+    <div class="hero-main">
+      <p class="eyebrow" data-hero-anim>
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>{{ copy.hero_eyebrow | escape }}</span>
+      </p>
+
+      <div class="hero-identity" data-hero-anim>
+        <h1 id="hero-title" class="hero-name">{{ copy.name | escape }}</h1>
+        <span class="hero-name-alt" lang="{{ copy.name_alt_lang | escape }}">{{ copy.name_alt | escape }}</span>
+      </div>
+
+      <p class="hero-lead" data-hero-anim>{{ copy.hero_lead | escape }}</p>
+      <p class="hero-detail" data-hero-anim>{{ copy.hero_detail | escape }}</p>
+
+      <div class="hero-affiliations" data-hero-anim>
+        {% include affiliations.html locale=locale %}
+      </div>
+
+      <div class="hero-actions" data-hero-anim>
+        <a class="btn btn-primary" href="#publications">
+          <span>{{ copy.hero_cta_papers | escape }}</span>
+          <span class="btn-arrow" aria-hidden="true">↘</span>
+        </a>
+        <a class="btn btn-ghost" href="{{ cv_file }}">
+          <span>{{ copy.hero_cta_cv | escape }}</span>
+          <span class="btn-arrow" aria-hidden="true">↗</span>
+        </a>
+        <div class="live-clock" aria-live="off">
+          <span class="clock-time" data-sz-clock>--:--:--</span>
+          <span class="clock-label">UTC+8 · {{ copy.local_time | escape }}</span>
+        </div>
+      </div>
+    </div>
+
+    <aside class="hero-visual" data-hero-anim>
+      <figure class="portrait-plate">
+        <div class="portrait-frame">
+          <span class="corner tl" aria-hidden="true"></span>
+          <span class="corner tr" aria-hidden="true"></span>
+          <span class="corner bl" aria-hidden="true"></span>
+          <span class="corner br" aria-hidden="true"></span>
+          <img class="portrait-img portrait-color" src="assets/img/portrait-color.webp" width="720" height="900" alt="{{ copy.portrait_alt | escape }}" fetchpriority="high">
+        </div>
+        <figcaption class="portrait-motto" lang="la">{{ copy.brand_motto | escape }}</figcaption>
+      </figure>
+
+      <div class="field-console" role="region" aria-label="{{ copy.field_label | escape }}">
+        <div class="phase-tabs" role="tablist" aria-label="{{ copy.field_label | escape }}">
+          {% for phase in copy.field_phases %}
+            <button type="button" class="phase-tab{% if forloop.first %} is-active{% endif %}" role="tab" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}" data-phase-index="{{ forloop.index0 }}">
+              <span class="phase-num">0{{ forloop.index }}</span>
+              <span class="phase-name">{{ phase | escape }}</span>
+            </button>
+          {% endfor %}
+        </div>
+        <p class="field-note">{{ copy.field_note | escape }}</p>
+      </div>
+    </aside>
+  </div>
+
+  <div class="site-wrap hero-facts-wrap" data-hero-anim>
+    <dl class="hero-facts">
+      {% for fact in copy.hero_facts %}
+        <div class="hero-fact">
+          <dt>{{ fact.label | escape }}</dt>
+          <dd>{{ fact.text | escape }}</dd>
+        </div>
+      {% endfor %}
+    </dl>
+  </div>
+</section>
+
+<section class="band band-about" id="about" data-locale-section aria-labelledby="about-title">
+  <div class="site-wrap section-grid">
+    <div class="section-rail">
+      <span class="section-index">01</span>
+      <span class="section-kicker">{{ copy.about | escape }}</span>
+    </div>
+
+    <div class="section-body">
+      <header class="section-header" data-reveal>
+        <h2 id="about-title">{{ copy.about_title | escape }}</h2>
+      </header>
+
+      <div class="about-layout">
+        <div class="about-prose" data-reveal>
+          {% for para in copy.about_paragraphs %}
+            <p>{{ para | escape }}</p>
+          {% endfor %}
+
+          <dl class="about-facts">
+            {% for item in copy.about_facts %}
+              <div>
+                <dt>{{ item.label | escape }}</dt>
+                <dd>{{ item.text | escape }}</dd>
+              </div>
+            {% endfor %}
+          </dl>
+        </div>
+
+        <div class="route-card" data-reveal>
+          <p class="route-title">{{ copy.path_title | escape }}</p>
+          <ol class="route-list">
+            {% for stop in copy.path %}
+              <li class="route-stop{% if forloop.last %} is-current{% endif %}">
+                <span class="route-year">{{ stop.year | escape }}</span>
+                <span class="route-node" aria-hidden="true"></span>
+                <div class="route-info">
+                  <strong>{{ stop.place | escape }}</strong>
+                  <span class="route-detail">{{ stop.detail | escape }}</span>
+                  <span class="route-where">{{ stop.where | escape }}</span>
+                </div>
+              </li>
+            {% endfor %}
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band band-research" id="research" data-locale-section aria-labelledby="research-title">
+  <div class="site-wrap section-grid">
+    <div class="section-rail">
+      <span class="section-index">02</span>
+      <span class="section-kicker">{{ copy.research | escape }}</span>
+    </div>
+
+    <div class="section-body">
+      <header class="section-header" data-reveal>
+        <h2 id="research-title">{{ copy.research_title | escape }}</h2>
+        <p class="section-intro">{{ copy.research_intro | escape }}</p>
+      </header>
+
+      <div class="stack-workspace" data-stack-workspace>
+        <div class="stack-layers">
+          {% for layer in copy.layers %}
+            <article class="stack-layer{% if forloop.first %} is-active{% endif %}" data-stack-layer="{{ layer.id | escape }}" tabindex="0" data-reveal>
+              <div class="layer-head">
+                <span class="layer-badge">{{ layer.index | escape }}</span>
+                <span class="layer-name">{{ layer.name | escape }}</span>
+              </div>
+              <h3 class="layer-title">{{ layer.title | escape }}</h3>
+              <p class="layer-text">{{ layer.text | escape }}</p>
+              <div class="layer-footer">
+                <ul class="tag-list">
+                  {% for tag in layer.tags %}
+                    <li>{{ tag | escape }}</li>
+                  {% endfor %}
+                </ul>
+                <div class="layer-links">
+                  {% if layer.papers %}
+                    {% for paper in layer.papers %}
+                      <a class="jump-chip" href="#paper-{{ paper.key | escape }}" data-jump-paper="{{ paper.key | escape }}">
+                        <span>{{ paper.label | escape }}</span>
+                        <span aria-hidden="true">↘</span>
+                      </a>
+                    {% endfor %}
+                  {% endif %}
+                  {% if layer.project %}
+                    <a class="jump-chip" href="#project-token-factory">
+                      <span>{{ copy.layer_projects | escape }}: {{ layer.project | escape }}</span>
+                      <span aria-hidden="true">↘</span>
+                    </a>
+                  {% endif %}
+                </div>
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+
+        <aside class="stack-stage" aria-label="{{ copy.stack_label | escape }}" data-reveal>
+          <div class="stack-stage-inner">
+            <div class="stack-diagram" data-active-layer="compute">
+              <svg viewBox="0 0 360 440" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+                <defs>
+                  <linearGradient id="railGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#7cb7e8" stop-opacity="0.7"/>
+                    <stop offset="50%" stop-color="#dfb07a" stop-opacity="0.9"/>
+                    <stop offset="100%" stop-color="#7cb7e8" stop-opacity="0.5"/>
+                  </linearGradient>
+                  <linearGradient id="planeActive" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#dfb07a" stop-opacity="0.26"/>
+                    <stop offset="100%" stop-color="#7cb7e8" stop-opacity="0.14"/>
+                  </linearGradient>
+                </defs>
+
+                <!-- Vertical data spine connecting all 4 stack planes -->
+                <path class="spine-line" d="M180 68 L180 374" stroke="url(#railGrad)" stroke-width="1.2" stroke-dasharray="3 5"/>
+                <circle class="spine-pulse p1" cx="180" cy="96" r="3" fill="#dfb07a"/>
+                <circle class="spine-pulse p2" cx="180" cy="220" r="2.6" fill="#7cb7e8"/>
+
+                <!-- L4 Agents & applications (Top) -->
+                <g class="diag-plane" data-plane="agents" transform="translate(0, 12)">
+                  <polygon class="plane-plate" points="180,20 326,64 180,108 34,64"/>
+                  <g class="plane-glyph">
+                    <circle cx="132" cy="64" r="4.5" stroke="#7cb7e8" stroke-width="1.3"/>
+                    <circle cx="180" cy="48" r="5" stroke="#dfb07a" stroke-width="1.5"/>
+                    <circle cx="228" cy="64" r="4.5" stroke="#7cb7e8" stroke-width="1.3"/>
+                    <circle cx="180" cy="80" r="4" stroke="#f0ece4" stroke-width="1.3"/>
+                    <path d="M137 62 L175 50 M185 50 L223 62 M137 66 L176 79 M223 66 L184 79 M180 53 L180 76" stroke="#c6cdd8" stroke-opacity="0.6" stroke-width="1.1"/>
+                  </g>
+                  <text class="plane-id" x="22" y="28">L4 · {{ copy.layer_names.agents | escape }}</text>
+                </g>
+
+                <!-- L3 Serving -->
+                <g class="diag-plane" data-plane="serving" transform="translate(0, 108)">
+                  <polygon class="plane-plate" points="180,20 326,64 180,108 34,64"/>
+                  <g class="plane-glyph">
+                    <path d="M114 58 L246 58 M126 68 L234 68 M142 78 L218 78" stroke="#7cb7e8" stroke-opacity="0.72" stroke-width="1.3" stroke-linecap="round"/>
+                    <rect x="166" y="47" width="28" height="34" rx="4" stroke="#dfb07a" stroke-width="1.4" fill="#0c111a" fill-opacity="0.85"/>
+                    <circle cx="180" cy="64" r="3.2" fill="#dfb07a"/>
+                  </g>
+                  <text class="plane-id" x="22" y="28">L3 · {{ copy.layer_names.serving | escape }}</text>
+                </g>
+
+                <!-- L2 Decoding -->
+                <g class="diag-plane" data-plane="decoding" transform="translate(0, 204)">
+                  <polygon class="plane-plate" points="180,20 326,64 180,108 34,64"/>
+                  <g class="plane-glyph">
+                    <path d="M122 64 L166 64 L198 50 L236 50 M166 64 L198 64 L236 64 M166 64 L198 78 L228 78" stroke="#7cb7e8" stroke-width="1.4" stroke-linecap="round"/>
+                    <circle cx="122" cy="64" r="3.8" fill="#dfb07a"/>
+                    <circle cx="166" cy="64" r="3.8" fill="#dfb07a"/>
+                    <circle cx="198" cy="50" r="3.8" fill="#dfb07a"/>
+                    <circle cx="236" cy="50" r="3.8" fill="#dfb07a"/>
+                    <circle cx="198" cy="64" r="3" fill="#7cb7e8"/>
+                    <circle cx="198" cy="78" r="2.6" fill="#7b889c"/>
+                  </g>
+                  <text class="plane-id" x="22" y="28">L2 · {{ copy.layer_names.decoding | escape }}</text>
+                </g>
+
+                <!-- L1 Compute (Bottom) -->
+                <g class="diag-plane is-active" data-plane="compute" transform="translate(0, 300)">
+                  <polygon class="plane-plate" points="180,20 326,64 180,108 34,64"/>
+                  <g class="plane-glyph">
+                    <rect x="128" y="54" width="12" height="12" rx="2" fill="#dfb07a" fill-opacity="0.9"/>
+                    <rect x="146" y="54" width="12" height="12" rx="2" fill="#7b889c" fill-opacity="0.24"/>
+                    <rect x="164" y="54" width="12" height="12" rx="2" fill="#dfb07a" fill-opacity="0.9"/>
+                    <rect x="182" y="54" width="12" height="12" rx="2" fill="#7b889c" fill-opacity="0.24"/>
+                    <rect x="200" y="54" width="12" height="12" rx="2" fill="#7cb7e8" fill-opacity="0.9"/>
+                    <rect x="218" y="54" width="12" height="12" rx="2" fill="#dfb07a" fill-opacity="0.78"/>
+                    <rect x="146" y="70" width="68" height="8" rx="2" stroke="#dfb07a" stroke-width="1.3" fill="#dfb07a" fill-opacity="0.2"/>
+                  </g>
+                  <text class="plane-id" x="22" y="28">L1 · {{ copy.layer_names.compute | escape }}</text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="stack-readout" aria-live="polite">
+              {% for layer in copy.layers %}
+                <div class="stack-readout-item{% if forloop.first %} is-active{% endif %}" data-readout="{{ layer.id | escape }}">
+                  <span class="readout-code">{{ layer.index | escape }} · {{ layer.name | escape }}</span>
+                  <strong>{{ layer.title | escape }}</strong>
+                </div>
+              {% endfor %}
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band band-publications" id="publications" data-locale-section aria-labelledby="pub-title">
+  <div class="site-wrap section-grid">
+    <div class="section-rail">
+      <span class="section-index">03</span>
+      <span class="section-kicker">{{ copy.publications | escape }}</span>
+    </div>
+
+    <div class="section-body">
+      <div class="pub-header-row" data-reveal>
+        <header class="section-header">
+          <h2 id="pub-title">{{ copy.publications_title | escape }}</h2>
+          <p class="section-intro">{{ copy.publications_intro | escape }}</p>
+        </header>
+
+        <div class="pub-filters" role="group" aria-label="{{ copy.filter_label | escape }}">
+          <button type="button" class="filter-pill is-active" data-filter="all">{{ copy.filter_all | escape }}</button>
+          <button type="button" class="filter-pill" data-filter="compute">{{ copy.layer_names.compute | escape }}</button>
+          <button type="button" class="filter-pill" data-filter="decoding">{{ copy.layer_names.decoding | escape }}</button>
+          <button type="button" class="filter-pill" data-filter="agents">{{ copy.layer_names.agents | escape }}</button>
+        </div>
+      </div>
+
+      <div class="publication-list" data-pub-list>
+        {% bibliography %}
+      </div>
+
+      <div class="ongoing-block" data-reveal>
+        <p class="ongoing-kicker">
+          <span class="status-dot dot-cool" aria-hidden="true"></span>
+          <span>{{ copy.ongoing_title | escape }}</span>
+        </p>
+        <div class="ongoing-grid">
+          {% for item in copy.ongoing %}
+            <article class="ongoing-card">
+              <h3>{{ item.title | escape }}</h3>
+              <p>{{ item.text | escape }}</p>
+            </article>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band band-projects" id="projects" data-locale-section aria-labelledby="projects-title">
+  <div class="site-wrap section-grid">
+    <div class="section-rail">
+      <span class="section-index">04</span>
+      <span class="section-kicker">{{ copy.nav_projects | escape }}</span>
+    </div>
+
+    <div class="section-body">
+      <header class="section-header" data-reveal>
+        <h2 id="projects-title">{{ copy.projects_title | escape }}</h2>
+        <p class="section-intro">{{ copy.projects_intro | escape }}</p>
+      </header>
+
+      <article class="featured-project" id="project-token-factory" data-spotlight data-reveal>
+        <div class="featured-top">
+          <div>
+            <p class="featured-meta">{{ copy.featured.org | escape }} · {{ copy.featured.period | escape }}</p>
+            <h3 class="featured-name">{{ copy.featured.name | escape }}</h3>
+            <p class="featured-sub">{{ copy.featured.title | escape }}</p>
+          </div>
+          <span class="layer-badge">L3</span>
+        </div>
+
+        <p class="featured-text">{{ copy.featured.text | escape }}</p>
+
+        <dl class="metric-grid">
+          {% for m in copy.featured.metrics %}
+            <div class="metric-cell">
+              <dt>
+                <span class="metric-value" data-count="{{ m.value }}" data-format="{{ m.format | escape }}" data-unit="{{ m.unit | escape }}">
+                  {%- if m.format == 'thousands' -%}5,000{%- else -%}{{ m.value }}{%- endif -%}{{ m.unit | escape }}
+                </span>
+              </dt>
+              <dd>{{ m.label | escape }}</dd>
+            </div>
+          {% endfor %}
+        </dl>
+      </article>
+
+      <div class="systems-grid">
+        {% for proj in copy.projects %}
+          <article class="system-card" data-spotlight data-reveal>
+            <div class="system-meta">
+              <span>{{ proj.period | escape }}</span>
+              <span>{{ proj.org | escape }}</span>
+            </div>
+            <h3>{{ proj.name | escape }}</h3>
+            <p>{{ proj.text | escape }}</p>
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band band-after-hours" id="after-hours" data-locale-section aria-labelledby="after-hours-title">
+  <div class="site-wrap section-grid">
+    <div class="section-rail">
+      <span class="section-index">05</span>
+      <span class="section-kicker">{{ copy.after_hours_kicker | escape }}</span>
+    </div>
+
+    <div class="section-body">
+      <header class="section-header" data-reveal>
+        <h2 id="after-hours-title">{{ copy.after_hours_title | escape }}</h2>
+        <p class="section-intro">{{ copy.after_hours_intro | escape }}</p>
+      </header>
+
+      <div class="after-grid">
+        <!-- 1. Loopback Mina -->
+        <article class="after-card after-card-half after-card-featured" data-spotlight data-reveal>
+          <figure class="after-media after-media-hero after-media-blueprint" data-lightbox-trigger>
+            <img src="assets/img/after-mina-3d.webp" width="800" height="520" alt="{{ copy.after_items.mina.alt | escape }}" loading="lazy">
+          </figure>
+          <div class="after-card-body">
+            <div class="after-card-top">
+              <span class="after-tag">{{ copy.after_items.mina.tag | escape }}</span>
+              <button type="button" class="mina-action-btn" data-mina-wake>
+                <span class="status-dot" aria-hidden="true"></span>
+                <span>{{ copy.mina_wake | escape }}</span>
+              </button>
+            </div>
+            <h3>{{ copy.after_items.mina.name | escape }}</h3>
+            <p>{{ copy.after_items.mina.text | escape }}</p>
+          </div>
+        </article>
+
+        <!-- 2. Codex Micro (Studio-graded real Stream Deck photo) -->
+        <article class="after-card after-card-half after-card-featured" data-spotlight data-reveal>
+          <figure class="after-media after-media-hero after-media-hardware" data-lightbox-trigger>
+            <img src="assets/img/after-streamdeck.webp" width="920" height="620" alt="{{ copy.after_items.deck.alt | escape }}" loading="lazy">
+          </figure>
+          <div class="after-card-body">
+            <span class="after-tag">{{ copy.after_items.deck.tag | escape }}</span>
+            <h3>{{ copy.after_items.deck.name | escape }}</h3>
+            <p>{{ copy.after_items.deck.text | escape }}</p>
+          </div>
+        </article>
+
+        <!-- 3. Cross-Agent Taste Transfer -->
+        <article class="after-card after-card-half" data-spotlight data-reveal>
+          <figure class="after-media after-media-stage after-media-print" data-lightbox-trigger>
+            <img src="assets/img/after-xuwu.webp" width="880" height="473" alt="{{ copy.after_items.taste.alt | escape }}" loading="lazy">
+          </figure>
+          <div class="after-card-body">
+            <span class="after-tag">{{ copy.after_items.taste.tag | escape }}</span>
+            <h3>{{ copy.after_items.taste.name | escape }}</h3>
+            <p>{{ copy.after_items.taste.text | escape }}</p>
+          </div>
+        </article>
+
+        <!-- 4. Midnight Store (In development, real game art showcase) -->
+        <article class="after-card after-card-half" data-spotlight data-reveal>
+          <figure class="after-media after-media-stage after-media-art" data-lightbox-trigger>
+            <img src="assets/img/after-midnight-store.webp" width="960" height="540" alt="{{ copy.after_items.store.alt | escape }}" loading="lazy">
+          </figure>
+          <div class="after-card-body">
+            <span class="after-tag tag-wip">{{ copy.after_items.store.tag | escape }}</span>
+            <h3>{{ copy.after_items.store.name | escape }}</h3>
+            <p>{{ copy.after_items.store.text | escape }}</p>
+          </div>
+        </article>
+
+        <!-- 5. Minecraft Context-Aware AI Mod -->
+        <article class="after-card after-card-half" data-spotlight data-reveal>
+          <figure class="after-media after-media-stage after-media-art" data-lightbox-trigger>
+            <img src="assets/img/after-minecraft.webp" width="1280" height="720" alt="{{ copy.after_items.mc.alt | escape }}" loading="lazy">
+          </figure>
+          <div class="after-card-body">
+            <span class="after-tag">{{ copy.after_items.mc.tag | escape }}</span>
+            <h3>{{ copy.after_items.mc.name | escape }}</h3>
+            <p>{{ copy.after_items.mc.text | escape }}</p>
+          </div>
+        </article>
+
+        <!-- 6. Mouri Detective Agency 3D Print -->
+        <article class="after-card after-card-half" data-spotlight data-reveal>
+          <figure class="after-media after-media-stage after-media-cad" data-lightbox-trigger>
+            <img src="assets/img/after-mouri.webp" width="960" height="540" alt="{{ copy.after_items.mouri.alt | escape }}" loading="lazy">
+          </figure>
+          <div class="after-card-body">
+            <span class="after-tag">{{ copy.after_items.mouri.tag | escape }}</span>
+            <h3>{{ copy.after_items.mouri.name | escape }}</h3>
+            <p>{{ copy.after_items.mouri.text | escape }}</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band band-contact" id="contact" data-locale-section aria-labelledby="contact-title">
+  <div class="site-wrap section-grid">
+    <div class="section-rail">
+      <span class="section-index">06</span>
+      <span class="section-kicker">{{ copy.contact | escape }}</span>
+    </div>
+
+    <div class="section-body">
+      <div class="contact-panel" data-reveal>
+        <div class="contact-copy">
+          <h2 id="contact-title">{{ copy.contact_title | escape }}</h2>
+          <p>{{ copy.contact_intro | escape }}</p>
+        </div>
+
+        <div class="contact-actions">
+          <div class="email-row">
+            <span class="email-label">{{ copy.email_label | escape }}</span>
+            <a class="email-address" href="mailto:{{ site.data.profile.email | escape }}">{{ site.data.profile.email | escape }}</a>
+            <button type="button" class="copy-btn" data-copy-email="{{ site.data.profile.email | escape }}" data-label-default="{{ copy.copy_email | escape }}" data-label-copied="{{ copy.copied | escape }}">{{ copy.copy_email | escape }}</button>
+          </div>
+
+          <div class="contact-links">
+            <a class="btn btn-ghost" href="{{ site.data.profile.github | escape }}" lang="en" target="_blank" rel="noopener">
+              <span>GitHub</span>
+              <span class="btn-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="btn btn-ghost" href="{{ cv_file }}">
+              <span>{{ copy.page_cv | escape }}</span>
+              <span class="btn-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="back-top" href="#overview">
+              <span aria-hidden="true">↑</span>
+              <span>{{ copy.back_top | escape }}</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<aside class="mina-widget" id="mina-widget" data-mina-widget aria-label="{{ copy.mina_toggle_label | escape }}">
+  <div class="mina-stage">
+    <span class="mina-bubble" data-mina-bubble aria-live="polite">{{ copy.mina_bubble | escape }}</span>
+    <button type="button" class="mina-sprite-btn" data-mina-sprite aria-label="{{ copy.mina_wake | escape }}">
+      <span class="mina-sprite" role="img" aria-label="Loopback Mina"></span>
+    </button>
+    <button type="button" class="mina-close" data-mina-hide title="{{ copy.mina_hide | escape }}" aria-label="{{ copy.mina_hide | escape }}">×</button>
+  </div>
+  <button type="button" class="mina-pill" data-mina-show hidden>
+    <span class="status-dot" aria-hidden="true"></span>
+    <span>{{ copy.mina_show | escape }}</span>
+  </button>
+</aside>
+
+<dialog class="img-lightbox" data-lightbox>
+  <button type="button" class="lightbox-close" data-lightbox-close aria-label="Close">×</button>
+  <figure class="lightbox-figure">
+    <img src="" alt="" data-lightbox-img>
+    <figcaption data-lightbox-caption></figcaption>
+  </figure>
+</dialog>

@@ -1,0 +1,40 @@
+---
+---
+{%- assign locale = page.locale | default: 'en' -%}
+{%- assign copy = site.data.i18n[locale] -%}
+{%- assign status = entry.status | downcase -%}
+<article class="paper" id="paper-{{ entry.key | escape }}" data-layer="{{ entry.layer | escape }}" data-reveal>
+  <div class="paper-meta">
+    <span class="paper-year">{{ entry.year }}</span>
+    <span class="paper-venue" lang="en">{{ entry.short | default: entry.venue | escape }}</span>
+    {% if entry.rank %}<span class="paper-rank">{{ entry.rank | escape }}</span>{% endif %}
+    {% if entry.acceptance %}<span class="paper-acc">{{ entry.acceptance | escape }}% {{ copy.acceptance | escape }}</span>{% endif %}
+  </div>
+
+  <div class="paper-entry">
+    {% if locale == 'zh' %}
+      <h3 class="paper-title">{{ entry.title_zh | escape }}</h3>
+      <p class="paper-original" lang="en">{{ entry.title | escape }}</p>
+    {% else %}
+      <h3 class="paper-title">{{ entry.title | escape }}</h3>
+    {% endif %}
+
+    <p class="paper-authors" lang="en">
+      {%- for author in entry.author_array -%}
+        {%- unless forloop.first %}, {% endunless -%}
+        {%- if author.first == 'Yizhuo' and author.last == 'Liang' -%}<strong>{{ author.first | escape }} {{ author.last | escape }}</strong>{%- else -%}{{ author.first | escape }} {{ author.last | escape }}{%- endif -%}
+      {%- endfor -%}
+    </p>
+
+    <p class="paper-venue-full" lang="en">
+      {{ entry.venue | escape }}{% if entry.volume %}, Vol. {{ entry.volume | escape }}{% endif %}{% if entry.number %}({{ entry.number | escape }}){% endif %}{% if entry.pages %}, pp. {{ entry.pages | replace: '--', '–' | escape }}{% endif %}, {{ entry.year }}.
+    </p>
+
+    <div class="paper-tags">
+      <span class="paper-status paper-status-{{ status | escape }}">{{ copy.status[status] | escape }}</span>
+      {% if entry.contribution %}<span class="paper-contribution">{{ copy.contribution[entry.contribution] | escape }}</span>{% endif %}
+      {% if entry.layer and copy.layer_names[entry.layer] %}<span class="paper-layer">{{ copy.layer_names[entry.layer] | escape }}</span>{% endif %}
+      {% if entry.doi %}<a class="paper-doi" href="https://doi.org/{{ entry.doi | escape }}" target="_blank" rel="noopener">{{ copy.doi | escape }} <span aria-hidden="true">↗</span></a>{% endif %}
+    </div>
+  </div>
+</article>

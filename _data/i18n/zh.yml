@@ -1,0 +1,271 @@
+brand_primary: 暗夜独舞
+brand_motto: "Nox atra sola saltat."
+name: 梁毅卓
+name_alt: Yizhuo Liang
+name_alt_lang: en
+page_cv: 个人简历
+home_title: 暗夜独舞 · 梁毅卓
+home_description: 梁毅卓，计算机科学与技术博士生，研究大模型高效推理，并搭建大模型服务与智能体系统。
+cv_description: 梁毅卓的学术简历，包括教育经历、研究方向、工程项目与论文。
+skip: 跳到正文
+primary_nav: 主导航
+language_nav: 页面语言
+language_switch: English version
+lang_short: 中文
+lang_other_short: EN
+home: 首页
+about: 关于
+research: 研究
+publications: 论文
+nav_projects: 项目
+nav_after_hours: 工坊
+cv: 简历
+contact: 联系
+back_top: 回到顶部
+back_home: 返回首页
+filter_label: 按研究层次筛选论文
+filter_all: 全部
+layer_names:
+  compute: 计算
+  decoding: 解码
+  serving: 服务
+  agents: 智能体与应用
+portrait_alt: 梁毅卓照片
+portrait_caption: 深圳河套学院 × 西安电子科技大学
+stack_label: 大模型系统分层示意图
+
+hero_eyebrow: 计算机科学与技术 · 博士生
+hero_lead: 我研究大模型的推理效率，也开发大模型服务和智能体系统。
+hero_detail: 我和合作者的论文主要讨论 Token 剪枝、KV 缓存压缩和解码加速。我参与开发过高并发 API 网关和 Graph-RAG 医疗知识库，也独立开发和运维过多模态文档解析服务。
+hero_facts:
+  - label: 联合培养
+    text: 深圳河套学院、西安电子科技大学
+  - label: 方向
+    text: 大模型高效推理、大模型服务、智能体系统
+  - label: 所在地
+    text: 中国深圳
+local_time: 当地时间
+hero_cta_papers: 精选论文
+hero_cta_cv: 完整简历
+field_label: 大模型推理示意动画
+field_phases:
+  - 注意力
+  - 剪枝
+  - 压缩
+  - 推测解码
+field_note: 注意力、Token 剪枝、KV 缓存压缩与推测解码。
+
+about_title: 从数学到模型系统
+about_paragraphs:
+  - 我在海外求学近十年。本科在英国兰卡斯特大学学数学，后来到杜伦大学读科学计算与数据分析硕士。做硕士论文时，我写了三种下黑白棋的智能体，分别用 Minimax 搜索、蒙特卡洛树搜索和深度 Q 网络（DQN），比较它们的胜率和计算开销。
+  - 2024 年，我开始在西安电子科技大学网络与信息安全学院攻读计算机科学与技术博士学位；2025 年起在深圳河套学院参加博士联合培养。我现在研究大模型推理效率，也参与开发大模型服务、Graph-RAG 知识库、医疗智能体原型和文档解析系统，同时和医疗、能源、水务领域的合作方一起梳理需求和数据流向，讨论技术方案。
+about_facts:
+  - label: 背景
+    text: 数学学士，科学计算与数据分析硕士
+  - label: 语言
+    text: 中文、英文
+  - label: 工作方式
+    text: 做推理研究，也开发和维护线上服务
+path_title: 求学路线
+path:
+  - year: '2021'
+    place: 兰卡斯特大学
+    detail: 数学学士
+    where: 英国兰卡斯特
+  - year: '2022'
+    place: 杜伦大学
+    detail: 科学计算与数据分析硕士
+    where: 英国杜伦
+  - year: '2024'
+    place: 西安电子科技大学
+    detail: 计算机科学与技术博士在读
+    where: 中国西安
+  - year: '2025'
+    place: 深圳河套学院
+    detail: 博士联合培养
+    where: 中国深圳
+
+research_title: 大模型推理与系统
+research_intro: 学数学时，我习惯把复杂问题拆开，分别算出每一步的开销。现在做大模型，从模型计算、解码到服务网关和智能体，我也会先看时间花在了哪里。比如在四张 GPU 上评测 DeepSeek 时，我单独分析了首批请求对尾延迟测量的影响。
+layers:
+  - id: compute
+    index: L1
+    name: 计算
+    title: 剪枝、压缩与推理效率
+    text: 研究视觉语言模型的 Token 剪枝，以及大模型的提示词和 KV 缓存压缩，重点看压缩之后准确率与可信性怎么变化。
+    tags: [Token 剪枝, 提示词压缩, KV 缓存压缩]
+    papers:
+      - { key: ouyang2026compression, label: HPCC 2026 }
+      - { key: ouyang2025token, label: JSA 2025 }
+  - id: decoding
+    index: L2
+    name: 解码
+    title: 加速文本与多模态生成
+    text: 我研究在 CPU 上做结构化解码时，怎样利用语法约束和推测解码加快生成。我也在研究树状推测解码，用于能处理音频、视频和文本的全模态模型。
+    tags: [推测解码, 结构化解码, 全模态模型]
+    papers:
+      - { key: ji2027grasp, label: AAAI 2027 }
+  - id: serving
+    index: L3
+    name: 服务
+    title: 高并发服务与推理评测
+    text: 参与高并发流式大模型网关和计费系统开发，在不同上下文长度和并发量下评测多卡推理性能。
+    tags: [API 网关, 计费, 多卡推理评测]
+    project: Token 工厂
+  - id: agents
+    index: L4
+    name: 智能体与应用
+    title: 长任务智能体与领域应用
+    text: 智能体分几步完成一项长任务时，可能会反复处理同一段上下文。我在尝试让后续步骤复用前面算出的推理状态。我也参与开发 Graph-RAG 医疗知识库和医疗智能体原型，还和合作者发表过一篇用扩散模型从 X 光片诊断拇外翻的论文。
+    tags: [智能体推理, Graph-RAG, 医疗智能体, 医学影像]
+    papers:
+      - { key: wan2026hallux, label: Comput. J. 2026 }
+layer_papers: 论文
+layer_projects: 项目
+
+publications_title: 精选论文
+publications_intro: 已录用与已发表论文。
+ongoing_title: 在研
+ongoing:
+  - title: 全模态大模型的推测解码
+    text: 我们研究的模型能处理音频、视频和文本。我参与搭建树状推测解码的训练和推理评测流程，用多种基线方法作对照。
+  - title: 长上下文智能体推理
+    text: 我们在尝试让智能体跨阶段复用推理状态，看看能否缩短端到端时延。
+
+projects_title: 工程系统
+projects_intro: 在深圳河套学院和西安电子科技大学做过的工程项目，有跑在生产环境的服务，也有研究原型。
+featured:
+  name: Token 工厂
+  title: 大模型 API 网关、计费与推理评测
+  org: 深圳河套学院
+  period: 2026.08 至今
+  text: 我参与改造了流式代理网关、多周期订阅实例的隔离机制和套餐生命周期管理功能，也参与调整了 66 个模型的定价和路由。计费部分涉及预扣、结算、退款和异常审计。我还为部署在四张高端 GPU 上的 DeepSeek 模型设计了推理评测方案。
+  metrics:
+    - value: 5000
+      format: thousands
+      unit: ''
+      label: 五机隔离压测的闭环并发数（模拟上游）
+    - value: 0
+      format: plain
+      unit: ''
+      label: 模拟上游，复跑 8 万次请求后的五方对账差错数
+    - value: 32
+      format: plain
+      unit: ''
+      label: 推理评测方案中的测点数（4K、64K 上下文，四档并发）
+    - value: 82.3
+      format: decimal
+      unit: 万
+      label: 稳态每分钟输出 Token 数，波动小于 6%
+projects:
+  - name: Graph-RAG 医疗知识库
+    period: 2026.02 至今
+    org: 深圳河套学院
+    text: 我负责设计系统架构、划分模块、制定接口规范和编写产品需求文档（PRD）；实现文档解析、切块、知识图谱抽取与基于 Neo4j 的社区检索，并接入了基于视觉语言模型的 OCR。
+  - name: 生产级 OCR 与 PDF 解析服务
+    period: 2025.02 – 2025.11
+    org: 西安电子科技大学
+    text: 我独立设计、开发并运维这套服务。它部署在 Docker Swarm 上，支持本地 OCR 工具链和视觉语言模型。为应对高并发、批量超时和服务异常，我加入了重试、冷却、自动恢复和降级机制。
+  - name: 医疗智能体原型
+    period: 2025 至今
+    org: 深圳河套学院
+    text: 我参与开发了一个医疗智能体原型。它把复杂的临床问题拆成几步，结合知识检索、结构化信息抽取和工具调用。我们也在研究如何解释推理过程、控制医疗风险。
+  - name: 服务器自动化运维平台
+    period: 2024.12 – 2026.04
+    org: 深圳河套学院
+    text: 监控实验室服务器的 CPU、GPU、内存、磁盘读写、容器和服务状态，按规则发送告警，并自动处置高风险异常进程。
+  - name: 足部健康 AI 诊断
+    period: 2024 – 2025
+    org: 西安电子科技大学
+    text: 我参与了用普通足部照片识别疾病的项目，也尝试用条件扩散模型把这些照片转换成类似 X 光片的图像。
+
+contact_title: 联系
+contact_intro: 发邮件最方便，欢迎聊高效推理、智能体系统，或者大模型线上部署的事。
+email_label: 邮箱
+copy_email: 复制
+copied: 已复制
+
+after_hours_kicker: 夜间工坊
+after_hours_title: 夜间工坊
+after_hours_intro: 工作之余，我喜欢折腾桌宠、复刻硬件，也做游戏和 3D 打印。
+mina_wake: 和 Mina 打招呼
+mina_show: 唤出 Mina
+mina_hide: 收起 Mina
+mina_toggle_label: Loopback Mina 桌宠
+mina_bubble: "三块屏都在跑。"
+after_items:
+  mina:
+    tag: 2D → 3D
+    name: Loopback Mina
+    text: Mina 是我给编程工具做的像素桌宠，能看向 16 个方向。后来我给她做了个微缩三屏工位，左边是横屏，中间是带鱼屏，右边是竖屏。模型分成 13 个模块，可以分别打印。为了让她的手自然碰到键盘，我把键盘往里移了 7 mm，给手部留了 0.35 mm 的装配间隙。
+    alt: Loopback Mina 三屏工位三维线框模型图
+  deck:
+    tag: 硬件复刻
+    name: Codex Micro 实体控制台
+    text: OpenAI 发布桌面编程硬件的第二天，我用 Elgato Stream Deck 低成本复刻了一套实体控制器。插件包含 14 个动作，用实体键可以在 Agent 1–5 之间切换，开启或关闭 Plan Mode，选择 Fast 或 Standard，调节推理强度并审批任务。
+    alt: 运行自研 Codex Micro 插件的 Elgato Stream Deck 实体按键控制台实拍图
+  taste:
+    tag: 审美实验
+    name: 跨 Agent 审美传递
+    text: 把自己的视觉偏好写成一份独立说明，交给没看过之前聊天记录的 Agent，请它们换个题材和媒介做设计，先后做出了网页交互展《续物》和六页 A5 声音行走手册《听见街区》。
+    alt: 跨 Agent 视觉实验作品《续物》总览图
+  store:
+    tag: 游戏制作中
+    name: 《零点异客铺》
+    text: 把便利店经营、卡牌策略和都市怪谈塞进一张 5×5 棋盘。每做一个服务动作，游戏时间就前进一拍，顾客意图、设备冷却和事件倒计时同步更新，每轮用一张便利店小票结算。
+    alt: 《零点异客铺》雨夜便利店场景、无影雨衣客、风铃与热咖啡美术概念图
+  mc:
+    tag: 游戏模组
+    name: Minecraft 情境感知 AI Mod
+    text: 玩整合包时写的 Minecraft 1.20.1 Forge 客户端 Mod。在聊天栏输入 /ai，助手会自动读取当前维度、生命值、饥饿度、护甲、双手物品和准星目标，根据当时的游戏状态给出建议。
+    alt: Minecraft 模组效果图。准星对着末影人，右上角显示玩家状态和目标，左下角是 /ai 对掉落物的回答。
+  mouri:
+    tag: 3D 打印建模
+    name: 毛利侦探事务所桌面收纳
+    text: 我用 Shapr3D 照着《名侦探柯南》里的毛利侦探事务所，做了个桌面收纳盒模型。模型拆成 17 个独立零件。波洛咖啡厅的红雨棚、外楼梯、空调外机、花坛绿植、门窗和阳台都能分色打印，再拼起来。
+    alt: 毛利侦探事务所收纳盒的多色渲染图和零件分解图，模型共 17 个零件。
+
+cv_index: 简历目录
+cv_lead: 计算机科学与技术博士生，研究大模型高效推理、大模型服务和智能体系统。
+education: 教育经历
+education_notes:
+  - 经遴选，从西安电子科技大学到深圳河套学院参加联合培养。参与医疗、能源、水务等领域的 AI 项目，调研需求、梳理数据流向、论证技术方案并交付项目申报材料。
+  - 网络与信息安全学院，研究 AI 系统工程与可信空间相关问题。
+  - 学习高性能计算、数值方法和数据分析，毕业论文研究黑白棋博弈智能体。
+  - 二等一级荣誉学位。
+interests: 研究方向
+interest_items:
+  - title: 高效推理
+    text: Token 剪枝、提示词与 KV 缓存压缩、推测解码与结构化解码。
+  - title: 大模型系统
+    text: 流式网关、计量计费、容器编排、多卡性能剖析。
+  - title: 智能体与知识工程
+    text: 长上下文智能体推理、Graph-RAG、任务规划与工具调用、多模态文档理解。
+experience: 项目经历
+cv_projects_extra:
+  - name: 跨领域 AI 方案设计
+    period: 2025 至今
+    org: 深圳河套学院
+    text: 和医疗、电网、水务、交通领域的合作方一起调研需求，梳理数据流向，设计技术路线。为河套数据智能创新基地规划算力和设备，编写专家评审答辩材料。
+  - name: 黑白棋博弈智能体
+    period: 2022 年
+    org: 杜伦大学
+    text: 独立实现三类黑白棋智能体，分别使用带 Alpha-Beta 剪枝的 Minimax 搜索、蒙特卡洛树搜索和深度 Q 网络。在不同搜索策略和训练设置下比较胜率与计算开销。
+skills: 技能
+skill_groups:
+  - title: 大模型系统
+    text: 高并发推理网关、事务化计费、容器编排、多卡性能剖析
+  - title: 智能体与知识工程
+    text: Graph-RAG、任务规划与多工具编排、多模态文档理解
+  - title: 建模
+    text: Token 剪枝、KV 压缩、推测解码、扩散模型、强化学习、统计建模
+  - title: 语言
+    text: Python、C++、R；中文、英文
+status:
+  accepted: 已录用
+  published: 已发表
+contribution:
+  co_first: 共同第一作者
+  second: 第二作者
+acceptance: 录用率
+doi: DOI

@@ -1,0 +1,6 @@
+<span class="affiliations">
+  {% for school in site.data.profile.affiliations %}
+    {% unless forloop.first %}<span class="affiliation-separator" aria-hidden="true">×</span>{% endunless %}
+    <a href="{{ school.url[include.locale] | escape }}">{{ school.name[include.locale] | escape }}</a>
+  {% endfor %}
+</span>

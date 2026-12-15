@@ -1,0 +1,53 @@
+title: Yizhuo Liang
+first_name: Yizhuo
+last_name: Liang
+lang: en
+description: Yizhuo Liang — PhD candidate working on efficient LLM inference, LLM serving, and agent systems.
+url: "https://alex-ghost599.github.io"
+baseurl: ""
+strict_front_matter: true
+liquid:
+  error_mode: strict
+
+theme: al_folio_core
+plugins:
+  - al_folio_core
+  - jekyll/scholar
+
+al_folio:
+  api_version: 1
+  style_engine: tailwind
+  tailwind:
+    version: 4.1.18
+    preflight: false
+    css_entry: assets/tailwind/app.css
+  distill:
+    engine: distillpub-template
+    source: al-org-dev/distill-template#al-folio
+    allow_remote_loader: false
+  features:
+    cv:
+      enabled: false
+    distill:
+      enabled: false
+  compat:
+    bootstrap:
+      enabled: false
+
+sass:
+  style: compressed
+
+scholar:
+  source: ./_bibliography
+  bibliography: papers.bib
+  bibliography_template: selected-paper
+  sort_by: none
+  style: apa
+  locale: en
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - bin
+  - vendor

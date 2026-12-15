@@ -1,0 +1,271 @@
+brand_primary: NoxSola
+brand_motto: "Nox atra sola saltat."
+name: Yizhuo Liang
+name_alt: 梁毅卓
+name_alt_lang: zh-Hans
+page_cv: Curriculum vitae
+home_title: NoxSola · Yizhuo Liang
+home_description: Yizhuo Liang is a PhD candidate working on efficient large language model inference and the systems that serve LLMs and agents in production.
+cv_description: Academic CV of Yizhuo Liang, covering education, research, engineering projects and publications.
+skip: Skip to content
+primary_nav: Main navigation
+language_nav: Site language
+language_switch: 中文版
+lang_short: EN
+lang_other_short: 中文
+home: Home
+about: About
+research: Research
+publications: Papers
+nav_projects: Projects
+nav_after_hours: Play
+cv: CV
+contact: Contact
+back_top: Back to top
+back_home: Home
+filter_label: Filter papers by stack layer
+filter_all: All
+layer_names:
+  compute: Compute
+  decoding: Decoding
+  serving: Serving
+  agents: Agents & applications
+portrait_alt: Portrait of Yizhuo Liang
+portrait_caption: Shenzhen Loop Area Institute × Xidian University
+stack_label: Interactive LLM stack diagram
+
+hero_eyebrow: PhD candidate · Computer Science
+hero_lead: I work on efficient LLM inference, and I build LLM serving and agent systems.
+hero_detail: My papers with collaborators cover token pruning, KV-cache compression, and decoding acceleration. On the systems side, I have helped build high-concurrency API gateways and Graph-RAG medical knowledge bases, and built and operated a multimodal document-parsing service on my own.
+hero_facts:
+  - label: Joint training
+    text: Shenzhen Loop Area Institute, Xidian University
+  - label: Focus
+    text: Efficient LLM inference, LLM serving, agent systems
+  - label: Based in
+    text: Shenzhen, China
+local_time: local time
+hero_cta_papers: Selected papers
+hero_cta_cv: Full CV
+field_label: Illustration of the ideas behind my papers
+field_phases:
+  - attend
+  - prune
+  - compress
+  - speculate
+field_note: Attention, token pruning, KV-cache compression, and speculative decoding.
+
+about_title: From mathematics to model systems
+about_paragraphs:
+  - I spent nearly ten years studying abroad. After a BSc in Mathematics at Lancaster University, I completed an MSc in Scientific Computing and Data Analysis at Durham University. For my MSc dissertation, I implemented minimax, Monte Carlo tree search, and DQN agents for Reversi and compared their win rates against their compute cost.
+  - Since 2024 I have been a PhD candidate in Computer Science and Technology at Xidian University’s School of Cyber Engineering, and since 2025 I have been in the joint doctoral programme at Shenzhen Loop Area Institute. I work on LLM inference efficiency alongside LLM serving, Graph-RAG knowledge bases, clinical agent prototypes, and document-parsing systems, and collaborate with healthcare, energy, and water partners on requirements, data flows, and technical plans.
+about_facts:
+  - label: Background
+    text: BSc Mathematics, MSc Scientific Computing & Data Analysis
+  - label: Languages
+    text: Chinese, English
+  - label: Works across
+    text: Inference research and production services
+path_title: Route so far
+path:
+  - year: '2021'
+    place: Lancaster University
+    detail: BSc Mathematics
+    where: Lancaster, UK
+  - year: '2022'
+    place: Durham University
+    detail: MSc Scientific Computing and Data Analysis
+    where: Durham, UK
+  - year: '2024'
+    place: Xidian University
+    detail: PhD in Computer Science and Technology (in progress)
+    where: Xi’an, China
+  - year: '2025'
+    place: Shenzhen Loop Area Institute
+    detail: Joint doctoral training
+    where: Shenzhen, China
+
+research_title: LLM inference and systems
+research_intro: Training in mathematics taught me to break complex problems apart and account for the cost of each step. Across LLM compute, decoding, serving gateways, and agents, I start by looking at where time actually goes—such as isolating startup-wave bias when benchmarking DeepSeek on four GPUs.
+layers:
+  - id: compute
+    index: L1
+    name: Compute
+    title: Pruning, compression, and efficiency
+    text: I study token pruning for vision-language models and prompt and KV-cache compression for LLMs, focusing on how accuracy and trustworthiness hold up under compression.
+    tags: [Token pruning, Prompt compression, KV-cache compression]
+    papers:
+      - { key: ouyang2026compression, label: HPCC 2026 }
+      - { key: ouyang2025token, label: JSA 2025 }
+  - id: decoding
+    index: L2
+    name: Decoding
+    title: Generate faster
+    text: I work on grammar-constrained structured decoding on CPUs, and on tree-structured speculative decoding for models that take audio, video, and text.
+    tags: [Speculative decoding, Structured decoding, Omni-modal models]
+    papers:
+      - { key: ji2027grasp, label: AAAI 2027 }
+  - id: serving
+    index: L3
+    name: Serving
+    title: Serve real traffic
+    text: Serving a model means handling real request traffic and billing it correctly. I work on a streaming LLM gateway with metered billing and run multi-GPU inference benchmarks across context lengths and concurrency levels.
+    tags: [API gateway, Billing, Multi-GPU benchmarking]
+    project: Token Factory
+  - id: agents
+    index: L4
+    name: Agents & applications
+    title: Put models to work
+    text: Agents run long, multi-stage workflows, and each stage may recompute context that an earlier stage already processed. I explore reusing inference state across those stages. I also build Graph-RAG knowledge bases and clinical agents, and have published on diffusion models for medical imaging.
+    tags: [Agent inference, Graph-RAG, Clinical agents, Medical imaging]
+    papers:
+      - { key: wan2026hallux, label: Comput. J. 2026 }
+layer_papers: Papers
+layer_projects: Project
+
+publications_title: Selected papers
+publications_intro: Accepted and published papers.
+ongoing_title: In progress
+ongoing:
+  - title: Speculative decoding for omni-modal LLMs
+    text: Tree-structured speculative decoding for models that take audio, video and text. Building the training and multi-baseline evaluation pipelines.
+  - title: Long-context agent inference
+    text: Exploring inference state reuse across stages of an agent workflow to see how much end-to-end latency can be cut.
+
+projects_title: Engineering systems
+projects_intro: Production services and research prototypes built at Shenzhen Loop Area Institute and Xidian University.
+featured:
+  name: Token Factory
+  title: LLM API gateway, billing and inference benchmarking
+  org: Shenzhen Loop Area Institute
+  period: 2026.08 – now
+  text: I worked on the streaming proxy gateway, subscription isolation, plan lifecycle and pricing and routing for 66 models, covering pre-authorisation, settlement, refunds and audit. I also designed the inference benchmark for a DeepSeek model on four high-end GPUs.
+  metrics:
+    - value: 5000
+      format: thousands
+      unit: ''
+      label: closed-loop concurrent clients in a five-machine mock-upstream load test
+    - value: 0
+      format: plain
+      unit: ''
+      label: reconciliation errors across five ledgers in a mock-upstream rerun of 80,000 requests
+    - value: 32
+      format: plain
+      unit: ''
+      label: planned benchmark points across 4K and 64K contexts and four concurrency levels
+    - value: 823
+      format: plain
+      unit: k
+      label: output tokens per minute at steady state, with fluctuations below 6%
+projects:
+  - name: Graph-RAG medical knowledge base
+    period: 2026.02 – now
+    org: Shenzhen Loop Area Institute
+    text: Owned the architecture, module split, API specifications, and PRDs; implemented parsing, chunking, knowledge-graph extraction, and community retrieval on Neo4j, and integrated VLM-based OCR.
+  - name: Production OCR and PDF parsing service
+    period: 2025.02 – 2025.11
+    org: Xidian University
+    text: Designed, built, and operated it on my own on Docker Swarm, supporting local OCR toolchains and vision-language models with retries, cooldowns, automatic recovery, and graceful degradation under load.
+  - name: Clinical medical agent prototype
+    period: 2025 – now
+    org: Shenzhen Loop Area Institute
+    text: Helped build a clinical agent prototype that splits complex questions into multi-step chains combining retrieval, structured extraction, and tool calls, while studying explainability and clinical safety boundaries.
+  - name: Automated server operations platform
+    period: 2024.12 – 2026.04
+    org: Shenzhen Loop Area Institute
+    text: Monitors CPU and GPU, memory, disk I/O, containers, and service health across lab servers, sends alerts, and detects and handles processes that pose a risk of system failure.
+  - name: Foot-health AI diagnosis
+    period: 2024 – 2025
+    org: Xidian University
+    text: Contributed to foot-disease classification from ordinary photos and explored translating visible-light photos into X-ray-style images with conditional diffusion models.
+
+contact_title: Contact
+contact_intro: Email is the best way to reach me. Happy to talk about efficient inference, agent systems, or running LLMs in production.
+email_label: Email
+copy_email: Copy
+copied: Copied
+
+after_hours_kicker: After hours
+after_hours_title: After hours
+after_hours_intro: Things I build outside papers and production work — from desk companions and hardware replicas to games and physical objects.
+mina_wake: Wave at Mina
+mina_show: Show Mina
+mina_hide: Hide Mina
+mina_toggle_label: Toggle Loopback Mina desk companion
+mina_bubble: "Back at the triple monitors."
+after_items:
+  mina:
+    tag: 2D → 3D
+    name: Loopback Mina
+    text: A 16-gaze-direction pixel desk companion for my coding tools, later rebuilt as a 13-module 3D-printable miniature workstation with horizontal, ultrawide, and vertical monitors. Shifted the keyboard 7 mm inward with 0.35 mm clearance at the hands so she meets the keys naturally.
+    alt: Dark blueprint render of Loopback Mina at a three-monitor workstation
+  deck:
+    tag: Hardware replica
+    name: Codex Micro
+    text: The day after OpenAI unveiled its desktop coding hardware, I built a low-cost replica on an Elgato Stream Deck. The 14-action plugin switches Agents 1–5, toggles Plan Mode and Fast/Standard, tunes reasoning effort, and approves tasks by touch.
+    alt: Elgato Stream Deck running the custom Codex Micro 15-key hardware controller plugin
+  taste:
+    tag: Design study
+    name: Can taste be transferred?
+    text: I distilled my visual judgment into a standalone handoff spec and gave it to fresh agents with no shared chat history. Across different topics and media, they produced the interactive exhibition 《续物》 and the six-page A5 sound-walk zine 《听见街区》.
+    alt: Exhibition overview of Xuwu generated in the cross-agent design handoff study
+  store:
+    tag: In development
+    name: Midnight Store (《零点异客铺》)
+    text: A midnight convenience store on a 5×5 board combining card-driven shopkeeping, urban-legend regulars, and a deterministic beat engine. Each service action advances customer intent, cooldowns, and events, settling every turn on a short receipt.
+    alt: Midnight Store concept art featuring the rainy alley convenience store, shadowless raincoat visitor, moon-and-star wind chime, and hot coffee
+  mc:
+    tag: Game mod
+    name: Minecraft context-aware AI mod
+    text: A Forge 1.20.1 client mod built while playing modpacks. Typing /ai in chat passes live game state—dimension, health, hunger, armor, held items, and crosshair target—so answers match what is actually on screen.
+    alt: Mockup of the Minecraft context-aware AI mod showing an Enderman in crosshair, live captured context overlay, and /ai chat reply
+  mouri:
+    tag: 3D printing
+    name: Mouri Detective Agency
+    text: A multi-color 3D-printed desktop organizer modeled after the Detective Conan building. Split into 17 separate printable parts in Shapr3D—Café Poirot’s red awning, side stairs, twin AC units, planter bushes, windows, and balconies—for crisp color separation and assembly.
+    alt: Multi-color assembled render and exploded blueprint of the 17-part 3D-printed Mouri Detective Agency organizer
+
+cv_index: In this CV
+cv_lead: PhD candidate in Computer Science and Technology. Efficient LLM inference, LLM serving and agent systems.
+education: Education
+education_notes:
+  - Selected from Xidian University for the joint programme. Cross-domain AI projects in healthcare, energy and water, from requirements and data paths to delivered plans.
+  - School of Cyber Engineering. AI systems engineering and trusted-space problems.
+  - High-performance computing, numerical methods and data analysis. Dissertation on game-playing agents for Reversi.
+  - Second Class Honours, Division One.
+interests: Research interests
+interest_items:
+  - title: Efficient inference
+    text: Token pruning, prompt and KV-cache compression, speculative and structured decoding.
+  - title: LLM systems
+    text: Streaming gateways, metered billing, container orchestration, multi-GPU profiling.
+  - title: Agents and knowledge
+    text: Long-context agent inference, Graph-RAG, task planning and tool use, multimodal document understanding.
+experience: Projects
+cv_projects_extra:
+  - name: Cross-domain AI solution design
+    period: 2025 – now
+    org: Shenzhen Loop Area Institute
+    text: Scenario discovery, data-path mapping, and technical roadmaps with healthcare, power-grid, water, and transport partners; compute sizing and review materials for the Hetao Data Intelligence Innovation Base.
+  - name: Game-playing agents for Reversi
+    period: '2022'
+    org: Durham University
+    text: Minimax with alpha-beta pruning, Monte Carlo tree search and a deep Q-network, compared on win rate and compute cost across search depths and training setups.
+skills: Skills
+skill_groups:
+  - title: LLM systems
+    text: High-concurrency inference gateways, transactional billing, container orchestration, multi-GPU profiling
+  - title: Agents and knowledge
+    text: Graph-RAG, task planning and tool orchestration, multimodal document intelligence
+  - title: Modelling
+    text: Token pruning, KV compression, speculative decoding, diffusion models, reinforcement learning, statistics
+  - title: Languages
+    text: Python, C++, R. Chinese and English
+status:
+  accepted: Accepted
+  published: Published
+contribution:
+  co_first: Co-first author
+  second: Second author
+acceptance: acceptance
+doi: DOI
