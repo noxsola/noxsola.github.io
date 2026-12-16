@@ -205,6 +205,14 @@ button {
   gap: 4px;
 }
 
+.primary-nav .nav-sep {
+  width: 1px;
+  height: 12px;
+  margin: 0 4px;
+  background: var(--line-strong);
+  flex-shrink: 0;
+}
+
 .primary-nav a {
   position: relative;
   padding: 6px 12px;

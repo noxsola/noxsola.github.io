@@ -72,8 +72,9 @@
         <a href="{{ section_prefix }}#publications">{{ copy.publications | escape }}</a>
         <a href="{{ section_prefix }}#projects">{{ copy.nav_projects | escape }}</a>
         <a href="{{ section_prefix }}#after-hours">{{ copy.nav_after_hours | escape }}</a>
-        <a href="{{ cv_file }}"{% if page.kind == 'cv' %} aria-current="page"{% endif %}>{{ copy.cv | escape }}</a>
         <a href="{{ section_prefix }}#contact">{{ copy.contact | escape }}</a>
+        <span class="nav-sep" aria-hidden="true"></span>
+        <a href="{{ cv_file }}"{% if page.kind == 'cv' %} aria-current="page"{% endif %}>{{ copy.cv | escape }}</a>
       </nav>
 
       <nav class="locale-nav" aria-label="{{ copy.language_nav | escape }}">
