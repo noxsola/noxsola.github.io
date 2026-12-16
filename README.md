@@ -1,6 +1,6 @@
 # NoxSola · Yizhuo Liang (梁毅卓)
 
-Bilingual academic homepage and CV for **Yizhuo Liang (梁毅卓)**, hosted on GitHub Pages at [https://noxsola.github.io/](https://noxsola.github.io/).
+Bilingual academic homepage and CV for **Yizhuo Liang (梁毅卓)**, hosted on GitHub Pages at [https://noxsola.com/](https://noxsola.com/).
 
 Built with Jekyll, Jekyll Scholar, and `al_folio_core`, with an English default ([index.html](index.html) / [cv.html](cv.html)) and full Simplified Chinese counterpart ([zh.html](zh.html) / [cv-zh.html](cv-zh.html)).
 
