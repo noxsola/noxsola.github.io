@@ -63,8 +63,11 @@
   <header class="site-header" id="site-header">
     <div class="site-wrap masthead">
       <a class="masthead-name" href="{{ home_file }}">
-        <img src="assets/img/mark.svg" width="30" height="30" alt="">
-        <span class="masthead-title">{{ copy.brand_primary | escape }}</span>
+        <img src="assets/img/mark.svg" width="32" height="32" alt="">
+        <span class="masthead-brand">
+          <span class="masthead-title">{{ copy.brand_primary | escape }}</span>
+          <span class="masthead-sub" lang="la">{{ copy.brand_motto | escape }}</span>
+        </span>
       </a>
 
       <nav class="primary-nav" aria-label="{{ copy.primary_nav | escape }}">

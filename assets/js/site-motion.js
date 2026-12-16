@@ -103,17 +103,68 @@
   }
 
   /* ============================================================
-     5. GSAP Hero Entrance, Scroll Reveals & Metric Counters
+     5. GSAP Hero Entrance, Viewfinder Lock, Magnetic CTAs & Counters
      ============================================================ */
+  const finePointer = window.matchMedia('(pointer: fine)').matches;
   const heroNodes = [...document.querySelectorAll('[data-hero-anim]')];
   if (hasGsap && !reducedMotion && heroNodes.length) {
     // Frame 0 stays immediately legible (no blank dark hero flash).
     window.gsap.from(heroNodes, {
-      y: 14,
-      duration: 0.65,
+      y: 16,
+      duration: 0.72,
       stagger: 0.055,
-      ease: 'power3.out',
+      ease: 'expo.out',
       clearProps: 'transform'
+    });
+
+    // Optical viewfinder corners lock inward onto the portrait.
+    const cornerOffsets = [
+      ['.portrait-frame .tl', -10, -10],
+      ['.portrait-frame .tr', 10, -10],
+      ['.portrait-frame .bl', -10, 10],
+      ['.portrait-frame .br', 10, 10]
+    ];
+    cornerOffsets.forEach(([sel, dx, dy]) => {
+      const el = document.querySelector(sel);
+      if (el) {
+        window.gsap.from(el, {
+          x: dx,
+          y: dy,
+          duration: 0.78,
+          delay: 0.08,
+          ease: 'expo.out',
+          clearProps: 'transform'
+        });
+      }
+    });
+
+    // One-shot light sweep across the portrait viewfinder (never loops).
+    const sheen = document.querySelector('.portrait-sheen');
+    if (sheen) {
+      window.gsap.fromTo(
+        sheen,
+        { xPercent: -115, opacity: 0.85 },
+        { xPercent: 120, opacity: 0, duration: 1.05, delay: 0.28, ease: 'power2.inOut' }
+      );
+    }
+  }
+
+  // Subtle magnetic pull on hero CTA buttons (desktop fine pointer only).
+  if (hasGsap && !reducedMotion && finePointer) {
+    document.querySelectorAll('.hero-actions .btn').forEach((btn) => {
+      const qx = window.gsap.quickTo(btn, 'x', { duration: 0.35, ease: 'power3.out' });
+      const qy = window.gsap.quickTo(btn, 'y', { duration: 0.35, ease: 'power3.out' });
+      btn.addEventListener('pointermove', (e) => {
+        const r = btn.getBoundingClientRect();
+        const dx = (e.clientX - (r.left + r.width / 2)) / (r.width / 2);
+        const dy = (e.clientY - (r.top + r.height / 2)) / (r.height / 2);
+        qx(dx * 4.5);
+        qy(dy * 3.5);
+      }, { passive: true });
+      btn.addEventListener('pointerleave', () => {
+        qx(0);
+        qy(0);
+      });
     });
   }
 
@@ -125,7 +176,7 @@
       const rect = el.getBoundingClientRect();
       if (rect.top > viewH * 0.98) {
         el.style.opacity = '0.18';
-        el.style.transform = 'translateY(14px)';
+        el.style.transform = 'translateY(16px)';
         deferred.push(el);
       }
     });
@@ -139,9 +190,9 @@
       window.gsap.to(visible, {
         y: 0,
         opacity: 1,
-        duration: 0.6,
+        duration: 0.65,
         stagger: 0.05,
-        ease: 'power3.out',
+        ease: 'expo.out',
         clearProps: 'transform,opacity'
       });
     }, { rootMargin: '0px 0px 40px 0px', threshold: 0.04 });
@@ -179,6 +230,31 @@
     }, { threshold: 0.35 });
 
     metricNodes.forEach((el) => metricObserver.observe(el));
+  }
+
+  // Token Factory steady-state oscilloscope draw-on.
+  const waveWrap = document.querySelector('[data-telemetry-wave]');
+  if (waveWrap && hasGsap && !reducedMotion && 'IntersectionObserver' in window) {
+    const line = waveWrap.querySelector('.wave-line');
+    const fill = waveWrap.querySelector('.wave-fill');
+    const beacon = waveWrap.querySelector('.wave-beacon');
+    if (line && typeof line.getTotalLength === 'function') {
+      const len = line.getTotalLength();
+      line.style.strokeDasharray = `${len}`;
+      line.style.strokeDashoffset = `${len}`;
+      if (fill) fill.style.opacity = '0';
+      if (beacon) beacon.style.opacity = '0';
+
+      const waveObs = new IntersectionObserver((entries, obs) => {
+        if (!entries[0]?.isIntersecting) return;
+        obs.disconnect();
+        const tl = window.gsap.timeline();
+        tl.to(line, { strokeDashoffset: 0, duration: 1.35, ease: 'power2.out' })
+          .to(fill, { opacity: 1, duration: 0.55, ease: 'power2.out' }, 0.45)
+          .to(beacon, { opacity: 1, duration: 0.35, ease: 'power2.out' }, 1.1);
+      }, { threshold: 0.3 });
+      waveObs.observe(waveWrap);
+    }
   }
 
   /* ============================================================
@@ -234,17 +310,86 @@
       });
     });
 
+    // Scroll-synced layer activation when reading down the research stack.
+    let pointerOverStack = false;
+    workspace.addEventListener('pointerenter', () => { pointerOverStack = true; });
+    workspace.addEventListener('pointerleave', () => { pointerOverStack = false; });
+    if ('IntersectionObserver' in window) {
+      const layerObs = new IntersectionObserver((entries) => {
+        if (pointerOverStack) return;
+        const best = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (best && best.target.dataset.stackLayer) {
+          activateLayer(best.target.dataset.stackLayer);
+        }
+      }, { rootMargin: '-32% 0px -38% 0px', threshold: [0.25, 0.6] });
+      layers.forEach((el) => layerObs.observe(el));
+    }
+
+    // Subtle 3D holographic tilt on the sticky stack diagram.
+    const stageInner = workspace.querySelector('.stack-stage-inner');
+    if (stageInner && hasGsap && !reducedMotion && finePointer) {
+      const qrx = window.gsap.quickTo(stageInner, 'rotationX', { duration: 0.45, ease: 'power3.out' });
+      const qry = window.gsap.quickTo(stageInner, 'rotationY', { duration: 0.45, ease: 'power3.out' });
+      stageInner.addEventListener('pointermove', (e) => {
+        const r = stageInner.getBoundingClientRect();
+        const nx = (e.clientX - r.left) / Math.max(1, r.width) - 0.5;
+        const ny = (e.clientY - r.top) / Math.max(1, r.height) - 0.5;
+        qrx(-ny * 8);
+        qry(nx * 9);
+      }, { passive: true });
+      stageInner.addEventListener('pointerleave', () => {
+        qrx(0);
+        qry(0);
+      });
+    }
+
     activateLayer('compute');
   }
 
   /* ============================================================
-     7. Publication Layer Filter & Direct Jump Highlight
+     7. Publication Layer Filter, Sliding Pill & Direct Jump Highlight
      ============================================================ */
+  const filterBar = document.querySelector('[data-filter-bar]');
+  const filterSlider = filterBar ? filterBar.querySelector('.filter-slider') : null;
   const filterBtns = [...document.querySelectorAll('.filter-pill[data-filter]')];
   const pubItems = [...document.querySelectorAll('[data-pub-list] ol.bibliography > li')];
 
-  const applyFilter = (layer) => {
-    filterBtns.forEach((btn) => btn.classList.toggle('is-active', btn.dataset.filter === layer));
+  const moveFilterSlider = (activeBtn, instant = false) => {
+    if (!filterBar || !filterSlider || !activeBtn) return;
+    // Only use horizontal slider when all filter buttons sit on a single row.
+    const singleRow = filterBtns.every((b) => Math.abs(b.offsetTop - activeBtn.offsetTop) < 4);
+    filterBar.classList.toggle('has-slider', singleRow);
+    if (!singleRow) {
+      filterSlider.style.opacity = '0';
+      return;
+    }
+    const x = activeBtn.offsetLeft;
+    const w = activeBtn.offsetWidth;
+    if (instant || !hasGsap || reducedMotion) {
+      filterSlider.style.opacity = '1';
+      filterSlider.style.width = `${w}px`;
+      filterSlider.style.transform = `translateX(${x}px)`;
+    } else {
+      window.gsap.to(filterSlider, {
+        x,
+        width: w,
+        opacity: 1,
+        duration: 0.38,
+        ease: 'expo.out'
+      });
+    }
+  };
+
+  const applyFilter = (layer, instant = false) => {
+    let activeBtn = null;
+    filterBtns.forEach((btn) => {
+      const match = btn.dataset.filter === layer;
+      btn.classList.toggle('is-active', match);
+      if (match) activeBtn = btn;
+    });
+    moveFilterSlider(activeBtn, instant);
     const shown = [];
     pubItems.forEach((li) => {
       const paper = li.querySelector('.paper');
@@ -252,11 +397,11 @@
       li.classList.toggle('is-hidden', !match);
       if (match && paper) shown.push(paper);
     });
-    if (hasGsap && !reducedMotion && shown.length) {
+    if (hasGsap && !reducedMotion && !instant && shown.length) {
       window.gsap.fromTo(
         shown,
         { opacity: 0.25, y: 10 },
-        { opacity: 1, y: 0, duration: 0.38, stagger: 0.04, ease: 'power2.out', clearProps: 'transform,opacity' }
+        { opacity: 1, y: 0, duration: 0.38, stagger: 0.04, ease: 'expo.out', clearProps: 'transform,opacity' }
       );
     }
   };
@@ -264,6 +409,13 @@
   filterBtns.forEach((btn) => {
     btn.addEventListener('click', () => applyFilter(btn.dataset.filter || 'all'));
   });
+  if (filterBtns.length) {
+    moveFilterSlider(filterBtns.find((b) => b.classList.contains('is-active')) || filterBtns[0], true);
+    window.addEventListener('resize', () => {
+      const cur = filterBtns.find((b) => b.classList.contains('is-active'));
+      if (cur) moveFilterSlider(cur, true);
+    }, { passive: true });
+  }
 
   document.querySelectorAll('[data-jump-paper]').forEach((link) => {
     link.addEventListener('click', () => {
@@ -277,13 +429,33 @@
   });
 
   /* ============================================================
-     7a. Image Lightbox for After Hours Artwork
+     7a. Image Lightbox & After Hours 3D Micro-Tilt
      ============================================================ */
+  if (hasGsap && !reducedMotion && finePointer) {
+    document.querySelectorAll('.after-card').forEach((card) => {
+      const qrx = window.gsap.quickTo(card, 'rotationX', { duration: 0.4, ease: 'power3.out' });
+      const qry = window.gsap.quickTo(card, 'rotationY', { duration: 0.4, ease: 'power3.out' });
+      card.style.transformPerspective = '900px';
+      card.addEventListener('pointermove', (e) => {
+        const r = card.getBoundingClientRect();
+        const nx = (e.clientX - r.left) / Math.max(1, r.width) - 0.5;
+        const ny = (e.clientY - r.top) / Math.max(1, r.height) - 0.5;
+        qrx(-ny * 4.2);
+        qry(nx * 4.2);
+      }, { passive: true });
+      card.addEventListener('pointerleave', () => {
+        qrx(0);
+        qry(0);
+      });
+    });
+  }
+
   const lightbox = document.querySelector('[data-lightbox]');
   if (lightbox) {
     const lbImg = lightbox.querySelector('[data-lightbox-img]');
     const lbCap = lightbox.querySelector('[data-lightbox-caption]');
     const lbClose = lightbox.querySelector('[data-lightbox-close]');
+    const lbFig = lightbox.querySelector('.lightbox-figure');
 
     document.querySelectorAll('[data-lightbox-trigger]').forEach((fig) => {
       fig.addEventListener('click', () => {
@@ -292,7 +464,16 @@
         lbImg.src = img.currentSrc || img.src;
         lbImg.alt = img.alt || '';
         if (lbCap) lbCap.textContent = img.alt || '';
-        if (typeof lightbox.showModal === 'function') lightbox.showModal();
+        if (typeof lightbox.showModal === 'function') {
+          lightbox.showModal();
+          if (hasGsap && !reducedMotion && lbFig) {
+            window.gsap.fromTo(
+              lbFig,
+              { scale: 0.93, opacity: 0, y: 10 },
+              { scale: 1, opacity: 1, y: 0, duration: 0.36, ease: 'expo.out', clearProps: 'transform,opacity' }
+            );
+          }
+        }
       });
     });
 
@@ -427,6 +608,14 @@
   if (!ctx) return;
 
   const phaseButtons = [...document.querySelectorAll('[data-phase-index]')];
+  const phaseBars = phaseButtons.map((btn) => btn.querySelector('.phase-progress'));
+  const phaseTelemetryEl = document.querySelector('[data-phase-telemetry]');
+  const phaseTelemetryLabels = [
+    '64 tok · dense attn',
+    '24 tok · −62% pruned',
+    '4 KV banks · packed',
+    'draft tree · verify'
+  ];
   const N = 64;
   let width = 0;
   let height = 0;
@@ -435,7 +624,8 @@
   let phaseStart = performance.now();
   const PHASE_MS = 6400;
   let inView = true;
-  const pointer = { x: 0.65, y: 0.45, tx: 0.65, ty: 0.45 };
+  const pointer = { x: 0.65, y: 0.45, tx: 0.65, ty: 0.45, inside: false, cx: 0, cy: 0 };
+  const ripples = [];
 
   // Deterministic PRNG so layout is always reproducible and calm.
   let seed = 20261215;
@@ -476,6 +666,8 @@
       ],
       x: p0x,
       y: p0y,
+      vx: 0,
+      vy: 0,
       r: salient ? 3.0 : 2.1,
       a: salient ? 0.85 : 0.48,
       tone: salient ? 2 : 0
@@ -590,7 +782,32 @@
       const active = idx === phase;
       btn.classList.toggle('is-active', active);
       btn.setAttribute('aria-selected', active ? 'true' : 'false');
+      if (phaseBars[idx]) {
+        phaseBars[idx].style.transform = active ? 'scaleX(0.02)' : 'scaleX(0)';
+      }
     });
+    if (phaseTelemetryEl) {
+      phaseTelemetryEl.textContent = phaseTelemetryLabels[phase] || '';
+      if (hasGsap && !reducedMotion) {
+        window.gsap.fromTo(
+          phaseTelemetryEl,
+          { opacity: 0.2, y: 4 },
+          { opacity: 0.9, y: 0, duration: 0.34, ease: 'expo.out', clearProps: 'transform' }
+        );
+      }
+    }
+    if (!reducedMotion && width > 0) {
+      const cx = phase === 2 ? width * 0.65 : (phase === 3 ? width * 0.52 : width * 0.62);
+      const cy = height * 0.48;
+      ripples.push({
+        x: cx,
+        y: cy,
+        r: 14,
+        maxR: Math.min(width, height) * 0.36,
+        alpha: manual ? 0.34 : 0.2,
+        warm: phase === 1 || phase === 3
+      });
+    }
     if (reducedMotion || manual) drawFrame(performance.now(), reducedMotion);
   };
 
@@ -612,9 +829,19 @@
   };
 
   window.addEventListener('resize', resize, { passive: true });
+  const heroSection = canvas.closest('.hero');
+  if (heroSection) {
+    heroSection.addEventListener('pointerenter', () => { pointer.inside = true; });
+    heroSection.addEventListener('pointerleave', () => { pointer.inside = false; });
+  }
   window.addEventListener('pointermove', (e) => {
     pointer.tx = e.clientX / Math.max(1, window.innerWidth);
     pointer.ty = e.clientY / Math.max(1, window.innerHeight);
+    if (heroSection) {
+      const rect = canvas.getBoundingClientRect();
+      pointer.cx = e.clientX - rect.left;
+      pointer.cy = e.clientY - rect.top;
+    }
   }, { passive: true });
 
   if ('IntersectionObserver' in window) {
@@ -631,8 +858,13 @@
 
   const drawFrame = (now, snap = false) => {
     const t = now * 0.001;
-    if (!snap && now - phaseStart > PHASE_MS) {
+    const elapsed = now - phaseStart;
+    if (!snap && elapsed > PHASE_MS) {
       setPhase(phase + 1, false);
+    }
+    if (!snap && phaseBars[phase]) {
+      const pct = Math.min(1, Math.max(0.02, elapsed / PHASE_MS));
+      phaseBars[phase].style.transform = `scaleX(${pct.toFixed(4)})`;
     }
 
     pointer.x += (pointer.tx - pointer.x) * 0.05;
@@ -677,20 +909,51 @@
     }
     ctx.stroke();
 
-    // Smooth spring-like interpolation toward active phase targets
-    const ease = snap ? 1 : 0.068;
+    // Damped spring integration toward active phase targets (physical settle)
+    const stiffness = 0.036;
+    const damping = 0.78;
+    const scalarEase = snap ? 1 : 0.08;
     for (let i = 0; i < N; i++) {
       const n = nodes[i];
       const tgt = n.targets[phase];
-      n.x += (tgt.x - n.x) * ease;
-      n.y += (tgt.y - n.y) * ease;
-      n.r += (tgt.r - n.r) * ease;
-      n.a += (tgt.a - n.a) * ease;
-      n.tone += (tgt.tone - n.tone) * ease;
+      if (snap) {
+        n.x = tgt.x;
+        n.y = tgt.y;
+        n.vx = 0;
+        n.vy = 0;
+      } else {
+        n.vx = (n.vx + (tgt.x - n.x) * stiffness) * damping;
+        n.vy = (n.vy + (tgt.y - n.y) * stiffness) * damping;
+        n.x += n.vx;
+        n.y += n.vy;
+      }
+      n.r += (tgt.r - n.r) * scalarEase;
+      n.a += (tgt.a - n.a) * scalarEase;
+      n.tone += (tgt.tone - n.tone) * scalarEase;
     }
 
     const posX = (n) => n.x * width + px * (0.4 + (n.i % 5) * 0.14) + (snap ? 0 : Math.cos(t * n.driftSpeed + n.driftPhase) * 3.2);
     const posY = (n) => n.y * height + py * (0.4 + (n.i % 4) * 0.14) + (snap ? 0 : Math.sin(t * n.driftSpeed + n.driftPhase) * 3.2);
+
+    // Phase-switch impact rings (restrained observatory pulse)
+    if (!snap && ripples.length) {
+      for (let k = ripples.length - 1; k >= 0; k--) {
+        const rp = ripples[k];
+        rp.r += (rp.maxR - rp.r) * 0.085 + 1.4;
+        rp.alpha *= 0.92;
+        if (rp.alpha < 0.008) {
+          ripples.splice(k, 1);
+          continue;
+        }
+        ctx.strokeStyle = rp.warm
+          ? `rgba(223, 176, 122, ${rp.alpha.toFixed(3)})`
+          : `rgba(124, 183, 232, ${rp.alpha.toFixed(3)})`;
+        ctx.lineWidth = 1.25;
+        ctx.beginPath();
+        ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+    }
 
     // Phase-specific structural edges
     if (phase === 0 || phase === 1) {
@@ -774,14 +1037,51 @@
       }
     }
 
-    // Render token nodes
+    // Render token nodes + velocity trails during fast morphs + cursor attention chords
+    const canInteract = !snap && finePointer && pointer.inside;
     for (let i = 0; i < N; i++) {
       const n = nodes[i];
-      const x = posX(n);
-      const y = posY(n);
+      let x = posX(n);
+      let y = posY(n);
       const [r, g, b] = toneRGB(n.tone);
       const pulse = snap ? 1 : 0.9 + 0.1 * Math.sin(t * 2.1 + n.driftPhase);
       const alpha = Math.min(1, n.a * pulse);
+
+      // Interactive cursor attention chords on nearby active tokens
+      if (canInteract && alpha > 0.35) {
+        const dx = pointer.cx - x;
+        const dy = pointer.cy - y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < 155 && dist > 6) {
+          const pull = (1 - dist / 155);
+          x += (dx / dist) * pull * 8;
+          y += (dy / dist) * pull * 8;
+          ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, ${(pull * 0.28).toFixed(3)})`;
+          ctx.lineWidth = 0.85;
+          ctx.beginPath();
+          ctx.moveTo(x, y);
+          ctx.lineTo(pointer.cx, pointer.cy);
+          ctx.stroke();
+        }
+      }
+
+      // Subtle velocity trail only while morphing between phases
+      if (!snap && alpha > 0.4) {
+        const speed = Math.hypot(n.vx * width, n.vy * height);
+        if (speed > 1.8) {
+          const tx = x - n.vx * width * 3.4;
+          const ty = y - n.vy * height * 3.4;
+          const tGrad = ctx.createLinearGradient(tx, ty, x, y);
+          tGrad.addColorStop(0, `rgba(${r}, ${g}, ${b}, 0)`);
+          tGrad.addColorStop(1, `rgba(${r}, ${g}, ${b}, ${(Math.min(0.45, alpha * 0.45)).toFixed(3)})`);
+          ctx.strokeStyle = tGrad;
+          ctx.lineWidth = Math.max(1, n.r * 0.7);
+          ctx.beginPath();
+          ctx.moveTo(tx, ty);
+          ctx.lineTo(x, y);
+          ctx.stroke();
+        }
+      }
 
       if (n.r > 2.4 && alpha > 0.5) {
         ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${(alpha * 0.18).toFixed(3)})`;

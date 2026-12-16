@@ -68,6 +68,16 @@ body {
   overflow-x: clip;
 }
 
+body.research-site::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
 img,
 svg {
   display: block;
@@ -154,17 +164,39 @@ button {
   white-space: nowrap;
 }
 
+.masthead-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  line-height: 1.08;
+}
+
+.masthead-sub {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 0.72rem;
+  letter-spacing: 0.035em;
+  color: rgba(223, 176, 122, 0.78);
+  transition: color 0.3s var(--ease);
+}
+
+.masthead-name:hover .masthead-sub {
+  color: var(--accent);
+}
+
 .locale-zh .masthead-title {
   letter-spacing: 0.04em;
 }
 
 .masthead-name img {
   border-radius: 7px;
-  transition: transform 0.45s var(--ease);
+  transition: transform 0.45s var(--ease), filter 0.45s var(--ease);
 }
 
 .masthead-name:hover img {
   transform: scale(1.06) rotate(8deg);
+  filter: drop-shadow(0 0 8px rgba(223, 176, 122, 0.35));
 }
 
 .primary-nav {
@@ -570,23 +602,30 @@ button {
   transform: scale(1.018);
 }
 
-.portrait-motto {
-  margin-top: 12px;
-  font-family: var(--serif);
-  font-style: italic;
-  font-size: 1.06rem;
-  letter-spacing: 0.04em;
-  color: var(--accent);
-  opacity: 0.9;
-  text-align: center;
+.portrait-sheen {
+  position: absolute;
+  inset: -12% -60%;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    112deg,
+    transparent 38%,
+    rgba(240, 236, 228, 0.06) 47%,
+    rgba(223, 176, 122, 0.16) 50%,
+    rgba(124, 183, 232, 0.08) 53%,
+    transparent 62%
+  );
+  transform: translateX(-110%);
+  opacity: 0;
 }
 
 .field-console {
   padding: 14px 16px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: rgba(9, 14, 23, 0.76);
+  background: rgba(9, 14, 23, 0.78);
   backdrop-filter: blur(12px);
+  box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.04);
 }
 
 .phase-tabs {
@@ -597,25 +636,47 @@ button {
 
 .phase-tab {
   position: relative;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 2px;
-  padding: 8px 9px;
+  padding: 8px 9px 10px;
   border-radius: var(--radius-sm);
   border: 1px solid transparent;
   background: rgba(255, 255, 255, 0.02);
   text-align: left;
-  transition: background-color 0.25s var(--ease), border-color 0.25s var(--ease);
+  transition: background-color 0.25s var(--ease), border-color 0.25s var(--ease), transform 0.22s var(--ease);
 }
 
 .phase-tab:hover {
   background: rgba(255, 255, 255, 0.05);
 }
 
+.phase-tab:active {
+  transform: scale(0.98);
+}
+
 .phase-tab.is-active {
   background: rgba(223, 176, 122, 0.11);
   border-color: rgba(223, 176, 122, 0.42);
+}
+
+.phase-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--cool));
+  transform-origin: left center;
+  transform: scaleX(0);
+  opacity: 0;
+  transition: opacity 0.25s var(--ease);
+}
+
+.phase-tab.is-active .phase-progress {
+  opacity: 0.95;
 }
 
 .phase-num {
@@ -639,11 +700,30 @@ button {
   color: var(--ink);
 }
 
+.field-foot {
+  margin-top: 10px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
 .field-note {
-  margin: 10px 0 0;
+  margin: 0;
+  flex: 1 1 auto;
+  min-width: 0;
   font-size: 0.75rem;
   line-height: 1.5;
   color: var(--ink-3);
+}
+
+.phase-telemetry {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  color: var(--cool);
+  white-space: nowrap;
+  opacity: 0.9;
 }
 
 /* Hero Facts Strip */
@@ -1051,18 +1131,23 @@ button {
 .stack-stage {
   position: sticky;
   top: calc(var(--header-h) + 28px);
+  perspective: 960px;
 }
 
 .stack-stage-inner {
   padding: 20px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: radial-gradient(ellipse 85% 65% at 50% 45%, rgba(20, 31, 49, 0.7) 0%, rgba(10, 15, 24, 0.95) 100%);
+  background: radial-gradient(ellipse 85% 65% at 50% 45%, rgba(20, 31, 49, 0.72) 0%, rgba(10, 15, 24, 0.96) 100%);
+  transform-style: preserve-3d;
+  will-change: transform;
+  box-shadow: 0 24px 48px -28px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.04);
 }
 
 .stack-diagram svg {
   width: 100%;
   height: auto;
+  overflow: visible;
 }
 
 .diag-plane {
@@ -1095,6 +1180,28 @@ button {
   fill: url(#planeActive);
   stroke: var(--accent);
   stroke-width: 1.5;
+  filter: drop-shadow(0 0 14px rgba(223, 176, 122, 0.22));
+}
+
+.diag-plane.is-active[data-plane="compute"] .plane-glyph rect:nth-child(odd),
+.diag-plane.is-active[data-plane="decoding"] .plane-glyph circle,
+.diag-plane.is-active[data-plane="agents"] .plane-glyph circle {
+  animation: glyphBreath 2.4s ease-in-out infinite;
+}
+
+.diag-plane.is-active[data-plane="serving"] .plane-glyph path {
+  stroke-dasharray: 18 10;
+  animation: streamFlow 1.6s linear infinite;
+}
+
+@keyframes glyphBreath {
+  0%, 100% { opacity: 0.72; }
+  50% { opacity: 1; }
+}
+
+@keyframes streamFlow {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -28; }
 }
 
 .diag-plane.is-active .plane-id,
@@ -1171,31 +1278,51 @@ button {
 }
 
 .pub-filters {
-  display: flex;
+  position: relative;
+  display: inline-flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(11, 17, 27, 0.72);
+}
+
+.filter-slider {
+  position: absolute;
+  top: 4px;
+  left: 0;
+  height: calc(100% - 8px);
+  border-radius: 999px;
+  background: var(--ink);
+  pointer-events: none;
+  opacity: 0;
+  z-index: 0;
 }
 
 .filter-pill {
+  position: relative;
+  z-index: 1;
   padding: 6px 13px;
   border-radius: 999px;
-  border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid transparent;
+  background: transparent;
   font-size: 0.8rem;
   color: var(--ink-3);
-  transition: border-color 0.25s var(--ease), color 0.25s var(--ease), background-color 0.25s var(--ease);
+  transition: color 0.25s var(--ease), background-color 0.25s var(--ease);
 }
 
 .filter-pill:hover {
   color: var(--ink);
-  border-color: var(--line-strong);
 }
 
 .filter-pill.is-active {
   color: #070a10;
-  background: var(--ink);
-  border-color: var(--ink);
   font-weight: 560;
+}
+
+.pub-filters:not(.has-slider) .filter-pill.is-active {
+  background: var(--ink);
 }
 
 .publication-list ol.bibliography {
@@ -1497,6 +1624,42 @@ button {
   font-size: 0.8rem;
   line-height: 1.5;
   color: var(--ink-3);
+}
+
+.telemetry-wave {
+  position: relative;
+  margin-top: 22px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.telemetry-wave svg {
+  width: 100%;
+  height: 40px;
+  display: block;
+  overflow: visible;
+}
+
+.telemetry-wave .wave-beacon {
+  animation: beaconPulse 2.4s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes beaconPulse {
+  0%, 100% { transform: scale(0.92); opacity: 0.75; }
+  50% { transform: scale(1.35); opacity: 1; }
+}
+
+.telemetry-wave-tag {
+  align-self: flex-end;
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  color: rgba(223, 176, 122, 0.72);
 }
 
 .systems-grid {
@@ -2392,6 +2555,10 @@ button {
     padding-bottom: 10px;
   }
 
+  .masthead-sub {
+    display: none;
+  }
+
   .primary-nav {
     order: 3;
     width: 100%;
@@ -2441,6 +2608,10 @@ button {
 
   .phase-tabs {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pub-filters {
+    border-radius: 14px;
   }
 
   .about-facts,
@@ -2501,8 +2672,17 @@ button {
   }
 
   .status-dot,
-  .spine-pulse {
+  .spine-pulse,
+  .telemetry-wave .wave-beacon,
+  .diag-plane.is-active .plane-glyph rect,
+  .diag-plane.is-active .plane-glyph circle,
+  .diag-plane.is-active .plane-glyph path {
     animation: none;
+  }
+
+  .portrait-sheen,
+  .phase-progress {
+    display: none;
   }
 
   *,

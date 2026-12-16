@@ -57,9 +57,9 @@ layout: research-site
           <span class="corner tr" aria-hidden="true"></span>
           <span class="corner bl" aria-hidden="true"></span>
           <span class="corner br" aria-hidden="true"></span>
+          <span class="portrait-sheen" aria-hidden="true"></span>
           <img class="portrait-img portrait-color" src="assets/img/portrait-color.webp" width="720" height="900" alt="{{ copy.portrait_alt | escape }}" fetchpriority="high">
         </div>
-        <figcaption class="portrait-motto" lang="la">{{ copy.brand_motto | escape }}</figcaption>
       </figure>
 
       <div class="field-console" role="region" aria-label="{{ copy.field_label | escape }}">
@@ -68,10 +68,14 @@ layout: research-site
             <button type="button" class="phase-tab{% if forloop.first %} is-active{% endif %}" role="tab" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}" data-phase-index="{{ forloop.index0 }}">
               <span class="phase-num">0{{ forloop.index }}</span>
               <span class="phase-name">{{ phase | escape }}</span>
+              <span class="phase-progress" aria-hidden="true"></span>
             </button>
           {% endfor %}
         </div>
-        <p class="field-note">{{ copy.field_note | escape }}</p>
+        <div class="field-foot">
+          <p class="field-note">{{ copy.field_note | escape }}</p>
+          <span class="phase-telemetry" data-phase-telemetry aria-hidden="true">64 tok · dense</span>
+        </div>
       </div>
     </aside>
   </div>
@@ -293,7 +297,8 @@ layout: research-site
           <p class="section-intro">{{ copy.publications_intro | escape }}</p>
         </header>
 
-        <div class="pub-filters" role="group" aria-label="{{ copy.filter_label | escape }}">
+        <div class="pub-filters" role="group" aria-label="{{ copy.filter_label | escape }}" data-filter-bar>
+          <span class="filter-slider" aria-hidden="true"></span>
           <button type="button" class="filter-pill is-active" data-filter="all">{{ copy.filter_all | escape }}</button>
           <button type="button" class="filter-pill" data-filter="compute">{{ copy.layer_names.compute | escape }}</button>
           <button type="button" class="filter-pill" data-filter="decoding">{{ copy.layer_names.decoding | escape }}</button>
@@ -360,6 +365,29 @@ layout: research-site
             </div>
           {% endfor %}
         </dl>
+
+        <div class="telemetry-wave" data-telemetry-wave aria-hidden="true">
+          <svg viewBox="0 0 720 42" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="waveStroke" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#7cb7e8" stop-opacity="0.35"/>
+                <stop offset="45%" stop-color="#dfb07a" stop-opacity="0.95"/>
+                <stop offset="100%" stop-color="#7cb7e8" stop-opacity="0.7"/>
+              </linearGradient>
+              <linearGradient id="waveBand" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#dfb07a" stop-opacity="0.11"/>
+                <stop offset="100%" stop-color="#dfb07a" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <rect x="0" y="13" width="720" height="14" fill="rgba(223, 176, 122, 0.045)"/>
+            <line x1="0" y1="13" x2="720" y2="13" stroke="rgba(223, 176, 122, 0.16)" stroke-dasharray="3 5" stroke-width="1"/>
+            <line x1="0" y1="27" x2="720" y2="27" stroke="rgba(223, 176, 122, 0.16)" stroke-dasharray="3 5" stroke-width="1"/>
+            <path class="wave-fill" d="M0 32 C 40 31, 68 23, 108 20 C 148 18, 180 22, 224 19 C 268 17, 304 22, 348 19 C 392 17, 430 22, 474 20 C 518 18, 556 21, 600 19 C 644 18, 682 21, 720 19 L 720 42 L 0 42 Z" fill="url(#waveBand)"/>
+            <path class="wave-line" d="M0 32 C 40 31, 68 23, 108 20 C 148 18, 180 22, 224 19 C 268 17, 304 22, 348 19 C 392 17, 430 22, 474 20 C 518 18, 556 21, 600 19 C 644 18, 682 21, 720 19" stroke="url(#waveStroke)" stroke-width="1.6" stroke-linecap="round"/>
+            <circle class="wave-beacon" cx="720" cy="19" r="3.2" fill="#dfb07a"/>
+          </svg>
+          <span class="telemetry-wave-tag">STEADY-STATE BAND · Δ &lt; 6%</span>
+        </div>
       </article>
 
       <div class="systems-grid">
