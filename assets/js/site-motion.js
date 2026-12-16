@@ -516,6 +516,173 @@
   }
 
   /* ============================================================
+     7c. LoopX Double-Diamond Interactive Showcase & Orbital Motion
+     ============================================================ */
+  const loopxStage = document.querySelector('[data-loopx-stage]');
+  if (loopxStage) {
+    const lxTabs = [...loopxStage.querySelectorAll('[data-loopx-tab]')];
+    const lxPanels = [...loopxStage.querySelectorAll('[data-loopx-panel]')];
+    const lxZones = [...loopxStage.querySelectorAll('[data-lx-zone]')];
+    const lxBars = lxTabs.map((b) => b.querySelector('.loopx-tab-progress'));
+    const lxFrame = loopxStage.querySelector('.loopx-frame');
+    const lxSheen = loopxStage.querySelector('.loopx-sheen');
+    const orbitPath = loopxStage.querySelector('#loopx-orbit-path');
+    const pulseDot = loopxStage.querySelector('.lx-pulse-dot');
+    const pulseHalo = loopxStage.querySelector('.lx-pulse-halo');
+    const drawShapes = [...loopxStage.querySelectorAll('.lx-poly, .lx-return-arc')];
+
+    let lxIdx = 0;
+    let lxStart = performance.now();
+    let lxPaused = false;
+    let lxInView = false;
+    const LX_MS = 7400;
+
+    const activateLx = (idx, animatePanel = true) => {
+      lxIdx = ((idx % lxTabs.length) + lxTabs.length) % lxTabs.length;
+      lxStart = performance.now();
+      const activeId = lxTabs[lxIdx]?.dataset.loopxTab;
+
+      lxTabs.forEach((btn, i) => {
+        const on = i === lxIdx;
+        btn.classList.toggle('is-active', on);
+        btn.setAttribute('aria-selected', on ? 'true' : 'false');
+        if (lxBars[i]) lxBars[i].style.transform = on ? 'scaleX(0.03)' : 'scaleX(0)';
+      });
+
+      lxZones.forEach((z) => {
+        z.classList.toggle('is-active', z.dataset.lxZone === activeId);
+      });
+
+      lxPanels.forEach((panel) => {
+        const on = panel.dataset.loopxPanel === activeId;
+        panel.classList.toggle('is-active', on);
+        if (on && animatePanel && hasGsap && !reducedMotion) {
+          window.gsap.fromTo(
+            panel,
+            { opacity: 0.2, y: 10 },
+            { opacity: 1, y: 0, duration: 0.42, ease: 'expo.out', clearProps: 'transform,opacity' }
+          );
+        }
+      });
+    };
+
+    lxTabs.forEach((btn, i) => {
+      btn.addEventListener('click', () => {
+        lxPaused = true;
+        activateLx(i, true);
+        if (lxBars[i]) lxBars[i].style.transform = 'scaleX(1)';
+      });
+    });
+
+    lxZones.forEach((z) => {
+      z.addEventListener('click', () => {
+        const targetIdx = lxTabs.findIndex((b) => b.dataset.loopxTab === z.dataset.lxZone);
+        if (targetIdx >= 0) {
+          lxPaused = true;
+          activateLx(targetIdx, true);
+          if (lxBars[targetIdx]) lxBars[targetIdx].style.transform = 'scaleX(1)';
+        }
+      });
+    });
+
+    loopxStage.addEventListener('pointerenter', () => { lxPaused = true; });
+    loopxStage.addEventListener('pointerleave', () => {
+      lxPaused = false;
+      lxStart = performance.now();
+    });
+
+    // 3D optical tilt on LoopX portrait frame
+    if (lxFrame && hasGsap && !reducedMotion && finePointer) {
+      const qrx = window.gsap.quickTo(lxFrame, 'rotationX', { duration: 0.42, ease: 'power3.out' });
+      const qry = window.gsap.quickTo(lxFrame, 'rotationY', { duration: 0.42, ease: 'power3.out' });
+      lxFrame.addEventListener('pointermove', (e) => {
+        const r = lxFrame.getBoundingClientRect();
+        const nx = (e.clientX - r.left) / Math.max(1, r.width) - 0.5;
+        const ny = (e.clientY - r.top) / Math.max(1, r.height) - 0.5;
+        qrx(-ny * 7);
+        qry(nx * 7);
+      }, { passive: true });
+      lxFrame.addEventListener('pointerleave', () => {
+        qrx(0);
+        qry(0);
+      });
+    }
+
+    // Scroll-triggered Double-Diamond Draw-On + one-shot portrait light sweep
+    if ('IntersectionObserver' in window) {
+      let drawn = false;
+      if (hasGsap && !reducedMotion) {
+        drawShapes.forEach((shape) => {
+          if (typeof shape.getTotalLength === 'function') {
+            const len = shape.getTotalLength();
+            shape.dataset.origDash = shape.getAttribute('stroke-dasharray') || '';
+            shape.style.strokeDasharray = `${len}`;
+            shape.style.strokeDashoffset = `${len}`;
+          }
+        });
+      }
+
+      new IntersectionObserver((entries) => {
+        lxInView = !!entries[0]?.isIntersecting;
+        if (lxInView && !drawn) {
+          drawn = true;
+          lxStart = performance.now();
+          if (hasGsap && !reducedMotion) {
+            window.gsap.to(drawShapes, {
+              strokeDashoffset: 0,
+              duration: 1.25,
+              stagger: 0.16,
+              ease: 'expo.out',
+              onComplete: () => {
+                drawShapes.forEach((shape) => {
+                  shape.style.strokeDasharray = shape.dataset.origDash || '';
+                  shape.style.strokeDashoffset = '';
+                });
+              }
+            });
+            if (lxSheen) {
+              window.gsap.fromTo(
+                lxSheen,
+                { xPercent: -115, opacity: 0.85 },
+                { xPercent: 120, opacity: 0, duration: 1.05, delay: 0.2, ease: 'power2.inOut' }
+              );
+            }
+          }
+        }
+      }, { threshold: 0.2 }).observe(loopxStage);
+    }
+
+    // Continuous figure-eight Keep Looping orbital particle + synced tab progress
+    if (!reducedMotion && orbitPath && pulseDot && pulseHalo && typeof orbitPath.getTotalLength === 'function') {
+      const totalLen = orbitPath.getTotalLength();
+      const tickLoopx = (now) => {
+        if (lxInView) {
+          const u = ((now * 0.00011) % 1);
+          const pt = orbitPath.getPointAtLength(u * totalLen);
+          pulseDot.setAttribute('cx', pt.x.toFixed(1));
+          pulseDot.setAttribute('cy', pt.y.toFixed(1));
+          pulseHalo.setAttribute('cx', pt.x.toFixed(1));
+          pulseHalo.setAttribute('cy', pt.y.toFixed(1));
+
+          if (!lxPaused) {
+            const elapsed = now - lxStart;
+            if (elapsed > LX_MS) {
+              activateLx(lxIdx + 1, true);
+            } else if (lxBars[lxIdx]) {
+              const ratio = Math.min(1, Math.max(0.03, elapsed / LX_MS));
+              lxBars[lxIdx].style.transform = `scaleX(${ratio.toFixed(4)})`;
+            }
+          }
+        }
+        requestAnimationFrame(tickLoopx);
+      };
+      requestAnimationFrame(tickLoopx);
+    }
+
+    activateLx(0, false);
+  }
+
+  /* ============================================================
      7b. Corner Interactive Companion: Loopback Mina
      Spritesheet: 8 cols x 4 rows (Row 0 idle, Row 1 wave, Row 2-3 16 gaze angles)
      ============================================================ */

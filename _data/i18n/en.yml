@@ -179,6 +179,34 @@ projects:
     org: Xidian University
     text: Contributed to foot-disease classification from ordinary photos and explored translating visible-light photos into X-ray-style images with conditional diffusion models.
 
+loopx:
+  kicker: Field note · Dec 2026
+  title: LoopX Doctoral Venture Camp
+  meta: Shenzhen Loop Area Institute × Shenzhen innoX
+  intro: In December 2026, I joined the LoopX Doctoral Venture Camp co-hosted by Shenzhen Loop Area Institute and Shenzhen innoX. Over three days, our team worked on an everyday personal-care hardware concept—writing down falsifiable assumptions, interviewing users, mapping journeys, and reworking the product definition. Three notes stayed with me.
+  photo_badge: LOOPX · SLAI × INNOX · 2026.12
+  photo_alt: Yizhuo Liang at the 2026 LoopX Doctoral Venture Camp
+  diamond_left: Problem space
+  diamond_right: Solution space
+  diamond_pivot: Reframe
+  diamond_loop: Keep Looping
+  notes:
+    - id: problem
+      num: "01"
+      phase: Discover → Define
+      title: Strip away "AI" before testing the need
+      text: Researchers naturally look for nails that fit their technical hammer. Cross out "AI" and "multimodal" from a pitch and ask whether a user still recognizes the moment it fixes. Writing down how you could be wrong before an interview beats collecting polite nods.
+    - id: bridge
+      num: "02"
+      phase: Reframe
+      title: Separate buying from staying
+      text: In many hardware and tool categories, the decision-maker, payer, and daily user are different people. Separating purchase, first unboxing, and repeat use a month later often reveals that hesitation or friction—not raw performance—stops adoption.
+    - id: solution
+      num: "03"
+      phase: Develop → Loop
+      title: The last 30% decides what ships
+      text: In research, getting 70% of the way often proves the idea. In products, the remaining stretch—mechanical details, delivery boundaries, and field testing—does the real work. Hand a minimal version to users early, watch where they stall, and loop again.
+
 contact_title: Contact
 contact_intro: Email is the best way to reach me. Happy to talk about efficient inference, agent systems, or running LLMs in production.
 email_label: Email

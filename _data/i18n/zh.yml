@@ -18,7 +18,7 @@ about: 关于
 research: 研究
 publications: 论文
 nav_projects: 项目
-nav_after_hours: 工坊
+nav_after_hours: 造物
 cv: 简历
 contact: 联系
 back_top: 回到顶部
@@ -179,6 +179,34 @@ projects:
     org: 西安电子科技大学
     text: 我参与了用普通足部照片识别疾病的项目，也尝试用条件扩散模型把这些照片转换成类似 X 光片的图像。
 
+loopx:
+  kicker: 现场笔记 · 2026.12
+  title: LoopX 博士创业探索营
+  meta: 深圳河套学院 × 深圳科创学院（Shenzhen innoX）
+  intro: 2026 年 12 月参加了河套学院与深圳科创学院合办的 LoopX 博士创业探索营。三天里，我们小组围绕日常个人护理硬件，从写下原始假设出发，做用户访谈、拆旅程，再推翻重来，完整走完一轮产品定义。这次经历让我从一线硬科技创业的视角重新看技术落地，留了三条笔记。
+  photo_badge: LOOPX · SLAI × INNOX · 2026.12
+  photo_alt: 梁毅卓参加 2026 LoopX 博士创业探索营的个人照片
+  diamond_left: 问题空间
+  diamond_right: 方案空间
+  diamond_pivot: 需求重塑
+  diamond_loop: Keep Looping · 迭代不止
+  notes:
+    - id: problem
+      num: "01"
+      phase: 发现与定义
+      title: 先拿掉「AI」，再问需求
+      text: 做科研容易拿着技术找场景。把项目介绍里的「多模态」「智能」全划掉，剩下的东西用户还认不认？访谈前先写下「如果我错了，最可能错在哪」，再去听能推翻自己的反例，比攒一堆赞成票管用。
+    - id: bridge
+      num: "02"
+      phase: 需求重塑
+      title: 把「买单」和「留下来」拆开看
+      text: 在很多硬件和工具里，做决定的人、付钱的人和每天使用的人不是同一个。把下单、拆箱上手和一个月后还在用分开看，让人搁置的往往是操作时的顾虑和嫌麻烦，未必是性能不够。
+    - id: solution
+      num: "03"
+      phase: 原型与迭代
+      title: 最后 30% 的脏活决定能不能落地
+      text: 写论文做到 70% 通常就能讲清方法；做产品时，剩下的结构、交付细节和现场试错才最费工夫。别等一套完美方案，先把最小原型交给真实用户，看他们卡在哪一步，再继续下一轮迭代。
+
 contact_title: 联系
 contact_intro: 发邮件最方便，欢迎聊高效推理、智能体系统，或者大模型线上部署的事。
 email_label: 邮箱
@@ -189,9 +217,9 @@ wechat_kicker: 微信 · 扫码添加
 wechat_hint: 扫码添加微信，欢迎备注姓名与来意。
 wechat_alt: 梁毅卓的微信二维码
 
-after_hours_kicker: 夜间工坊
-after_hours_title: 夜间工坊
-after_hours_intro: 工作之余，我喜欢折腾桌宠、复刻硬件，也做游戏和 3D 打印。
+after_hours_kicker: 科研之外
+after_hours_title: 科研之外
+after_hours_intro: 论文和项目之外，我喜欢折腾桌宠、复刻硬件，也做游戏和 3D 打印。
 mina_wake: 和 Mina 打招呼
 mina_show: 唤出 Mina
 mina_hide: 收起 Mina
