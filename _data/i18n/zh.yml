@@ -57,7 +57,7 @@ field_note: 注意力、Token 剪枝、KV 缓存压缩与推测解码。
 
 about_title: 从数学到模型系统
 about_paragraphs:
-  - 我在海外求学近十年。本科在英国兰卡斯特大学学数学，后来到杜伦大学读科学计算与数据分析硕士。做硕士论文时，我写了三种下黑白棋的智能体，分别用 Minimax 搜索、蒙特卡洛树搜索和深度 Q 网络（DQN），比较它们的胜率和计算开销。
+  - 13 岁起，我独自去新加坡读书，从 O-level 读到 A-level，也曾在学生会参与组织校内外活动。近十年的海外求学后来延续到英国：本科在兰卡斯特大学学数学，硕士在杜伦大学读科学计算与数据分析。做硕士论文时，我写了三种下黑白棋的智能体，分别用 Minimax 搜索、蒙特卡洛树搜索和深度 Q 网络（DQN），比较它们的胜率和计算开销。
   - 2024 年，我开始在西安电子科技大学网络与信息安全学院攻读计算机科学与技术博士学位；2025 年起在深圳河套学院参加博士联合培养。我现在研究大模型推理效率，也参与开发大模型服务、Graph-RAG 知识库、医疗智能体原型和文档解析系统，同时和医疗、能源、水务领域的合作方一起梳理需求和数据流向，讨论技术方案。
 about_facts:
   - label: 背景
@@ -67,23 +67,48 @@ about_facts:
   - label: 工作方式
     text: 做推理研究，也开发和维护线上服务
 path_title: 求学路线
+path_hint: 点击节点查看各站
 path:
-  - year: '2021'
+  - id: sg
+    year: '2013'
+    short: 新加坡
+    place: 新加坡（O-level 至 A-level）
+    detail: 13 岁起独自求学 · 学生会
+    where: 新加坡
+    coords: 1.35°N · 103.82°E
+    note: 13 岁起独自在海外生活与学习，完成中学到预科阶段，并在学生会协助组织校内外活动。
+  - id: lan
+    year: '2021'
+    short: 兰卡斯特
     place: 兰卡斯特大学
     detail: 数学学士
     where: 英国兰卡斯特
-  - year: '2022'
+    coords: 54.05°N · 2.80°W
+    note: 本科三年系统学习数学，养成把问题拆细、算清每一步开销的习惯。
+  - id: dur
+    year: '2022'
+    short: 杜伦
     place: 杜伦大学
     detail: 科学计算与数据分析硕士
     where: 英国杜伦
-  - year: '2024'
+    coords: 54.78°N · 1.58°W
+    note: 转向高性能计算与数据建模，毕业论文对比了三类黑白棋博弈智能体。
+  - id: xa
+    year: '2024'
+    short: 西安
     place: 西安电子科技大学
     detail: 计算机科学与技术博士在读
     where: 中国西安
-  - year: '2025'
+    coords: 34.26°N · 108.94°E
+    note: 进入网络与信息安全学院，聚焦大模型推理效率与可信系统。
+  - id: sz
+    year: '2025'
+    short: 深圳
     place: 深圳河套学院
     detail: 博士联合培养
     where: 中国深圳
+    coords: 22.54°N · 114.06°E
+    note: 博士联合培养阶段，在推理算法之外把网关、计费和医疗系统做到线上可用。
 
 research_title: 大模型推理与系统
 research_intro: 学数学时，我习惯把复杂问题拆开，分别算出每一步的开销。现在做大模型，从模型计算、解码到服务网关和智能体，我也会先看时间花在了哪里。比如在四张 GPU 上评测 DeepSeek 时，我单独分析了首批请求对尾延迟测量的影响。
@@ -122,6 +147,25 @@ layers:
       - { key: wan2026hallux, label: Comput. J. 2026 }
 layer_papers: 论文
 layer_projects: 项目
+minilab:
+  prune_title: Token / KV 剪枝试玩
+  prune_label: 保留比例
+  prune_unit: 个 Token 保留
+  spec_title: 推测解码验证流程
+  spec_replay: 重放
+  spec_prefix: 上下文
+  spec_draft: 草稿预测
+  spec_verify: 主模型验证
+  spec_legend: 蓝色为草稿一次猜出，金色为单步并行验证通过，红框处修正。
+  serving_title: 网关与多卡稳态基准
+  serving_items:
+    - 66 个模型统一路由与计量计费
+    - 5,000 闭环并发 · 五方对账 0 差错
+    - 82.3 万 tok/min · 稳态波动 < 6%
+  agents_title: 长任务跨阶段状态复用
+  agents_items:
+    - 检索 → 抽取 → 工具调用共享上下文缓存
+    - 减少重复预填充，降低端到端时延
 
 publications_title: 精选论文
 publications_intro: 已录用与已发表论文。
@@ -161,22 +205,27 @@ projects:
   - name: Graph-RAG 医疗知识库
     period: 2026.02 至今
     org: 深圳河套学院
+    role: 架构与 PRD · 解析/图谱/检索实现
     text: 我负责设计系统架构、划分模块、制定接口规范和编写产品需求文档（PRD）；实现文档解析、切块、知识图谱抽取与基于 Neo4j 的社区检索，并接入了基于视觉语言模型的 OCR。
   - name: 生产级 OCR 与 PDF 解析服务
     period: 2025.02 – 2025.11
     org: 西安电子科技大学
+    role: 独立设计、开发与 Docker Swarm 运维
     text: 我独立设计、开发并运维这套服务。它部署在 Docker Swarm 上，支持本地 OCR 工具链和视觉语言模型。为应对高并发、批量超时和服务异常，我加入了重试、冷却、自动恢复和降级机制。
   - name: 医疗智能体原型
     period: 2025 至今
     org: 深圳河套学院
+    role: 核心开发 · 多步链路与医疗风险控制
     text: 我参与开发了一个医疗智能体原型。它把复杂的临床问题拆成几步，结合知识检索、结构化信息抽取和工具调用。我们也在研究如何解释推理过程、控制医疗风险。
   - name: 服务器自动化运维平台
     period: 2024.12 – 2026.04
     org: 深圳河套学院
+    role: 监控采集、告警与异常进程处置
     text: 监控实验室服务器的 CPU、GPU、内存、磁盘读写、容器和服务状态，按规则发送告警，并自动处置高风险异常进程。
   - name: 足部健康 AI 诊断
     period: 2024 – 2025
     org: 西安电子科技大学
+    role: 核心参与 · 分类模型与扩散跨模态生成
     text: 我参与了用普通足部照片识别疾病的项目，也尝试用条件扩散模型把这些照片转换成类似 X 光片的图像。
 
 loopx:
@@ -229,6 +278,25 @@ mina_show: 唤出 Mina
 mina_hide: 收起 Mina
 mina_toggle_label: Loopback Mina 桌宠
 mina_bubble: "三块屏都在跑。"
+mina_workshop_bubble: "欢迎逛逛科研之外的桌面。"
+deck_hint: 悬停或点击实拍图上的任意按键查看动作
+deck_zoom: 放大实拍
+deck_keys:
+  - { key: "K01", label: "AGENT 1", desc: "切换到 1 号会话（Stream Deck 插件开发窗口）" }
+  - { key: "K02", label: "AGENT 2", desc: "切换到 2 号会话（项目代码阅读与改动）" }
+  - { key: "K03", label: "AGENT 3", desc: "切换到 3 号自动化任务会话" }
+  - { key: "K04", label: "AGENT 4", desc: "切换到 4 号自动化任务会话" }
+  - { key: "K05", label: "AGENT 5", desc: "切换到 5 号自动化任务会话" }
+  - { key: "K06", label: "SIDE", desc: "切换侧边栏视图，快速对照文件与会话" }
+  - { key: "K07", label: "批准", desc: "一键批准当前等待确认的命令或改动" }
+  - { key: "K08", label: "拒绝", desc: "一键驳回当前审批请求，立刻打断执行" }
+  - { key: "K09", label: "新任务", desc: "在当前工作区新建一条干净任务会话" }
+  - { key: "K10", label: "PLAN", desc: "在 Plan Mode 与直接执行之间一键切换" }
+  - { key: "K11", label: "CODEX", desc: "唤出并聚焦桌面 Codex 主窗口" }
+  - { key: "K12", label: "推理 −", desc: "下调推理强度档位，日常小改更快响应" }
+  - { key: "K13", label: "推理 +", desc: "上调推理强度档位，复杂排错更稳" }
+  - { key: "K14", label: "SKILL", desc: "快速打开技能列表并触发常用工作流" }
+  - { key: "K15", label: "翻页 >", desc: "翻到下一页扩展按键页" }
 after_items:
   mina:
     tag: 2D → 3D

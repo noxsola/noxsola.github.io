@@ -258,6 +258,53 @@
   }
 
   /* ============================================================
+     5b. 01 About: Interactive 5-City Observatory Route Map
+     ============================================================ */
+  const routeCard = document.querySelector('[data-route-card]');
+  if (routeCard) {
+    const mapNodes = [...routeCard.querySelectorAll('[data-route-node]')];
+    const mapArcs = [...routeCard.querySelectorAll('[data-arc-to]')];
+    const stopItems = [...routeCard.querySelectorAll('[data-route-stop]')];
+    const coordsEl = routeCard.querySelector('[data-route-coords]');
+    const noteEl = routeCard.querySelector('[data-route-note]');
+
+    const selectRouteStop = (id) => {
+      if (!id) return;
+      mapNodes.forEach((n) => n.classList.toggle('is-active', n.dataset.routeNode === id));
+      const arcTarget = id === 'sg' ? 'lan' : id;
+      mapArcs.forEach((a) => a.classList.toggle('is-active', a.dataset.arcTo === arcTarget));
+      stopItems.forEach((li) => {
+        const on = li.dataset.routeStop === id;
+        li.classList.toggle('is-active', on);
+        const btn = li.querySelector('.route-stop-btn');
+        if (btn) btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        if (on) {
+          if (coordsEl && li.dataset.coords) coordsEl.textContent = li.dataset.coords;
+          if (noteEl && li.dataset.note) noteEl.textContent = li.dataset.note;
+        }
+      });
+    };
+
+    mapNodes.forEach((node) => {
+      const id = node.dataset.routeNode;
+      node.addEventListener('click', () => selectRouteStop(id));
+      node.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          selectRouteStop(id);
+        }
+      });
+    });
+
+    stopItems.forEach((li) => {
+      const btn = li.querySelector('.route-stop-btn');
+      if (btn) {
+        btn.addEventListener('click', () => selectRouteStop(li.dataset.routeStop));
+      }
+    });
+  }
+
+  /* ============================================================
      6. Interactive LLM Stack Workspace & Isometric Diagram
      ============================================================ */
   const workspace = document.querySelector('[data-stack-workspace]');
@@ -265,11 +312,94 @@
     const layers = [...workspace.querySelectorAll('[data-stack-layer]')];
     const planes = [...workspace.querySelectorAll('[data-plane]')];
     const readouts = [...workspace.querySelectorAll('[data-readout]')];
+    const minilabs = [...workspace.querySelectorAll('[data-minilab]')];
     const planeBaseY = { agents: 12, serving: 108, decoding: 204, compute: 300 };
 
+    // L1: Token / KV pruning sandbox
+    const pruneSlider = workspace.querySelector('[data-prune-slider]');
+    const pruneTokens = [...workspace.querySelectorAll('[data-prune-tokens] .ml-tok')];
+    const pruneStat = workspace.querySelector('[data-prune-stat]');
+    const prunePctEl = workspace.querySelector('[data-prune-pct]');
+
+    const updatePruneLab = () => {
+      if (!pruneSlider) return;
+      const pct = Number(pruneSlider.value) || 62;
+      const kept = Math.max(6, Math.round((pct / 100) * 16));
+      const droppedPct = Math.round(((16 - kept) / 16) * 100);
+      pruneTokens.forEach((tok) => {
+        const rank = Number(tok.dataset.rank) || 1;
+        tok.classList.toggle('is-pruned', rank > kept);
+      });
+      if (prunePctEl) prunePctEl.textContent = `${pct}%`;
+      if (pruneStat) {
+        pruneStat.textContent = droppedPct > 0 ? `${kept} / 16 · −${droppedPct}%` : '16 / 16 · 0%';
+      }
+    };
+    if (pruneSlider) {
+      pruneSlider.addEventListener('input', updatePruneLab);
+      updatePruneLab();
+    }
+
+    // L2: Speculative decoding trace
+    const specChips = [...workspace.querySelectorAll('[data-spec-step]')];
+    const specReplayBtn = workspace.querySelector('[data-spec-replay]');
+    let specTimers = [];
+    const clearSpecTimers = () => {
+      specTimers.forEach((id) => clearTimeout(id));
+      specTimers = [];
+    };
+    const playSpecTrace = () => {
+      if (!specChips.length) return;
+      clearSpecTimers();
+      const origLabels = ['t₁', 't₂', 't₃', 't₄'];
+      specChips.forEach((chip, i) => {
+        chip.classList.remove('is-draft', 'is-accepted', 'is-rejected', 'is-fixed');
+        chip.textContent = origLabels[i] || chip.textContent;
+      });
+      if (reducedMotion) {
+        specChips.forEach((chip, i) => {
+          if (i < 3) chip.classList.add('is-accepted');
+          else {
+            chip.textContent = chip.dataset.specFix || 't₄′';
+            chip.classList.add('is-fixed');
+          }
+        });
+        return;
+      }
+      specChips.forEach((chip, i) => {
+        specTimers.push(setTimeout(() => chip.classList.add('is-draft'), 90 + i * 95));
+      });
+      specTimers.push(setTimeout(() => {
+        specChips.forEach((chip, i) => {
+          chip.classList.remove('is-draft');
+          chip.classList.add(i < 3 ? 'is-accepted' : 'is-rejected');
+        });
+      }, 620));
+      specTimers.push(setTimeout(() => {
+        const last = specChips[3];
+        if (last) {
+          last.classList.remove('is-rejected');
+          last.textContent = last.dataset.specFix || 't₄′';
+          last.classList.add('is-fixed');
+        }
+      }, 1020));
+    };
+    if (specReplayBtn) {
+      specReplayBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        playSpecTrace();
+      });
+    }
+
+    let currentLayerId = '';
     const activateLayer = (id) => {
+      if (!id) return;
+      const changed = id !== currentLayerId;
+      currentLayerId = id;
       layers.forEach((el) => el.classList.toggle('is-active', el.dataset.stackLayer === id));
       readouts.forEach((el) => el.classList.toggle('is-active', el.dataset.readout === id));
+      minilabs.forEach((el) => el.classList.toggle('is-active', el.dataset.minilab === id));
+      if (changed && id === 'decoding') playSpecTrace();
       planes.forEach((plane) => {
         const pid = plane.dataset.plane;
         const active = pid === id;
@@ -457,23 +587,37 @@
     const lbClose = lightbox.querySelector('[data-lightbox-close]');
     const lbFig = lightbox.querySelector('.lightbox-figure');
 
-    document.querySelectorAll('[data-lightbox-trigger]').forEach((fig) => {
-      fig.addEventListener('click', () => {
-        const img = fig.querySelector('img.is-active') || fig.querySelector('img');
-        if (!img || !lbImg) return;
-        lbImg.src = img.currentSrc || img.src;
-        lbImg.alt = img.alt || '';
-        if (lbCap) lbCap.textContent = img.alt || '';
-        if (typeof lightbox.showModal === 'function') {
-          lightbox.showModal();
-          if (hasGsap && !reducedMotion && lbFig) {
-            window.gsap.fromTo(
-              lbFig,
-              { scale: 0.93, opacity: 0, y: 10 },
-              { scale: 1, opacity: 1, y: 0, duration: 0.36, ease: 'expo.out', clearProps: 'transform,opacity' }
-            );
-          }
+    const openLightboxImage = (img) => {
+      if (!img || !lbImg) return;
+      lbImg.src = img.currentSrc || img.src;
+      lbImg.alt = img.alt || '';
+      if (lbCap) lbCap.textContent = img.alt || '';
+      if (typeof lightbox.showModal === 'function') {
+        lightbox.showModal();
+        if (hasGsap && !reducedMotion && lbFig) {
+          window.gsap.fromTo(
+            lbFig,
+            { scale: 0.93, opacity: 0, y: 10 },
+            { scale: 1, opacity: 1, y: 0, duration: 0.36, ease: 'expo.out', clearProps: 'transform,opacity' }
+          );
         }
+      }
+    };
+
+    document.querySelectorAll('[data-lightbox-trigger]').forEach((fig) => {
+      fig.addEventListener('click', (e) => {
+        if (e.target.closest('button')) return;
+        const img = fig.querySelector('img.is-active') || fig.querySelector('img');
+        openLightboxImage(img);
+      });
+    });
+
+    document.querySelectorAll('[data-deck-zoom]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const wrap = btn.closest('[data-deck-interactive]');
+        const img = wrap ? wrap.querySelector('img') : null;
+        openLightboxImage(img);
       });
     });
 
@@ -512,6 +656,39 @@
     if (wechatClose) wechatClose.addEventListener('click', closeWechat);
     wechatDialog.addEventListener('click', (e) => {
       if (e.target === wechatDialog) closeWechat();
+    });
+  }
+
+  // Codex Micro interactive 15-key real-photo hotspot overlay
+  const deckWrap = document.querySelector('[data-deck-interactive]');
+  if (deckWrap) {
+    const deckCard = deckWrap.closest('.after-card');
+    const deckKeys = [...deckWrap.querySelectorAll('.deck-key')];
+    const codeOut = deckCard ? deckCard.querySelector('[data-deck-code]') : null;
+    const labelOut = deckCard ? deckCard.querySelector('[data-deck-out-label]') : null;
+    const descOut = deckCard ? deckCard.querySelector('[data-deck-out-desc]') : null;
+
+    const selectDeckKey = (btn) => {
+      if (!btn) return;
+      deckKeys.forEach((k) => {
+        const on = k === btn;
+        k.classList.toggle('is-active', on);
+        k.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      if (codeOut && btn.dataset.deckKey) codeOut.textContent = btn.dataset.deckKey;
+      if (labelOut && btn.dataset.deckLabel) labelOut.textContent = btn.dataset.deckLabel;
+      if (descOut && btn.dataset.deckDesc) descOut.textContent = btn.dataset.deckDesc;
+    };
+
+    deckKeys.forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        selectDeckKey(btn);
+      });
+      if (finePointer) {
+        btn.addEventListener('pointerenter', () => selectDeckKey(btn));
+      }
+      btn.addEventListener('focus', () => selectDeckKey(btn));
     });
   }
 
@@ -1155,12 +1332,14 @@
       if (showBtn) showBtn.hidden = false;
     };
 
-    const triggerWave = () => {
+    const triggerWave = (customBubble) => {
       showMina();
       if (bubble) {
+        const defaultMsg = minaWidget.dataset.defaultBubble || bubble.textContent;
+        bubble.textContent = typeof customBubble === 'string' && customBubble ? customBubble : defaultMsg;
         bubble.classList.add('is-visible');
         clearTimeout(bubbleTimer);
-        bubbleTimer = setTimeout(() => bubble.classList.remove('is-visible'), 2400);
+        bubbleTimer = setTimeout(() => bubble.classList.remove('is-visible'), 2600);
       }
       if (reducedMotion) {
         setSpriteFrame(1, 2);
@@ -1183,9 +1362,46 @@
     };
 
     if (hideBtn) hideBtn.addEventListener('click', hideMina);
-    if (showBtn) showBtn.addEventListener('click', triggerWave);
-    if (spriteBtn) spriteBtn.addEventListener('click', triggerWave);
-    wakeBtns.forEach((btn) => btn.addEventListener('click', triggerWave));
+    if (showBtn) showBtn.addEventListener('click', () => triggerWave());
+    if (spriteBtn) spriteBtn.addEventListener('click', () => triggerWave());
+    wakeBtns.forEach((btn) => btn.addEventListener('click', () => triggerWave()));
+
+    // Context-aware quiet zone (#publications / #contact) & after-hours greeting
+    if ('IntersectionObserver' in window) {
+      const pubSec = document.getElementById('publications');
+      const contactSec = document.getElementById('contact');
+      const afterSec = document.getElementById('after-hours');
+      const quietSet = new Set();
+      let greetedAfterHours = false;
+
+      const updateQuiet = () => {
+        const isQuiet = quietSet.size > 0;
+        document.body.classList.toggle('in-quiet-zone', isQuiet);
+        minaWidget.classList.toggle('is-quiet', isQuiet);
+      };
+
+      const ctxObs = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          const id = entry.target.id;
+          if (id === 'publications' || id === 'contact') {
+            if (entry.isIntersecting) quietSet.add(id);
+            else quietSet.delete(id);
+            updateQuiet();
+          } else if (id === 'after-hours' && entry.isIntersecting && !greetedAfterHours) {
+            greetedAfterHours = true;
+            quietSet.clear();
+            updateQuiet();
+            if (!hidden && window.innerWidth > 720) {
+              triggerWave(minaWidget.dataset.workshopBubble || '');
+            }
+          }
+        });
+      }, { threshold: 0.22 });
+
+      if (pubSec) ctxObs.observe(pubSec);
+      if (contactSec) ctxObs.observe(contactSec);
+      if (afterSec) ctxObs.observe(afterSec);
+    }
 
     // On narrow phones start tucked into the unobtrusive pill so Mina never blocks reading.
     if (window.innerWidth <= 720) {

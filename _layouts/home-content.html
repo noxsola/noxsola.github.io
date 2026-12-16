@@ -120,18 +120,109 @@ layout: research-site
           </dl>
         </div>
 
-        <div class="route-card" data-reveal>
-          <p class="route-title">{{ copy.path_title | escape }}</p>
+        <div class="route-card" data-route-card data-reveal>
+          <div class="route-card-head">
+            <p class="route-title">{{ copy.path_title | escape }}</p>
+            <span class="route-hint">{{ copy.path_hint | escape }}</span>
+          </div>
+
+          <div class="journey-map" data-journey-map>
+            <svg viewBox="0 0 360 198" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{{ copy.path_title | escape }}">
+              <defs>
+                <linearGradient id="routeArcGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#7cb7e8" stop-opacity="0.72"/>
+                  <stop offset="55%" stop-color="#dfb07a" stop-opacity="0.92"/>
+                  <stop offset="100%" stop-color="#7cb7e8" stop-opacity="0.82"/>
+                </linearGradient>
+              </defs>
+
+              <!-- Subtle latitude / longitude graticule -->
+              <g class="map-grid" stroke="rgba(124, 183, 232, 0.08)" stroke-width="0.75">
+                <line x1="16" y1="36" x2="344" y2="36"/>
+                <line x1="16" y1="86" x2="344" y2="86"/>
+                <line x1="16" y1="136" x2="344" y2="136"/>
+                <line x1="16" y1="176" x2="344" y2="176" stroke-dasharray="2 4"/>
+                <line x1="56" y1="14" x2="56" y2="186"/>
+                <line x1="148" y1="14" x2="148" y2="186"/>
+                <line x1="240" y1="14" x2="240" y2="186"/>
+                <line x1="312" y1="14" x2="312" y2="186"/>
+              </g>
+              <g class="map-ticks" fill="rgba(148, 161, 181, 0.36)" font-family="'JetBrains Mono', monospace" font-size="7.5">
+                <text x="18" y="33">55°N</text>
+                <text x="18" y="83">34°N</text>
+                <text x="18" y="173">0°EQ</text>
+                <text x="315" y="23">114°E</text>
+              </g>
+
+              <!-- Schematic Eurasia / UK / Maritime SE Asia contours -->
+              <g class="map-land" fill="rgba(124, 183, 232, 0.04)" stroke="rgba(124, 183, 232, 0.16)" stroke-width="0.9">
+                <path d="M36 28 L52 24 L64 38 L58 64 L40 62 L32 46 Z"/>
+                <path d="M74 44 L126 30 L204 28 L286 42 L334 62 L332 108 L314 132 L288 134 L270 118 L244 126 L216 112 L182 108 L156 120 L132 96 L92 84 L72 68 Z"/>
+                <path d="M254 140 L272 146 L278 172 L266 178 L254 162 Z"/>
+                <path d="M286 164 L318 172 L310 184 L282 178 Z"/>
+              </g>
+
+              <!-- Chronological flight arcs: SG -> LAN -> DUR -> XA -> SZ -->
+              <path class="map-arc" data-arc-to="lan" d="M270 170 Q134 134 46 54" stroke="url(#routeArcGrad)" stroke-width="1.35" stroke-dasharray="3 4"/>
+              <path class="map-arc" data-arc-to="dur" d="M46 54 Q52 38 66 36" stroke="#dfb07a" stroke-width="1.45"/>
+              <path class="map-arc" data-arc-to="xa" d="M66 36 Q184 6 282 86" stroke="url(#routeArcGrad)" stroke-width="1.45" stroke-dasharray="3 4"/>
+              <path class="map-arc is-active" data-arc-to="sz" d="M282 86 Q304 102 306 122" stroke="#dfb07a" stroke-width="1.65"/>
+
+              <!-- Clickable city nodes -->
+              <g class="map-node" data-route-node="sg" tabindex="0" role="button" aria-label="{{ copy.path[0].place | escape }}">
+                <circle class="map-hit" cx="270" cy="170" r="15" fill="transparent"/>
+                <circle class="map-halo" cx="270" cy="170" r="8"/>
+                <circle class="map-dot" cx="270" cy="170" r="3.4"/>
+                <text class="map-label" x="256" y="173" text-anchor="end">{{ copy.path[0].short | escape }}</text>
+              </g>
+
+              <g class="map-node" data-route-node="lan" tabindex="0" role="button" aria-label="{{ copy.path[1].place | escape }}">
+                <circle class="map-hit" cx="46" cy="54" r="14" fill="transparent"/>
+                <circle class="map-halo" cx="46" cy="54" r="8"/>
+                <circle class="map-dot" cx="46" cy="54" r="3.4"/>
+                <text class="map-label" x="48" y="70" text-anchor="middle">{{ copy.path[1].short | escape }}</text>
+              </g>
+
+              <g class="map-node" data-route-node="dur" tabindex="0" role="button" aria-label="{{ copy.path[2].place | escape }}">
+                <circle class="map-hit" cx="66" cy="36" r="14" fill="transparent"/>
+                <circle class="map-halo" cx="66" cy="36" r="8"/>
+                <circle class="map-dot" cx="66" cy="36" r="3.4"/>
+                <text class="map-label" x="78" y="34" text-anchor="start">{{ copy.path[2].short | escape }}</text>
+              </g>
+
+              <g class="map-node" data-route-node="xa" tabindex="0" role="button" aria-label="{{ copy.path[3].place | escape }}">
+                <circle class="map-hit" cx="282" cy="86" r="15" fill="transparent"/>
+                <circle class="map-halo" cx="282" cy="86" r="8"/>
+                <circle class="map-dot" cx="282" cy="86" r="3.4"/>
+                <text class="map-label" x="270" y="83" text-anchor="end">{{ copy.path[3].short | escape }}</text>
+              </g>
+
+              <g class="map-node is-active" data-route-node="sz" tabindex="0" role="button" aria-label="{{ copy.path[4].place | escape }}">
+                <circle class="map-hit" cx="306" cy="122" r="15" fill="transparent"/>
+                <circle class="map-halo" cx="306" cy="122" r="9"/>
+                <circle class="map-dot" cx="306" cy="122" r="4"/>
+                <text class="map-label" x="306" y="139" text-anchor="middle">{{ copy.path[4].short | escape }}</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="route-active-bar" data-route-readout aria-live="polite">
+            <span class="route-active-coords" data-route-coords>{{ copy.path[4].coords | escape }}</span>
+            <p class="route-active-note" data-route-note>{{ copy.path[4].note | escape }}</p>
+          </div>
+
           <ol class="route-list">
             {% for stop in copy.path %}
-              <li class="route-stop{% if forloop.last %} is-current{% endif %}">
-                <span class="route-year">{{ stop.year | escape }}</span>
-                <span class="route-node" aria-hidden="true"></span>
-                <div class="route-info">
-                  <strong>{{ stop.place | escape }}</strong>
-                  <span class="route-detail">{{ stop.detail | escape }}</span>
-                  <span class="route-where">{{ stop.where | escape }}</span>
-                </div>
+              <li class="route-stop{% if forloop.last %} is-current is-active{% endif %}" data-route-stop="{{ stop.id | escape }}" data-coords="{{ stop.coords | escape }}" data-note="{{ stop.note | escape }}">
+                <button type="button" class="route-stop-btn" aria-pressed="{% if forloop.last %}true{% else %}false{% endif %}">
+                  <span class="route-year">{{ stop.year | escape }}</span>
+                  <span class="route-node" aria-hidden="true"></span>
+                  <div class="route-info">
+                    <strong>{{ stop.place | escape }}</strong>
+                    <span class="route-detail">{{ stop.detail | escape }}</span>
+                    <span class="route-where">{{ stop.where | escape }}</span>
+                  </div>
+                </button>
               </li>
             {% endfor %}
           </ol>
@@ -276,6 +367,79 @@ layout: research-site
                 </div>
               {% endfor %}
             </div>
+
+            <div class="stack-minilab" data-stack-minilab>
+              <!-- L1: Interactive Token / KV Pruning slider -->
+              <div class="minilab-pane is-active" data-minilab="compute">
+                <div class="minilab-head">
+                  <span class="minilab-title">{{ copy.minilab.prune_title | escape }}</span>
+                  <span class="minilab-stat" data-prune-stat>10 / 16 · −38%</span>
+                </div>
+                <div class="minilab-tokens" data-prune-tokens aria-hidden="true">
+                  <span class="ml-tok" data-rank="1"></span>
+                  <span class="ml-tok" data-rank="11"></span>
+                  <span class="ml-tok" data-rank="3"></span>
+                  <span class="ml-tok" data-rank="15"></span>
+                  <span class="ml-tok" data-rank="2"></span>
+                  <span class="ml-tok" data-rank="9"></span>
+                  <span class="ml-tok" data-rank="13"></span>
+                  <span class="ml-tok" data-rank="5"></span>
+                  <span class="ml-tok" data-rank="16"></span>
+                  <span class="ml-tok" data-rank="4"></span>
+                  <span class="ml-tok" data-rank="12"></span>
+                  <span class="ml-tok" data-rank="7"></span>
+                  <span class="ml-tok" data-rank="14"></span>
+                  <span class="ml-tok" data-rank="6"></span>
+                  <span class="ml-tok" data-rank="10"></span>
+                  <span class="ml-tok" data-rank="8"></span>
+                </div>
+                <label class="minilab-control">
+                  <span class="minilab-label">{{ copy.minilab.prune_label | escape }}</span>
+                  <input type="range" class="minilab-slider" min="38" max="100" step="6" value="62" data-prune-slider data-unit="{{ copy.minilab.prune_unit | escape }}" aria-label="{{ copy.minilab.prune_title | escape }}">
+                  <span class="minilab-pct" data-prune-pct>62%</span>
+                </label>
+              </div>
+
+              <!-- L2: Animated Speculative Decoding trace -->
+              <div class="minilab-pane" data-minilab="decoding">
+                <div class="minilab-head">
+                  <span class="minilab-title">{{ copy.minilab.spec_title | escape }}</span>
+                  <button type="button" class="minilab-replay" data-spec-replay>↻ {{ copy.minilab.spec_replay | escape }}</button>
+                </div>
+                <div class="spec-track" data-spec-track aria-hidden="true">
+                  <span class="spec-chip is-prefix">{{ copy.minilab.spec_prefix | escape }}</span>
+                  <span class="spec-chip" data-spec-step="0">t₁</span>
+                  <span class="spec-chip" data-spec-step="1">t₂</span>
+                  <span class="spec-chip" data-spec-step="2">t₃</span>
+                  <span class="spec-chip" data-spec-step="3" data-spec-fix="t₄′">t₄</span>
+                </div>
+                <p class="minilab-legend">{{ copy.minilab.spec_legend | escape }}</p>
+              </div>
+
+              <!-- L3: Serving telemetry -->
+              <div class="minilab-pane" data-minilab="serving">
+                <div class="minilab-head">
+                  <span class="minilab-title">{{ copy.minilab.serving_title | escape }}</span>
+                </div>
+                <ul class="minilab-telemetry">
+                  {% for item in copy.minilab.serving_items %}
+                    <li>{{ item | escape }}</li>
+                  {% endfor %}
+                </ul>
+              </div>
+
+              <!-- L4: Agent state reuse -->
+              <div class="minilab-pane" data-minilab="agents">
+                <div class="minilab-head">
+                  <span class="minilab-title">{{ copy.minilab.agents_title | escape }}</span>
+                </div>
+                <ul class="minilab-telemetry">
+                  {% for item in copy.minilab.agents_items %}
+                    <li>{{ item | escape }}</li>
+                  {% endfor %}
+                </ul>
+              </div>
+            </div>
           </div>
         </aside>
       </div>
@@ -398,6 +562,9 @@ layout: research-site
               <span>{{ proj.org | escape }}</span>
             </div>
             <h3>{{ proj.name | escape }}</h3>
+            {% if proj.role %}
+              <p class="system-role">{{ proj.role | escape }}</p>
+            {% endif %}
             <p>{{ proj.text | escape }}</p>
           </article>
         {% endfor %}
@@ -533,11 +700,26 @@ layout: research-site
           </div>
         </article>
 
-        <!-- 2. Codex Micro (Studio-graded real Stream Deck photo) -->
+        <!-- 2. Codex Micro (Interactive 15-key Stream Deck photo) -->
         <article class="after-card after-card-half after-card-featured" data-spotlight data-reveal>
-          <figure class="after-media after-media-hero after-media-hardware" data-lightbox-trigger>
-            <img src="assets/img/after-streamdeck.webp" width="920" height="620" alt="{{ copy.after_items.deck.alt | escape }}" loading="lazy">
+          <figure class="after-media after-media-hero after-media-hardware" data-deck-figure>
+            <div class="deck-stage-wrap" data-deck-interactive>
+              <img src="assets/img/after-streamdeck.webp" width="920" height="620" alt="{{ copy.after_items.deck.alt | escape }}" loading="lazy">
+              <div class="deck-overlay" role="group" aria-label="{{ copy.deck_hint | escape }}">
+                {% for dk in copy.deck_keys %}
+                  <button type="button" class="deck-key{% if forloop.index0 == 6 %} is-active{% endif %}" data-deck-idx="{{ forloop.index0 }}" data-deck-key="{{ dk.key | escape }}" data-deck-label="{{ dk.label | escape }}" data-deck-desc="{{ dk.desc | escape }}" aria-label="{{ dk.label | escape }}: {{ dk.desc | escape }}" aria-pressed="{% if forloop.index0 == 6 %}true{% else %}false{% endif %}">
+                    <span class="deck-key-ring" aria-hidden="true"></span>
+                  </button>
+                {% endfor %}
+              </div>
+              <button type="button" class="deck-zoom-btn" data-deck-zoom title="{{ copy.deck_zoom | escape }}" aria-label="{{ copy.deck_zoom | escape }}">⤢</button>
+            </div>
           </figure>
+          <div class="deck-readout" data-deck-readout aria-live="polite">
+            <span class="deck-readout-code" data-deck-code>{{ copy.deck_keys[6].key | escape }}</span>
+            <strong class="deck-readout-label" data-deck-out-label>{{ copy.deck_keys[6].label | escape }}</strong>
+            <span class="deck-readout-desc" data-deck-out-desc>{{ copy.deck_keys[6].desc | escape }}</span>
+          </div>
           <div class="after-card-body">
             <span class="after-tag">{{ copy.after_items.deck.tag | escape }}</span>
             <h3>{{ copy.after_items.deck.name | escape }}</h3>
@@ -645,7 +827,7 @@ layout: research-site
   </div>
 </section>
 
-<aside class="mina-widget" id="mina-widget" data-mina-widget aria-label="{{ copy.mina_toggle_label | escape }}">
+<aside class="mina-widget" id="mina-widget" data-mina-widget data-default-bubble="{{ copy.mina_bubble | escape }}" data-workshop-bubble="{{ copy.mina_workshop_bubble | escape }}" aria-label="{{ copy.mina_toggle_label | escape }}">
   <div class="mina-stage">
     <span class="mina-bubble" data-mina-bubble aria-live="polite">{{ copy.mina_bubble | escape }}</span>
     <button type="button" class="mina-sprite-btn" data-mina-sprite aria-label="{{ copy.mina_wake | escape }}">
@@ -680,3 +862,8 @@ layout: research-site
     <p class="wechat-hint">{{ copy.wechat_hint | escape }}</p>
   </div>
 </dialog>
+
+<div class="wide-margins" aria-hidden="true">
+  <span class="wm-rail wm-left">22°32′N · 114°03′E · NOXSOLA</span>
+  <span class="wm-rail wm-right">OBSERVATORY GRID · L1–L4</span>
+</div>

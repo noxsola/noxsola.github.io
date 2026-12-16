@@ -57,7 +57,7 @@ field_note: Attention, token pruning, KV-cache compression, and speculative deco
 
 about_title: From mathematics to model systems
 about_paragraphs:
-  - I spent nearly ten years studying abroad. After a BSc in Mathematics at Lancaster University, I completed an MSc in Scientific Computing and Data Analysis at Durham University. For my MSc dissertation, I implemented minimax, Monte Carlo tree search, and DQN agents for Reversi and compared their win rates against their compute cost.
+  - At thirteen I left home alone to study in Singapore, completing O-levels and A-levels while helping organize campus and off-campus events on the Student Council. Nearly a decade abroad continued in the UK with a BSc in Mathematics at Lancaster University and an MSc in Scientific Computing and Data Analysis at Durham University. For my MSc dissertation, I implemented minimax, Monte Carlo tree search, and DQN agents for Reversi and compared their win rates against their compute cost.
   - Since 2024 I have been a PhD candidate in Computer Science and Technology at Xidian University’s School of Cyber Engineering, and since 2025 I have been in the joint doctoral programme at Shenzhen Loop Area Institute. I work on LLM inference efficiency alongside LLM serving, Graph-RAG knowledge bases, clinical agent prototypes, and document-parsing systems, and collaborate with healthcare, energy, and water partners on requirements, data flows, and technical plans.
 about_facts:
   - label: Background
@@ -67,23 +67,48 @@ about_facts:
   - label: Works across
     text: Inference research and production services
 path_title: Route so far
+path_hint: Select a stop to inspect
 path:
-  - year: '2021'
+  - id: sg
+    year: '2013'
+    short: Singapore
+    place: Singapore (O-level → A-level)
+    detail: Independent study from age 13 · Student Council
+    where: Singapore
+    coords: 1.35°N · 103.82°E
+    note: Left home at 13 to study independently abroad, completing O-levels and A-levels while helping coordinate school events.
+  - id: lan
+    year: '2021'
+    short: Lancaster
     place: Lancaster University
     detail: BSc Mathematics
     where: Lancaster, UK
-  - year: '2022'
+    coords: 54.05°N · 2.80°W
+    note: Three years of pure and applied mathematics—building the habit of breaking problems into explicit costs.
+  - id: dur
+    year: '2022'
+    short: Durham
     place: Durham University
     detail: MSc Scientific Computing and Data Analysis
     where: Durham, UK
-  - year: '2024'
+    coords: 54.78°N · 1.58°W
+    note: Shifted into high-performance computing and data modelling; compared three Reversi agents on win rate vs. compute.
+  - id: xa
+    year: '2024'
+    short: Xi’an
     place: Xidian University
     detail: PhD in Computer Science and Technology (in progress)
     where: Xi’an, China
-  - year: '2025'
+    coords: 34.26°N · 108.94°E
+    note: Joined the School of Cyber Engineering to work on efficient LLM inference and trustworthy systems.
+  - id: sz
+    year: '2025'
+    short: Shenzhen
     place: Shenzhen Loop Area Institute
     detail: Joint doctoral training
     where: Shenzhen, China
+    coords: 22.54°N · 114.06°E
+    note: Joint doctoral training bridging inference research with production LLM gateways, billing, and clinical systems.
 
 research_title: LLM inference and systems
 research_intro: Training in mathematics taught me to break complex problems apart and account for the cost of each step. Across LLM compute, decoding, serving gateways, and agents, I start by looking at where time actually goes—such as isolating startup-wave bias when benchmarking DeepSeek on four GPUs.
@@ -122,6 +147,25 @@ layers:
       - { key: wan2026hallux, label: Comput. J. 2026 }
 layer_papers: Papers
 layer_projects: Project
+minilab:
+  prune_title: Token / KV pruning sandbox
+  prune_label: Retention
+  prune_unit: tokens kept
+  spec_title: Speculative decoding trace
+  spec_replay: Replay
+  spec_prefix: Prefix
+  spec_draft: Draft step
+  spec_verify: Target verify
+  spec_legend: Blue tokens are drafted together; gold passes parallel verification; red marks one correction.
+  serving_title: Gateway & multi-GPU telemetry
+  serving_items:
+    - Unified routing and billing across 66 models
+    - 5,000 closed-loop clients · 0 ledger drift
+    - 823k tok/min steady state · Δ < 6%
+  agents_title: Cross-stage state reuse
+  agents_items:
+    - Share prefix state across retrieve → extract → tool steps
+    - Avoid repeated prefill to cut end-to-end latency
 
 publications_title: Selected papers
 publications_intro: Accepted and published papers.
@@ -161,22 +205,27 @@ projects:
   - name: Graph-RAG medical knowledge base
     period: 2026.02 – now
     org: Shenzhen Loop Area Institute
+    role: Architecture & PRD · Parser / Neo4j / Retrieval
     text: Owned the architecture, module split, API specifications, and PRDs; implemented parsing, chunking, knowledge-graph extraction, and community retrieval on Neo4j, and integrated VLM-based OCR.
   - name: Production OCR and PDF parsing service
     period: 2025.02 – 2025.11
     org: Xidian University
+    role: Sole owner · Design, build & Docker Swarm ops
     text: Designed, built, and operated it on my own on Docker Swarm, supporting local OCR toolchains and vision-language models with retries, cooldowns, automatic recovery, and graceful degradation under load.
   - name: Clinical medical agent prototype
     period: 2025 – now
     org: Shenzhen Loop Area Institute
+    role: Core developer · Multi-step chains & safety bounds
     text: Helped build a clinical agent prototype that splits complex questions into multi-step chains combining retrieval, structured extraction, and tool calls, while studying explainability and clinical safety boundaries.
   - name: Automated server operations platform
     period: 2024.12 – 2026.04
     org: Shenzhen Loop Area Institute
+    role: Telemetry, alerting & automated fault mitigation
     text: Monitors CPU and GPU, memory, disk I/O, containers, and service health across lab servers, sends alerts, and detects and handles processes that pose a risk of system failure.
   - name: Foot-health AI diagnosis
     period: 2024 – 2025
     org: Xidian University
+    role: Contributor · Classification & conditional diffusion
     text: Contributed to foot-disease classification from ordinary photos and explored translating visible-light photos into X-ray-style images with conditional diffusion models.
 
 loopx:
@@ -229,6 +278,25 @@ mina_show: Show Mina
 mina_hide: Hide Mina
 mina_toggle_label: Toggle Loopback Mina desk companion
 mina_bubble: "Back at the triple monitors."
+mina_workshop_bubble: "Welcome to the after-hours desk."
+deck_hint: Hover or tap any key on the photo to inspect its action
+deck_zoom: Zoom photo
+deck_keys:
+  - { key: "K01", label: "AGENT 1", desc: "Jump directly to Agent 1 workspace (Stream Deck plugin thread)" }
+  - { key: "K02", label: "AGENT 2", desc: "Jump directly to Agent 2 workspace (code review & edits)" }
+  - { key: "K03", label: "AGENT 3", desc: "Switch to Agent 3 background automation session" }
+  - { key: "K04", label: "AGENT 4", desc: "Switch to Agent 4 background automation session" }
+  - { key: "K05", label: "AGENT 5", desc: "Switch to Agent 5 background automation session" }
+  - { key: "K06", label: "SIDE", desc: "Toggle the sidebar to compare files and active sessions" }
+  - { key: "K07", label: "APPROVE", desc: "Approve the pending tool call or patch by touch" }
+  - { key: "K08", label: "REJECT", desc: "Reject the pending approval and halt execution immediately" }
+  - { key: "K09", label: "NEW TASK", desc: "Start a clean task thread in the current repository" }
+  - { key: "K10", label: "PLAN", desc: "Toggle Plan Mode on or off before letting the agent edit" }
+  - { key: "K11", label: "CODEX", desc: "Summon and focus the desktop Codex window" }
+  - { key: "K12", label: "EFFORT −", desc: "Step reasoning effort down for quick, routine changes" }
+  - { key: "K13", label: "EFFORT +", desc: "Step reasoning effort up for deeper debugging" }
+  - { key: "K14", label: "SKILL", desc: "Open the skill launcher to trigger saved workflows" }
+  - { key: "K15", label: "NEXT >", desc: "Flip to the next page of Stream Deck shortcuts" }
 after_items:
   mina:
     tag: 2D → 3D

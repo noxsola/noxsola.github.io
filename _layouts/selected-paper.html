@@ -13,9 +13,11 @@
 
   <div class="paper-entry">
     {% if locale == 'zh' %}
+      {% if entry.question_zh %}<p class="paper-question">{{ entry.question_zh | escape }}</p>{% endif %}
       <h3 class="paper-title">{{ entry.title_zh | escape }}</h3>
       <p class="paper-original" lang="en">{{ entry.title | escape }}</p>
     {% else %}
+      {% if entry.question_en %}<p class="paper-question">{{ entry.question_en | escape }}</p>{% endif %}
       <h3 class="paper-title">{{ entry.title | escape }}</h3>
     {% endif %}
 
