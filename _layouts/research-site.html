@@ -2,17 +2,17 @@
 {%- assign copy = site.data.i18n[locale] -%}
 {%- if locale == 'zh' -%}
   {%- assign language = 'zh-Hans' -%}
-  {%- assign home_file = 'zh.html' -%}
-  {%- assign cv_file = 'cv-zh.html' -%}
-  {%- assign other_home = 'index.html' -%}
-  {%- assign other_cv = 'cv.html' -%}
+  {%- assign home_file = '/zh' -%}
+  {%- assign cv_file = '/cv-zh' -%}
+  {%- assign other_home = '/' -%}
+  {%- assign other_cv = '/cv' -%}
   {%- assign other_code = 'en' -%}
 {%- else -%}
   {%- assign language = 'en' -%}
-  {%- assign home_file = 'index.html' -%}
-  {%- assign cv_file = 'cv.html' -%}
-  {%- assign other_home = 'zh.html' -%}
-  {%- assign other_cv = 'cv-zh.html' -%}
+  {%- assign home_file = '/' -%}
+  {%- assign cv_file = '/cv' -%}
+  {%- assign other_home = '/zh' -%}
+  {%- assign other_cv = '/cv-zh' -%}
   {%- assign other_code = 'zh-Hans' -%}
 {%- endif -%}
 {%- if page.kind == 'cv' -%}
@@ -28,11 +28,7 @@
   {%- assign description = copy.home_description -%}
   {%- assign page_title = copy.home_title -%}
 {%- endif -%}
-{%- if this_file == 'index.html' -%}
-  {%- assign canonical_path = '/' -%}
-{%- else -%}
-  {%- assign canonical_path = '/' | append: this_file -%}
-{%- endif -%}
+{%- assign canonical_path = this_file -%}
 <!doctype html>
 <html lang="{{ language }}">
 <head>
@@ -50,7 +46,7 @@
   <meta property="og:image" content="{{ site.url }}/assets/img/portrait-color.webp">
   <meta name="twitter:card" content="summary">
   {%- endif -%}
-  <link rel="alternate" hreflang="{{ other_code }}" href="{{ other_file }}">
+  <link rel="alternate" hreflang="{{ other_code }}" href="{{ site.url }}{{ other_file }}">
   <link rel="icon" href="assets/img/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/research-site.css">
   <script defer src="assets/vendor/gsap.min.js"></script>
