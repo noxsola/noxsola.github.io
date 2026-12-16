@@ -528,6 +528,13 @@ layout: research-site
               <span>GitHub</span>
               <span class="btn-arrow" aria-hidden="true">↗</span>
             </a>
+            <button type="button" class="btn btn-ghost btn-wechat" data-wechat-open aria-haspopup="dialog">
+              <svg class="wechat-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M9.5 4C5.36 4 2 6.84 2 10.34c0 1.98 1.08 3.74 2.77 4.91l-.7 2.25 2.47-1.24c.92.27 1.91.42 2.96.42.34 0 .68-.02 1.01-.05-.21-.59-.33-1.22-.33-1.88 0-3.25 2.97-5.88 6.64-5.88.24 0 .48.01.71.03C16.84 6.08 13.5 4 9.5 4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                <path d="M16.82 10.2c-3.04 0-5.5 2.13-5.5 4.76s2.46 4.76 5.5 4.76c.68 0 1.33-.11 1.93-.3l1.97 1-.56-1.8c1.31-.88 2.16-2.2 2.16-3.66 0-2.63-2.46-4.76-5.5-4.76Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+              </svg>
+              <span>{{ copy.wechat_label | escape }}</span>
+            </button>
             <a class="btn btn-ghost" href="{{ cv_file }}">
               <span>{{ copy.page_cv | escape }}</span>
               <span class="btn-arrow" aria-hidden="true">↗</span>
@@ -563,4 +570,18 @@ layout: research-site
     <img src="" alt="" data-lightbox-img>
     <figcaption data-lightbox-caption></figcaption>
   </figure>
+</dialog>
+
+<dialog class="wechat-dialog" data-wechat-dialog aria-labelledby="wechat-sheet-title">
+  <div class="wechat-card" data-wechat-card>
+    <button type="button" class="wechat-close" data-wechat-close aria-label="Close">×</button>
+    <div class="wechat-head">
+      <span class="wechat-kicker">{{ copy.wechat_kicker | escape }}</span>
+      <strong id="wechat-sheet-title">{{ copy.name | escape }}</strong>
+    </div>
+    <div class="wechat-qr-pad">
+      <img src="assets/img/wechat-qr.webp" width="240" height="240" alt="{{ copy.wechat_alt | escape }}" loading="lazy">
+    </div>
+    <p class="wechat-hint">{{ copy.wechat_hint | escape }}</p>
+  </div>
 </dialog>

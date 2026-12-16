@@ -486,6 +486,35 @@
     });
   }
 
+  // WeChat QR Modal Dialog
+  const wechatDialog = document.querySelector('[data-wechat-dialog]');
+  if (wechatDialog) {
+    const wechatCard = wechatDialog.querySelector('[data-wechat-card]');
+    const wechatClose = wechatDialog.querySelector('[data-wechat-close]');
+    const openWechat = () => {
+      if (typeof wechatDialog.showModal === 'function') {
+        wechatDialog.showModal();
+        if (hasGsap && !reducedMotion && wechatCard) {
+          window.gsap.fromTo(
+            wechatCard,
+            { scale: 0.92, opacity: 0, y: 12 },
+            { scale: 1, opacity: 1, y: 0, duration: 0.36, ease: 'expo.out', clearProps: 'transform,opacity' }
+          );
+        }
+      }
+    };
+    const closeWechat = () => {
+      if (wechatDialog.open) wechatDialog.close();
+    };
+    document.querySelectorAll('[data-wechat-open]').forEach((btn) => {
+      btn.addEventListener('click', openWechat);
+    });
+    if (wechatClose) wechatClose.addEventListener('click', closeWechat);
+    wechatDialog.addEventListener('click', (e) => {
+      if (e.target === wechatDialog) closeWechat();
+    });
+  }
+
   /* ============================================================
      7b. Corner Interactive Companion: Loopback Mina
      Spritesheet: 8 cols x 4 rows (Row 0 idle, Row 1 wave, Row 2-3 16 gaze angles)

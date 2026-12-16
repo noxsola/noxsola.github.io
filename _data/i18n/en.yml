@@ -184,6 +184,10 @@ contact_intro: Email is the best way to reach me. Happy to talk about efficient 
 email_label: Email
 copy_email: Copy
 copied: Copied
+wechat_label: WeChat
+wechat_kicker: WeChat · QR Code
+wechat_hint: Scan in WeChat to connect. Feel free to include your name or a brief note.
+wechat_alt: WeChat QR code for Yizhuo Liang
 
 after_hours_kicker: After hours
 after_hours_title: After hours

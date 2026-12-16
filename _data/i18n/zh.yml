@@ -184,6 +184,10 @@ contact_intro: 发邮件最方便，欢迎聊高效推理、智能体系统，�
 email_label: 邮箱
 copy_email: 复制
 copied: 已复制
+wechat_label: 微信
+wechat_kicker: 微信 · 扫码添加
+wechat_hint: 扫码添加微信，欢迎备注姓名与来意。
+wechat_alt: 梁毅卓的微信二维码
 
 after_hours_kicker: 夜间工坊
 after_hours_title: 夜间工坊
