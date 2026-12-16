@@ -111,7 +111,7 @@ path:
     note: Joint doctoral training bridging inference research with production LLM gateways, billing, and clinical systems.
 
 research_title: LLM inference and systems
-research_intro: Training in mathematics taught me to break complex problems apart and verify each assumption step by step. Across LLM compute, decoding, serving gateways, and agents, I apply that same habit by measuring where time actually goes—such as isolating startup-wave bias when benchmarking DeepSeek on four GPUs.
+research_intro: "Training in mathematics taught me to break complex problems apart and verify each assumption step by step. Across LLM compute, decoding, serving gateways, and agents, I bring the same habit: locate where compute and latency actually go before choosing which layer to optimize."
 layers:
   - id: compute
     index: L1
