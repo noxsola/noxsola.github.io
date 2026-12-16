@@ -148,7 +148,7 @@ layers:
 layer_papers: 论文
 layer_projects: 项目
 minilab:
-  prune_title: Token / KV 剪枝试玩
+  prune_title: Token / KV 剪枝示意
   prune_label: 保留比例
   prune_unit: 个 Token 保留
   spec_title: 推测解码验证流程

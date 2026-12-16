@@ -148,7 +148,7 @@ layers:
 layer_papers: Papers
 layer_projects: Project
 minilab:
-  prune_title: Token / KV pruning sandbox
+  prune_title: Token / KV pruning
   prune_label: Retention
   prune_unit: tokens kept
   spec_title: Speculative decoding trace
