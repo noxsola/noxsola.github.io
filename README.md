@@ -25,7 +25,7 @@ Pushes to `main` trigger [`.github/workflows/deploy.yml`](.github/workflows/depl
 | `_bibliography/papers.bib` | Accepted and published papers with Chinese translations, CCF ranks, acceptance rates, layer tags, and DOI links. |
 | `_layouts/{research-site,home-content,cv-content,selected-paper}.html` | Shared shell, homepage, CV, and publication citation layouts. |
 | `assets/css/research-site.css` | Dark observatory design system, responsive layout, reduced-motion support, and print-ready light CV rules. |
-| `assets/js/site-motion.js` | Interactive inference field canvas (`attend / prune / compress / speculate`), GSAP reveals and counters, LLM stack diagram, publication filter, lightbox, and corner Loopback Mina companion. |
+| `assets/js/site-motion.js` | Interactive inference field canvas (`attend / prune / compress / speculate`), GSAP reveals and counters, LLM stack diagram, publication filter, lightbox, and corner Loopback Mino companion. |
 | `assets/js/language-switch.js` | Section-preserving `EN / 中文` language switch and scroll-spy navigation. |
 | `assets/fonts/` | Local `Inter` variable font and `EB Garamond` italic (`OFL.txt`, SIL OFL 1.1). |
 | `assets/vendor/` | Local `gsap.min.js` v3.14.2 (`GSAP-LICENSE.txt`). |

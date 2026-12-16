@@ -273,10 +273,10 @@ wechat_alt: WeChat QR code for Yizhuo Liang
 after_hours_kicker: After hours
 after_hours_title: After hours
 after_hours_intro: Things I build outside papers and production work — from desk companions and hardware replicas to games and physical objects.
-mina_wake: Wave at Mina
-mina_show: Show Mina
-mina_hide: Hide Mina
-mina_toggle_label: Toggle Loopback Mina desk companion
+mina_wake: Wave at Mino
+mina_show: Show Mino
+mina_hide: Hide Mino
+mina_toggle_label: Toggle Loopback Mino desk companion
 mina_bubble: "Back at the triple monitors."
 mina_workshop_bubble: "Welcome to the after-hours desk."
 deck_hint: Hover or tap any key on the photo to inspect its action
@@ -300,9 +300,9 @@ deck_keys:
 after_items:
   mina:
     tag: 2D → 3D
-    name: Loopback Mina
+    name: Loopback Mino
     text: A 16-gaze-direction pixel desk companion for my coding tools, later rebuilt as a 13-module 3D-printable miniature workstation with horizontal, ultrawide, and vertical monitors. Shifted the keyboard 7 mm inward with 0.35 mm clearance at the hands so she meets the keys naturally.
-    alt: Dark blueprint render of Loopback Mina at a three-monitor workstation
+    alt: Dark blueprint render of Loopback Mino at a three-monitor workstation
   deck:
     tag: Hardware replica
     name: Codex Micro

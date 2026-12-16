@@ -273,10 +273,10 @@ wechat_alt: 梁毅卓的微信二维码
 after_hours_kicker: 科研之外
 after_hours_title: 科研之外
 after_hours_intro: 论文和项目之外，平时折腾像素桌宠、复刻桌面硬件，闲暇时做游戏和 3D 打印。
-mina_wake: 和 Mina 打招呼
-mina_show: 唤出 Mina
-mina_hide: 收起 Mina
-mina_toggle_label: Loopback Mina 桌宠
+mina_wake: 和 Mino 打招呼
+mina_show: 唤出 Mino
+mina_hide: 收起 Mino
+mina_toggle_label: Loopback Mino 桌宠
 mina_bubble: "三块屏都在跑。"
 mina_workshop_bubble: "欢迎逛逛科研之外的桌面。"
 deck_hint: 悬停或点击实拍图上的任意按键查看动作
@@ -300,9 +300,9 @@ deck_keys:
 after_items:
   mina:
     tag: 2D → 3D
-    name: Loopback Mina
-    text: Mina 是我给编程工具做的像素桌宠，能看向 16 个方向。后来我给她做了个微缩三屏工位，左边是横屏，中间是带鱼屏，右边是竖屏。模型分成 13 个模块，可以分别打印。为了让她的手自然碰到键盘，我把键盘往里移了 7 mm，给手部留了 0.35 mm 的装配间隙。
-    alt: Loopback Mina 三屏工位三维线框模型图
+    name: Loopback Mino
+    text: Mino 是我给编程工具做的像素桌宠，能看向 16 个方向。后来我给她做了个微缩三屏工位，左边是横屏，中间是带鱼屏，右边是竖屏。模型分成 13 个模块，可以分别打印。为了让她的手自然碰到键盘，我把键盘往里移了 7 mm，给手部留了 0.35 mm 的装配间隙。
+    alt: Loopback Mino 三屏工位三维线框模型图
   deck:
     tag: 硬件复刻
     name: Codex Micro 实体控制台
