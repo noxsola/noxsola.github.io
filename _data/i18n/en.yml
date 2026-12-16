@@ -44,7 +44,7 @@ hero_facts:
     text: Efficient LLM inference, LLM serving, agent systems
   - label: Based in
     text: Shenzhen, China
-local_time: local time
+local_time: Shenzhen
 hero_cta_papers: Selected papers
 hero_cta_cv: Full CV
 field_label: Illustration of the ideas behind my papers

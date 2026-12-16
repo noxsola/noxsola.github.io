@@ -526,22 +526,25 @@ button {
 
 .live-clock {
   display: inline-flex;
-  align-items: baseline;
-  gap: 8px;
-  margin-left: 6px;
-  padding-left: 16px;
-  border-left: 1px solid var(--line-strong);
+  align-items: center;
+  gap: 7px;
+  margin-top: 16px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(224, 234, 248, 0.03);
   font-family: var(--mono);
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   font-variant-numeric: tabular-nums;
 }
 
 .clock-time {
   color: var(--ink);
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
 }
 
-.clock-label {
+.clock-label,
+.clock-sep {
   color: var(--ink-3);
 }
 
@@ -3730,13 +3733,6 @@ button {
     padding-left: 0;
     border-left: 0;
     border-top: 1px solid var(--line);
-  }
-
-  .live-clock {
-    margin-left: 0;
-    padding-left: 0;
-    border-left: 0;
-    width: 100%;
   }
 
   .phase-tabs {

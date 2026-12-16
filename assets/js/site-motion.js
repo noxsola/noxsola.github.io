@@ -34,14 +34,13 @@
       timeZone: 'Asia/Shanghai',
       hour: '2-digit',
       minute: '2-digit',
-      second: '2-digit',
       hour12: false
     });
     const tick = () => {
       clockEl.textContent = fmt.format(new Date());
     };
     tick();
-    setInterval(tick, 1000);
+    setInterval(tick, 15000);
   }
 
   /* ============================================================

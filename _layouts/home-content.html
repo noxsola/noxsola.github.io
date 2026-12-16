@@ -43,10 +43,6 @@ layout: research-site
           <span>{{ copy.hero_cta_cv | escape }}</span>
           <span class="btn-arrow" aria-hidden="true">↗</span>
         </a>
-        <div class="live-clock" aria-live="off">
-          <span class="clock-time" data-sz-clock>--:--:--</span>
-          <span class="clock-label">UTC+8 · {{ copy.local_time | escape }}</span>
-        </div>
       </div>
     </div>
 
@@ -791,6 +787,13 @@ layout: research-site
         <div class="contact-copy">
           <h2 id="contact-title">{{ copy.contact_title | escape }}</h2>
           <p>{{ copy.contact_intro | escape }}</p>
+          <div class="live-clock" aria-live="off">
+            <span class="status-dot dot-cool" aria-hidden="true"></span>
+            <span class="clock-label">{{ copy.local_time | escape }}</span>
+            <span class="clock-sep" aria-hidden="true">·</span>
+            <span class="clock-time" data-sz-clock>--:--</span>
+            <span class="clock-label">UTC+8</span>
+          </div>
         </div>
 
         <div class="contact-actions">
