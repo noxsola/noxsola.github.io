@@ -184,8 +184,12 @@ loopx:
   title: LoopX 博士创业探索营
   meta: 深圳河套学院 × 深圳科创学院（Shenzhen innoX）
   intro: 2026 年 12 月参加了河套学院与深圳科创学院合办的 LoopX 博士创业探索营。三天里，我们小组围绕日常个人护理硬件，从写下原始假设出发，做用户访谈、拆旅程，再推翻重来，完整走完一轮产品定义。这次经历让我从一线硬科技创业的视角重新看技术落地，留了三条笔记。
-  photo_badge: LOOPX · SLAI × INNOX · 2026.12
-  photo_alt: 梁毅卓参加 2026 LoopX 博士创业探索营的个人照片
+  photo_stage_label: 路演现场
+  photo_stage_badge: LOOPX · 路演现场 · 深圳河套学院 × 深圳科创学院
+  photo_stage_alt: 2026 LoopX 博士创业探索营四人小组台上路演现场
+  photo_team_label: 团队合影
+  photo_team_badge: LOOPX · 四人小组 · 2026.12
+  photo_team_alt: 2026 LoopX 博士创业探索营四人小组合影
   diamond_left: 问题空间
   diamond_right: 方案空间
   diamond_pivot: 需求重塑

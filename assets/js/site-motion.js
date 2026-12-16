@@ -459,7 +459,7 @@
 
     document.querySelectorAll('[data-lightbox-trigger]').forEach((fig) => {
       fig.addEventListener('click', () => {
-        const img = fig.querySelector('img');
+        const img = fig.querySelector('img.is-active') || fig.querySelector('img');
         if (!img || !lbImg) return;
         lbImg.src = img.currentSrc || img.src;
         lbImg.alt = img.alt || '';
@@ -526,7 +526,35 @@
     const lxBars = lxTabs.map((b) => b.querySelector('.loopx-tab-progress'));
     const lxFrame = loopxStage.querySelector('.loopx-frame');
     const lxSheen = loopxStage.querySelector('.loopx-sheen');
+    const lxPhotoTabs = [...loopxStage.querySelectorAll('[data-lx-photo]')];
+    const lxSlides = [...loopxStage.querySelectorAll('[data-lx-slide]')];
+    const lxPhotoTag = loopxStage.querySelector('[data-lx-photo-tag]');
     const lxCanvas = loopxStage.querySelector('#loopx-canvas');
+
+    lxPhotoTabs.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.lxPhoto;
+        lxPhotoTabs.forEach((b) => {
+          const on = b.dataset.lxPhoto === target;
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        lxSlides.forEach((img) => {
+          const on = img.dataset.lxSlide === target;
+          img.classList.toggle('is-active', on);
+          if (on) {
+            if (lxPhotoTag && img.dataset.badge) lxPhotoTag.textContent = img.dataset.badge;
+            if (hasGsap && !reducedMotion) {
+              window.gsap.fromTo(
+                img,
+                { scale: 1.03 },
+                { scale: 1, duration: 0.55, ease: 'expo.out', clearProps: 'transform' }
+              );
+            }
+          }
+        });
+      });
+    });
     const lxHudStage = loopxStage.querySelector('[data-lx-hud-stage]');
     const lxHudMetric = loopxStage.querySelector('[data-lx-hud-metric]');
 

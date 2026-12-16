@@ -415,20 +415,8 @@ layout: research-site
 
     <div class="section-body">
       <div class="loopx-shell" data-loopx-stage data-spotlight data-reveal>
-        <div class="loopx-visual">
-          <figure class="loopx-frame" data-lightbox-trigger>
-            <span class="corner tl" aria-hidden="true"></span>
-            <span class="corner tr" aria-hidden="true"></span>
-            <span class="corner bl" aria-hidden="true"></span>
-            <span class="corner br" aria-hidden="true"></span>
-            <span class="loopx-sheen" aria-hidden="true"></span>
-            <img src="assets/img/loopx-solo.webp" width="720" height="900" alt="{{ copy.loopx.photo_alt | escape }}" loading="lazy">
-            <figcaption class="loopx-photo-tag">{{ copy.loopx.photo_badge | escape }}</figcaption>
-          </figure>
-        </div>
-
-        <div class="loopx-content">
-          <header class="loopx-header">
+        <div class="loopx-top-row">
+          <div class="loopx-header">
             <p class="loopx-kicker">
               <span class="status-dot dot-loopx" aria-hidden="true"></span>
               <span>{{ copy.loopx.kicker | escape }}</span>
@@ -436,8 +424,34 @@ layout: research-site
             <h2 id="loopx-title">{{ copy.loopx.title | escape }}</h2>
             <p class="loopx-meta">{{ copy.loopx.meta | escape }}</p>
             <p class="loopx-intro">{{ copy.loopx.intro | escape }}</p>
-          </header>
 
+            <div class="loopx-photo-tabs" role="tablist" aria-label="LoopX photos">
+              <button type="button" class="loopx-photo-tab is-active" role="tab" aria-selected="true" data-lx-photo="stage">
+                <span class="lx-pt-dot" aria-hidden="true"></span>
+                <span>{{ copy.loopx.photo_stage_label | escape }}</span>
+              </button>
+              <button type="button" class="loopx-photo-tab" role="tab" aria-selected="false" data-lx-photo="team">
+                <span class="lx-pt-dot" aria-hidden="true"></span>
+                <span>{{ copy.loopx.photo_team_label | escape }}</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="loopx-visual">
+            <figure class="loopx-frame" data-lightbox-trigger data-lx-gallery>
+              <span class="corner tl" aria-hidden="true"></span>
+              <span class="corner tr" aria-hidden="true"></span>
+              <span class="corner bl" aria-hidden="true"></span>
+              <span class="corner br" aria-hidden="true"></span>
+              <span class="loopx-sheen" aria-hidden="true"></span>
+              <img class="loopx-slide is-active" data-lx-slide="stage" data-badge="{{ copy.loopx.photo_stage_badge | escape }}" src="assets/img/loopx-stage.webp" width="1200" height="800" alt="{{ copy.loopx.photo_stage_alt | escape }}" loading="lazy">
+              <img class="loopx-slide" data-lx-slide="team" data-badge="{{ copy.loopx.photo_team_badge | escape }}" src="assets/img/loopx-team.webp" width="1200" height="800" alt="{{ copy.loopx.photo_team_alt | escape }}" loading="lazy">
+              <figcaption class="loopx-photo-tag" data-lx-photo-tag>{{ copy.loopx.photo_stage_badge | escape }}</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="loopx-content">
           <div class="loopx-diamond-box" data-loopx-canvas-box>
             <canvas class="loopx-canvas" id="loopx-canvas" aria-hidden="true"></canvas>
             <div class="lx-hud-top" aria-hidden="true">

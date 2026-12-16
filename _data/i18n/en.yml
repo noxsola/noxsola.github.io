@@ -184,8 +184,12 @@ loopx:
   title: LoopX Doctoral Venture Camp
   meta: Shenzhen Loop Area Institute × Shenzhen innoX
   intro: In December 2026, I joined the LoopX Doctoral Venture Camp co-hosted by Shenzhen Loop Area Institute and Shenzhen innoX. Over three days, our team worked on an everyday personal-care hardware concept—writing down falsifiable assumptions, interviewing users, mapping journeys, and reworking the product definition. Three notes stayed with me.
-  photo_badge: LOOPX · SLAI × INNOX · 2026.12
-  photo_alt: Yizhuo Liang at the 2026 LoopX Doctoral Venture Camp
+  photo_stage_label: Stage pitch
+  photo_stage_badge: LOOPX · DEMO PITCH · SLAI × INNOX
+  photo_stage_alt: Team pitching on stage at the 2026 LoopX Doctoral Venture Camp
+  photo_team_label: Team
+  photo_team_badge: LOOPX · TEAM · DEC 2026
+  photo_team_alt: Four-person team portrait at the 2026 LoopX Doctoral Venture Camp
   diamond_left: Problem space
   diamond_right: Solution space
   diamond_pivot: Reframe

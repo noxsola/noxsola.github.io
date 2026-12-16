@@ -1733,9 +1733,9 @@ button {
 }
 
 .loopx-shell {
-  display: grid;
-  grid-template-columns: minmax(250px, 304px) minmax(0, 1fr);
-  gap: clamp(24px, 3.6vw, 44px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(22px, 2.8vw, 30px);
   padding: clamp(22px, 3vw, 34px);
   border: 1px solid rgba(157, 124, 240, 0.24);
   border-radius: var(--radius);
@@ -1743,37 +1743,102 @@ button {
   box-shadow: 0 26px 56px -32px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(180, 154, 248, 0.12);
 }
 
+.loopx-top-row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.16fr);
+  gap: clamp(22px, 3.2vw, 40px);
+  align-items: center;
+}
+
 .loopx-visual {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  perspective: 900px;
+  perspective: 1000px;
 }
 
 .loopx-frame {
   position: relative;
   margin: 0;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 3 / 2;
   border-radius: calc(var(--radius) - 4px);
   overflow: hidden;
-  border: 1px solid rgba(157, 124, 240, 0.28);
+  border: 1px solid rgba(157, 124, 240, 0.3);
   background: #090d16;
   cursor: zoom-in;
   transform-style: preserve-3d;
   will-change: transform;
-  box-shadow: 0 20px 44px -22px rgba(0, 0, 0, 0.85);
+  box-shadow: 0 22px 48px -22px rgba(0, 0, 0, 0.88);
 }
 
-.loopx-frame img {
+.loopx-slide {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 14%;
-  transition: transform 0.6s var(--ease);
+  object-position: center 22%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.45s var(--ease), transform 0.6s var(--ease);
 }
 
-.loopx-frame:hover img {
-  transform: scale(1.028);
+.loopx-slide.is-active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.loopx-frame:hover .loopx-slide.is-active {
+  transform: scale(1.024);
+}
+
+.loopx-photo-tabs {
+  margin-top: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(7, 10, 16, 0.66);
+  width: fit-content;
+}
+
+.loopx-photo-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--ink-3);
+  transition: background-color 0.25s var(--ease), color 0.25s var(--ease);
+}
+
+.loopx-photo-tab:hover {
+  color: var(--ink);
+}
+
+.loopx-photo-tab.is-active {
+  background: rgba(157, 124, 240, 0.22);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px rgba(180, 154, 248, 0.42);
+}
+
+.lx-pt-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ink-3);
+  opacity: 0.5;
+  transition: background-color 0.25s var(--ease), opacity 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+
+.loopx-photo-tab.is-active .lx-pt-dot {
+  background: #c8b6ff;
+  opacity: 1;
+  box-shadow: 0 0 8px rgba(180, 154, 248, 0.85);
 }
 
 .loopx-frame .corner {
@@ -1882,7 +1947,7 @@ button {
 
 .loopx-diamond-box {
   position: relative;
-  height: 224px;
+  height: 236px;
   border: 1px solid rgba(180, 154, 248, 0.2);
   border-radius: var(--radius-sm);
   background: radial-gradient(ellipse 90% 80% at 50% 48%, rgba(16, 22, 40, 0.92) 0%, rgba(6, 9, 16, 0.98) 100%);
@@ -3021,14 +3086,9 @@ button {
 
   .about-layout,
   .stack-workspace,
-  .loopx-shell,
+  .loopx-top-row,
   .contact-panel {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .loopx-frame {
-    max-width: 280px;
-    margin: 0 auto;
   }
 
   .loopx-diamond-box {
@@ -3169,14 +3229,9 @@ button {
   .ongoing-grid,
   .systems-grid,
   .metric-grid,
-  .loopx-shell,
+  .loopx-top-row,
   .loopx-tabs {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .loopx-frame {
-    max-width: 280px;
-    margin: 0 auto;
   }
 
   .loopx-diamond-box {
