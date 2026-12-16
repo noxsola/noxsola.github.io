@@ -14,7 +14,7 @@ education:
     program: { en: 'PhD in Computer Science and Technology, in progress', zh: 计算机科学与技术博士在读 }
   - period: { en: '2022', zh: 2022 年 }
     institution: { en: Durham University, zh: 杜伦大学 }
-    program: { en: MSc in Scientific Computing and Data Analysis, zh: 科学计算与数据分析硕士 }
+    program: { en: 'MSc in Scientific Computing and Data Analysis (Astrophysics)', zh: '科学计算与数据分析硕士（天文物理方向）' }
   - period: { en: '2021', zh: 2021 年 }
     institution: { en: Lancaster University, zh: 兰卡斯特大学 }
     program: { en: BSc in Mathematics, zh: 数学学士 }

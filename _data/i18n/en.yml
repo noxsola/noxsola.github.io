@@ -57,11 +57,11 @@ field_note: Attention, token pruning, KV-cache compression, and speculative deco
 
 about_title: From mathematics to model systems
 about_paragraphs:
-  - At thirteen I left home alone to study in Singapore, completing O-levels and A-levels while helping organize campus and off-campus events on the Student Council. Nearly a decade abroad continued in the UK with a BSc in Mathematics at Lancaster University and an MSc in Scientific Computing and Data Analysis at Durham University. For my MSc dissertation, I implemented minimax, Monte Carlo tree search, and DQN agents for Reversi and compared their win rates against their compute cost.
+  - At thirteen I left home alone to study in Singapore, completing O-levels and A-levels while helping organize campus and off-campus events on the Student Council. Nearly a decade abroad continued in the UK with a BSc in Mathematics at Lancaster University and an MSc in Scientific Computing and Data Analysis (Astrophysics) at Durham University. For my MSc dissertation, I implemented minimax, Monte Carlo tree search, and DQN agents for Reversi and compared their win rates against their compute cost.
   - Since 2024 I have been a PhD candidate in Computer Science and Technology at Xidian University’s School of Cyber Engineering, and since 2025 I have been in the joint doctoral programme at Shenzhen Loop Area Institute. I work on LLM inference efficiency alongside LLM serving, Graph-RAG knowledge bases, clinical agent prototypes, and document-parsing systems, and collaborate with healthcare, energy, and water partners on requirements, data flows, and technical plans.
 about_facts:
   - label: Background
-    text: BSc Mathematics, MSc Scientific Computing & Data Analysis
+    text: BSc Mathematics, MSc Scientific Computing & Data Analysis (Astrophysics)
   - label: Languages
     text: Chinese, English
   - label: Works across
@@ -89,10 +89,10 @@ path:
     year: '2022'
     short: Durham
     place: Durham University
-    detail: MSc Scientific Computing and Data Analysis
+    detail: MSc Scientific Computing and Data Analysis (Astrophysics)
     where: Durham, UK
     coords: 54.78°N · 1.58°W
-    note: Shifted into high-performance computing and data modelling; compared three Reversi agents on win rate vs. compute.
+    note: Specialised in Astrophysics alongside high-performance computing and data modelling; compared three Reversi agents on win rate vs. compute.
   - id: xa
     year: '2024'
     short: Xi’an
@@ -335,7 +335,7 @@ education: Education
 education_notes:
   - Selected from Xidian University for the joint programme. Cross-domain AI projects in healthcare, energy and water, from requirements and data paths to delivered plans.
   - School of Cyber Engineering. AI systems engineering and trusted-space problems.
-  - High-performance computing, numerical methods and data analysis. Dissertation on game-playing agents for Reversi.
+  - Astrophysics specialisation alongside high-performance computing, numerical methods and data analysis. Dissertation on game-playing agents for Reversi.
   - Second Class Honours, Division One.
 interests: Research interests
 interest_items:
