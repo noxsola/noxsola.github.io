@@ -57,7 +57,7 @@ field_note: Attention, token pruning, KV-cache compression, and speculative deco
 
 about_title: From mathematics to model systems
 about_paragraphs:
-  - At thirteen I left home alone to study in Singapore, completing O-levels and A-levels while helping organize campus and off-campus events on the Student Council. Nearly a decade abroad continued in the UK with a BSc in Mathematics at Lancaster University and an MSc in Scientific Computing and Data Analysis (Astrophysics) at Durham University. For my MSc dissertation, I implemented minimax, Monte Carlo tree search, and DQN agents for Reversi and compared their win rates against their compute cost.
+  - At thirteen I left home alone to study in Singapore, completing O-levels and A-levels while helping organize campus and off-campus events on the Student Council. Nearly a decade abroad continued in the UK with a BSc in Mathematics at Lancaster University and an MSc in Scientific Computing and Data Analysis (Astrophysics) at Durham University. For my MSc dissertation, I implemented minimax, Monte Carlo tree search, and Dueling DQN (DDQN) agents for Reversi and compared their win rates against their compute cost.
   - Since 2024 I have been a PhD candidate in Computer Science and Technology at Xidian University’s School of Cyber Engineering, and since 2025 I have been in the joint doctoral programme at Shenzhen Loop Area Institute. I work on LLM inference efficiency alongside LLM serving, Graph-RAG knowledge bases, clinical agent prototypes, and document-parsing systems, and collaborate with healthcare, energy, and water partners on requirements, data flows, and technical plans.
 about_facts:
   - label: Background
@@ -84,7 +84,7 @@ path:
     detail: BSc Mathematics
     where: Lancaster, UK
     coords: 54.05°N · 2.80°W
-    note: Three years of pure and applied mathematics—building the habit of breaking problems into explicit costs.
+    note: Three years of pure and applied mathematics—building the habit of breaking complex problems down and verifying every step.
   - id: dur
     year: '2022'
     short: Durham
@@ -111,7 +111,7 @@ path:
     note: Joint doctoral training bridging inference research with production LLM gateways, billing, and clinical systems.
 
 research_title: LLM inference and systems
-research_intro: Training in mathematics taught me to break complex problems apart and account for the cost of each step. Across LLM compute, decoding, serving gateways, and agents, I start by looking at where time actually goes—such as isolating startup-wave bias when benchmarking DeepSeek on four GPUs.
+research_intro: Training in mathematics taught me to break complex problems apart and verify each assumption step by step. Across LLM compute, decoding, serving gateways, and agents, I apply that same habit by measuring where time actually goes—such as isolating startup-wave bias when benchmarking DeepSeek on four GPUs.
 layers:
   - id: compute
     index: L1
@@ -354,7 +354,7 @@ cv_projects_extra:
   - name: Game-playing agents for Reversi
     period: '2022'
     org: Durham University
-    text: Minimax with alpha-beta pruning, Monte Carlo tree search and a deep Q-network, compared on win rate and compute cost across search depths and training setups.
+    text: Minimax with alpha-beta pruning, Monte Carlo tree search and a Dueling DQN (DDQN), compared on win rate and compute cost across search depths and training setups.
 skills: Skills
 skill_groups:
   - title: LLM systems
