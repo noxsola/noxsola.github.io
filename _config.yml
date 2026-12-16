@@ -3,7 +3,7 @@ first_name: Yizhuo
 last_name: Liang
 lang: en
 description: Yizhuo Liang — PhD candidate working on efficient LLM inference, LLM serving, and agent systems.
-url: "https://alex-ghost599.github.io"
+url: "https://noxsola.github.io"
 baseurl: ""
 strict_front_matter: true
 liquid:
