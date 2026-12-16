@@ -540,7 +540,7 @@
     let lxStart = performance.now();
     let lxPaused = false;
     let lxInView = false;
-    const LX_MS = 7400;
+    const LX_MS = 3700;
 
     // Canvas engine state
     const lxCtx = lxCanvas ? lxCanvas.getContext('2d') : null;
