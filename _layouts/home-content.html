@@ -438,64 +438,29 @@ layout: research-site
             <p class="loopx-intro">{{ copy.loopx.intro | escape }}</p>
           </header>
 
-          <div class="loopx-diamond-box" aria-hidden="true">
-            <svg viewBox="0 0 640 166" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <linearGradient id="lxLeftFill" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#9d7cf0" stop-opacity="0.22"/>
-                  <stop offset="100%" stop-color="#7cb7e8" stop-opacity="0.10"/>
-                </linearGradient>
-                <linearGradient id="lxRightFill" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#dfb07a" stop-opacity="0.22"/>
-                  <stop offset="100%" stop-color="#9d7cf0" stop-opacity="0.12"/>
-                </linearGradient>
-                <linearGradient id="lxLoopGrad" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stop-color="#7cb7e8" stop-opacity="0.5"/>
-                  <stop offset="50%" stop-color="#dfb07a" stop-opacity="0.85"/>
-                  <stop offset="100%" stop-color="#9d7cf0" stop-opacity="0.65"/>
-                </linearGradient>
-              </defs>
-
-              <!-- Baseline axis -->
-              <line x1="36" y1="78" x2="604" y2="78" stroke="rgba(224,234,248,0.1)" stroke-dasharray="2 5" stroke-width="1"/>
-
-              <!-- Keep Looping feedback return arc -->
-              <path class="lx-return-arc" d="M 588 78 C 588 152, 52 152, 52 78" stroke="url(#lxLoopGrad)" stroke-width="1.2" stroke-dasharray="4 5"/>
-
-              <!-- Left Diamond: Problem Space -->
-              <g class="lx-zone is-active" data-lx-zone="problem">
-                <polygon class="lx-poly lx-poly-left" points="52,78 186,22 320,78 186,134"/>
-                <text class="lx-zone-label" x="186" y="74" text-anchor="middle">{{ copy.loopx.diamond_left | escape }}</text>
-                <text class="lx-zone-sub" x="186" y="92" text-anchor="middle">01</text>
-              </g>
-
-              <!-- Right Diamond: Solution Space -->
-              <g class="lx-zone" data-lx-zone="solution">
-                <polygon class="lx-poly lx-poly-right" points="320,78 454,22 588,78 454,134"/>
-                <text class="lx-zone-label" x="454" y="74" text-anchor="middle">{{ copy.loopx.diamond_right | escape }}</text>
-                <text class="lx-zone-sub" x="454" y="92" text-anchor="middle">03</text>
-              </g>
-
-              <!-- Center Reframe Nexus -->
-              <g class="lx-zone lx-nexus" data-lx-zone="bridge">
-                <circle class="lx-nexus-ring" cx="320" cy="78" r="18"/>
-                <circle class="lx-nexus-core" cx="320" cy="78" r="5"/>
-                <text class="lx-pivot-label" x="320" y="16" text-anchor="middle">02 · {{ copy.loopx.diamond_pivot | escape }}</text>
-              </g>
-
-              <!-- Continuous infinity track for orbital light packet -->
-              <path id="loopx-orbit-path" class="lx-orbit-track" d="M 52 78 L 186 22 L 320 78 L 454 134 L 588 78 L 454 22 L 320 78 L 186 134 Z" stroke="none" fill="none"/>
-
-              <!-- Vertices -->
-              <circle class="lx-dot" cx="52" cy="78" r="3.2" fill="#7cb7e8"/>
-              <circle class="lx-dot" cx="588" cy="78" r="3.2" fill="#dfb07a"/>
-
-              <!-- Live traveling orbital particle -->
-              <circle class="lx-pulse-halo" cx="52" cy="78" r="9" fill="rgba(223, 176, 122, 0.25)"/>
-              <circle class="lx-pulse-dot" cx="52" cy="78" r="3.4" fill="#f0ece4"/>
-
-              <text class="lx-loop-caption" x="320" y="158" text-anchor="middle">{{ copy.loopx.diamond_loop | escape }}</text>
-            </svg>
+          <div class="loopx-diamond-box" data-loopx-canvas-box>
+            <canvas class="loopx-canvas" id="loopx-canvas" aria-hidden="true"></canvas>
+            <div class="lx-hud-top" aria-hidden="true">
+              <span class="lx-hud-stage" data-lx-hud-stage>01 · DISCOVER → FALSIFY</span>
+              <span class="lx-hud-metric" data-lx-hud-metric>assumptions → evidence</span>
+            </div>
+            <div class="lx-hotspots">
+              <button type="button" class="lx-hotspot lx-hs-left is-active" data-lx-zone="problem" aria-label="{{ copy.loopx.diamond_left | escape }}">
+                <span class="lx-hs-num">01</span>
+                <span class="lx-hs-name">{{ copy.loopx.diamond_left | escape }}</span>
+              </button>
+              <button type="button" class="lx-hotspot lx-hs-center" data-lx-zone="bridge" aria-label="{{ copy.loopx.diamond_pivot | escape }}">
+                <span class="lx-hs-num">02</span>
+                <span class="lx-hs-name">{{ copy.loopx.diamond_pivot | escape }}</span>
+              </button>
+              <button type="button" class="lx-hotspot lx-hs-right" data-lx-zone="solution" aria-label="{{ copy.loopx.diamond_right | escape }}">
+                <span class="lx-hs-num">03</span>
+                <span class="lx-hs-name">{{ copy.loopx.diamond_right | escape }}</span>
+              </button>
+            </div>
+            <div class="lx-hud-bottom" aria-hidden="true">
+              <span class="lx-loop-pill">{{ copy.loopx.diamond_loop | escape }}</span>
+            </div>
           </div>
 
           <div class="loopx-tabs" role="tablist" aria-label="{{ copy.loopx.title | escape }}">

@@ -516,7 +516,7 @@
   }
 
   /* ============================================================
-     7c. LoopX Double-Diamond Interactive Showcase & Orbital Motion
+     7c. LoopX Double-Diamond Particle Observatory & Keep-Looping Engine
      ============================================================ */
   const loopxStage = document.querySelector('[data-loopx-stage]');
   if (loopxStage) {
@@ -526,10 +526,15 @@
     const lxBars = lxTabs.map((b) => b.querySelector('.loopx-tab-progress'));
     const lxFrame = loopxStage.querySelector('.loopx-frame');
     const lxSheen = loopxStage.querySelector('.loopx-sheen');
-    const orbitPath = loopxStage.querySelector('#loopx-orbit-path');
-    const pulseDot = loopxStage.querySelector('.lx-pulse-dot');
-    const pulseHalo = loopxStage.querySelector('.lx-pulse-halo');
-    const drawShapes = [...loopxStage.querySelectorAll('.lx-poly, .lx-return-arc')];
+    const lxCanvas = loopxStage.querySelector('#loopx-canvas');
+    const lxHudStage = loopxStage.querySelector('[data-lx-hud-stage]');
+    const lxHudMetric = loopxStage.querySelector('[data-lx-hud-metric]');
+
+    const hudMeta = [
+      { stage: '01 · DISCOVER → FALSIFY', metric: 'assumptions → evidence' },
+      { stage: '02 · REFRAMING APERTURE', metric: 'buyer ≠ user · split' },
+      { stage: '03 · PROTOTYPE → LOOP', metric: '70% → 100% ship' }
+    ];
 
     let lxIdx = 0;
     let lxStart = performance.now();
@@ -537,10 +542,63 @@
     let lxInView = false;
     const LX_MS = 7400;
 
-    const activateLx = (idx, animatePanel = true) => {
+    // Canvas engine state
+    const lxCtx = lxCanvas ? lxCanvas.getContext('2d') : null;
+    let lxW = 640;
+    let lxH = 224;
+    let lxDpr = 1;
+    let spotX = 0.29;
+    let spotTargetX = 0.29;
+    const lxRipples = [];
+    const lxPtr = { inside: false, x: 0, y: 0 };
+
+    // Deterministic seeded PRNG for reproducible signal streams
+    let lxSeed = 20261216;
+    const lxRand = () => {
+      lxSeed = (lxSeed * 1664525 + 1013904223) >>> 0;
+      return lxSeed / 4294967296;
+    };
+
+    // 52 hypothesis/prototype signal particles flowing through Double Diamond
+    const STREAM_N = 52;
+    const streams = Array.from({ length: STREAM_N }, (_, i) => {
+      const validated = (i % 5 === 0) || (i % 7 === 0); // ~35% survive falsification
+      const laneRaw = (lxRand() * 2 - 1);
+      const protoTrack = [-0.68, 0, 0.68][i % 3] + (lxRand() - 0.5) * 0.16;
+      return {
+        u: lxRand(),
+        speed: 0.0014 + lxRand() * 0.0011,
+        lane: laneRaw * (0.35 + lxRand() * 0.6),
+        protoTrack,
+        validated,
+        size: validated ? (1.8 + lxRand() * 1.1) : (1.1 + lxRand() * 0.7),
+        dropDrift: (lxRand() - 0.5) * 0.45,
+        phase: lxRand() * Math.PI * 2
+      };
+    });
+
+    // 5 Keep-Looping feedback comets traveling right -> left along bottom return arc
+    const comets = Array.from({ length: 5 }, (_, i) => ({
+      u: i / 5,
+      speed: 0.0018 + i * 0.00018
+    }));
+
+    const emitLxRipple = (normX, normY, rgb) => {
+      lxRipples.push({
+        x: normX * lxW,
+        y: normY * lxH,
+        r: 8,
+        maxR: Math.min(lxW * 0.22, lxH * 0.68),
+        alpha: 0.48,
+        rgb
+      });
+    };
+
+    const activateLx = (idx, animatePanel = true, triggerBurst = false) => {
       lxIdx = ((idx % lxTabs.length) + lxTabs.length) % lxTabs.length;
       lxStart = performance.now();
       const activeId = lxTabs[lxIdx]?.dataset.loopxTab;
+      spotTargetX = [0.29, 0.50, 0.71][lxIdx] ?? 0.5;
 
       lxTabs.forEach((btn, i) => {
         const on = i === lxIdx;
@@ -553,6 +611,23 @@
         z.classList.toggle('is-active', z.dataset.lxZone === activeId);
       });
 
+      if (lxHudStage && hudMeta[lxIdx]) {
+        lxHudStage.textContent = hudMeta[lxIdx].stage;
+        if (lxHudMetric) lxHudMetric.textContent = hudMeta[lxIdx].metric;
+        if (animatePanel && hasGsap && !reducedMotion) {
+          window.gsap.fromTo(
+            [lxHudStage, lxHudMetric].filter(Boolean),
+            { opacity: 0.25, y: 4 },
+            { opacity: 1, y: 0, duration: 0.32, ease: 'expo.out', clearProps: 'transform' }
+          );
+        }
+      }
+
+      if (triggerBurst && !reducedMotion) {
+        const rgb = lxIdx === 0 ? [180, 154, 248] : (lxIdx === 1 ? [223, 176, 122] : [124, 183, 232]);
+        emitLxRipple(spotTargetX, 0.48, rgb);
+      }
+
       lxPanels.forEach((panel) => {
         const on = panel.dataset.loopxPanel === activeId;
         panel.classList.toggle('is-active', on);
@@ -564,12 +639,14 @@
           );
         }
       });
+
+      if (reducedMotion && lxCtx) drawLoopx(performance.now(), true);
     };
 
     lxTabs.forEach((btn, i) => {
       btn.addEventListener('click', () => {
         lxPaused = true;
-        activateLx(i, true);
+        activateLx(i, true, true);
         if (lxBars[i]) lxBars[i].style.transform = 'scaleX(1)';
       });
     });
@@ -579,11 +656,30 @@
         const targetIdx = lxTabs.findIndex((b) => b.dataset.loopxTab === z.dataset.lxZone);
         if (targetIdx >= 0) {
           lxPaused = true;
-          activateLx(targetIdx, true);
+          activateLx(targetIdx, true, true);
           if (lxBars[targetIdx]) lxBars[targetIdx].style.transform = 'scaleX(1)';
         }
       });
     });
+
+    // Click directly on canvas thirds to switch stages
+    if (lxCanvas) {
+      lxCanvas.addEventListener('click', (e) => {
+        const rect = lxCanvas.getBoundingClientRect();
+        const ratio = (e.clientX - rect.left) / Math.max(1, rect.width);
+        const targetIdx = ratio < 0.39 ? 0 : (ratio < 0.61 ? 1 : 2);
+        lxPaused = true;
+        activateLx(targetIdx, true, true);
+        if (lxBars[targetIdx]) lxBars[targetIdx].style.transform = 'scaleX(1)';
+      });
+      lxCanvas.addEventListener('pointerenter', () => { lxPtr.inside = true; });
+      lxCanvas.addEventListener('pointerleave', () => { lxPtr.inside = false; });
+      lxCanvas.addEventListener('pointermove', (e) => {
+        const rect = lxCanvas.getBoundingClientRect();
+        lxPtr.x = e.clientX - rect.left;
+        lxPtr.y = e.clientY - rect.top;
+      }, { passive: true });
+    }
 
     loopxStage.addEventListener('pointerenter', () => { lxPaused = true; });
     loopxStage.addEventListener('pointerleave', () => {
@@ -608,66 +704,376 @@
       });
     }
 
-    // Scroll-triggered Double-Diamond Draw-On + one-shot portrait light sweep
-    if ('IntersectionObserver' in window) {
-      let drawn = false;
-      if (hasGsap && !reducedMotion) {
-        drawShapes.forEach((shape) => {
-          if (typeof shape.getTotalLength === 'function') {
-            const len = shape.getTotalLength();
-            shape.dataset.origDash = shape.getAttribute('stroke-dasharray') || '';
-            shape.style.strokeDasharray = `${len}`;
-            shape.style.strokeDashoffset = `${len}`;
-          }
-        });
+    const resizeLx = () => {
+      if (!lxCanvas || !lxCtx) return;
+      const rect = lxCanvas.parentElement.getBoundingClientRect();
+      lxW = Math.max(280, rect.width);
+      lxH = Math.max(180, rect.height);
+      lxDpr = Math.min(2, window.devicePixelRatio || 1);
+      lxCanvas.width = Math.round(lxW * lxDpr);
+      lxCanvas.height = Math.round(lxH * lxDpr);
+      lxCtx.setTransform(lxDpr, 0, 0, lxDpr, 0, 0);
+      if (reducedMotion) drawLoopx(performance.now(), true);
+    };
+    window.addEventListener('resize', resizeLx, { passive: true });
+
+    // Helper: smooth diamond contour point for u in [0, 1] across left/right diamond
+    const diamondEnvelope = (localU) => Math.sin(localU * Math.PI);
+
+    // Helper: cubic Bezier point on Keep Looping bottom return arc
+    const arcPt = (u, xR, xL, yC, drop) => {
+      const t = u;
+      const mt = 1 - t;
+      const p0x = xR, p0y = yC;
+      const p1x = xR - (xR - xL) * 0.14, p1y = yC + drop;
+      const p2x = xL + (xR - xL) * 0.14, p2y = yC + drop;
+      const p3x = xL, p3y = yC;
+      const x = mt * mt * mt * p0x + 3 * mt * mt * t * p1x + 3 * mt * t * t * p2x + t * t * t * p3x;
+      const y = mt * mt * mt * p0y + 3 * mt * mt * t * p1y + 3 * mt * t * t * p2y + t * t * t * p3y;
+      return [x, y];
+    };
+
+    const drawDiamondShell = (ctx, x0, x1, yC, amp, scale, strokeStyle, fillStyle, lineW) => {
+      const xm = (x0 + x1) * 0.5;
+      const a = amp * scale;
+      ctx.beginPath();
+      ctx.moveTo(x0, yC);
+      ctx.bezierCurveTo(x0 + (xm - x0) * 0.42, yC - a * 0.58, xm - (xm - x0) * 0.34, yC - a, xm, yC - a);
+      ctx.bezierCurveTo(xm + (x1 - xm) * 0.34, yC - a, x1 - (x1 - xm) * 0.42, yC - a * 0.58, x1, yC);
+      ctx.bezierCurveTo(x1 - (x1 - xm) * 0.42, yC + a * 0.58, xm + (x1 - xm) * 0.34, yC + a, xm, yC + a);
+      ctx.bezierCurveTo(xm - (xm - x0) * 0.34, yC + a, x0 + (xm - x0) * 0.42, yC + a * 0.58, x0, yC);
+      ctx.closePath();
+      if (fillStyle) {
+        ctx.fillStyle = fillStyle;
+        ctx.fill();
+      }
+      ctx.strokeStyle = strokeStyle;
+      ctx.lineWidth = lineW;
+      ctx.stroke();
+    };
+
+    const drawLoopx = (now, snap = false) => {
+      if (!lxCtx) return;
+      const ctx = lxCtx;
+      const t = now * 0.001;
+      const w = lxW;
+      const h = lxH;
+      const xL = w * 0.075;
+      const xC = w * 0.50;
+      const xR = w * 0.925;
+      const xM1 = (xL + xC) * 0.5;
+      const xM2 = (xC + xR) * 0.5;
+      const yC = h * 0.48;
+      const amp = h * 0.285;
+      const arcDrop = h * 0.46;
+
+      spotX += (spotTargetX - spotX) * (snap ? 1 : 0.08);
+      ctx.clearRect(0, 0, w, h);
+
+      // 1. Subtle calibrated coordinate grid
+      ctx.strokeStyle = 'rgba(224, 234, 248, 0.042)';
+      ctx.lineWidth = 1;
+      const gStep = 32;
+      ctx.beginPath();
+      for (let gx = (w % gStep) * 0.5; gx < w; gx += gStep) {
+        ctx.moveTo(gx, 0);
+        ctx.lineTo(gx, h);
+      }
+      for (let gy = (h % gStep) * 0.5; gy < h; gy += gStep) {
+        ctx.moveTo(0, gy);
+        ctx.lineTo(w, gy);
+      }
+      ctx.stroke();
+
+      // Vertical phase guide hairlines at M1, Center, M2
+      ctx.save();
+      ctx.setLineDash([2, 5]);
+      ctx.strokeStyle = 'rgba(224, 234, 248, 0.08)';
+      [xM1, xC, xM2].forEach((vx) => {
+        ctx.beginPath();
+        ctx.moveTo(vx, h * 0.14);
+        ctx.lineTo(vx, h * 0.80);
+        ctx.stroke();
+      });
+      ctx.restore();
+
+      // 2. Active-stage gliding nebula spotlight
+      const spotRGB = lxIdx === 0 ? '157, 124, 240' : (lxIdx === 1 ? '223, 176, 122' : '124, 183, 232');
+      const nebula = ctx.createRadialGradient(spotX * w, yC, 8, spotX * w, yC, Math.max(w * 0.34, h * 0.8));
+      nebula.addColorStop(0, `rgba(${spotRGB}, 0.22)`);
+      nebula.addColorStop(0.55, `rgba(${spotRGB}, 0.06)`);
+      nebula.addColorStop(1, 'rgba(6, 9, 16, 0)');
+      ctx.fillStyle = nebula;
+      ctx.fillRect(0, 0, w, h);
+
+      // Baseline axis
+      ctx.save();
+      ctx.setLineDash([2, 6]);
+      ctx.strokeStyle = 'rgba(224, 234, 248, 0.14)';
+      ctx.beginPath();
+      ctx.moveTo(xL - 14, yC);
+      ctx.lineTo(xR + 14, yC);
+      ctx.stroke();
+      ctx.restore();
+
+      // 3. Organic Double-Diamond dual-shell envelopes + inner harmonics
+      const leftOn = lxIdx === 0;
+      const centerOn = lxIdx === 1;
+      const rightOn = lxIdx === 2;
+
+      const leftGrad = ctx.createLinearGradient(xL, yC - amp, xC, yC + amp);
+      leftGrad.addColorStop(0, leftOn ? 'rgba(157, 124, 240, 0.19)' : 'rgba(157, 124, 240, 0.055)');
+      leftGrad.addColorStop(1, leftOn ? 'rgba(124, 183, 232, 0.11)' : 'rgba(124, 183, 232, 0.03)');
+      drawDiamondShell(ctx, xL, xC, yC, amp, 1.0, leftOn ? 'rgba(186, 160, 255, 0.78)' : 'rgba(180, 154, 248, 0.28)', leftGrad, leftOn ? 1.55 : 1.05);
+      drawDiamondShell(ctx, xL, xC, yC, amp, 0.56, leftOn ? 'rgba(124, 183, 232, 0.26)' : 'rgba(224, 234, 248, 0.08)', null, 0.85);
+
+      const rightGrad = ctx.createLinearGradient(xC, yC - amp, xR, yC + amp);
+      rightGrad.addColorStop(0, rightOn ? 'rgba(223, 176, 122, 0.18)' : 'rgba(223, 176, 122, 0.05)');
+      rightGrad.addColorStop(1, rightOn ? 'rgba(124, 183, 232, 0.14)' : 'rgba(124, 183, 232, 0.03)');
+      drawDiamondShell(ctx, xC, xR, yC, amp, 1.0, rightOn ? 'rgba(223, 176, 122, 0.82)' : 'rgba(223, 176, 122, 0.26)', rightGrad, rightOn ? 1.55 : 1.05);
+      drawDiamondShell(ctx, xC, xR, yC, amp, 0.56, rightOn ? 'rgba(223, 176, 122, 0.28)' : 'rgba(224, 234, 248, 0.08)', null, 0.85);
+
+      // 4. Stage 01 Falsification Scanner sweeping across Problem Diamond
+      if (leftOn && !snap) {
+        const scanU = (t * 0.24) % 1;
+        const scanX = xL + (xC - xL) * (0.14 + scanU * 0.74);
+        const halfH = diamondEnvelope(0.14 + scanU * 0.74) * amp;
+        const scanGrad = ctx.createLinearGradient(scanX - 28, 0, scanX + 4, 0);
+        scanGrad.addColorStop(0, 'rgba(157, 124, 240, 0)');
+        scanGrad.addColorStop(0.85, 'rgba(180, 154, 248, 0.16)');
+        scanGrad.addColorStop(1, 'rgba(223, 176, 122, 0.42)');
+        ctx.fillStyle = scanGrad;
+        ctx.fillRect(scanX - 28, yC - halfH, 32, halfH * 2);
       }
 
-      new IntersectionObserver((entries) => {
-        lxInView = !!entries[0]?.isIntersecting;
-        if (lxInView && !drawn) {
-          drawn = true;
-          lxStart = performance.now();
-          if (hasGsap && !reducedMotion) {
-            window.gsap.to(drawShapes, {
-              strokeDashoffset: 0,
-              duration: 1.25,
-              stagger: 0.16,
-              ease: 'expo.out',
-              onComplete: () => {
-                drawShapes.forEach((shape) => {
-                  shape.style.strokeDasharray = shape.dataset.origDash || '';
-                  shape.style.strokeDashoffset = '';
-                });
-              }
-            });
-            if (lxSheen) {
-              window.gsap.fromTo(
-                lxSheen,
-                { xPercent: -115, opacity: 0.85 },
-                { xPercent: 120, opacity: 0, duration: 1.05, delay: 0.2, ease: 'power2.inOut' }
-              );
-            }
+      // 5. Keep Looping Bottom Return Arc + 5 Comet Packets
+      const arcGrad = ctx.createLinearGradient(xR, yC, xL, yC);
+      arcGrad.addColorStop(0, rightOn ? 'rgba(223, 176, 122, 0.78)' : 'rgba(223, 176, 122, 0.28)');
+      arcGrad.addColorStop(0.5, 'rgba(180, 154, 248, 0.52)');
+      arcGrad.addColorStop(1, leftOn ? 'rgba(124, 183, 232, 0.72)' : 'rgba(124, 183, 232, 0.26)');
+      ctx.save();
+      ctx.setLineDash([4, 5]);
+      ctx.strokeStyle = arcGrad;
+      ctx.lineWidth = rightOn ? 1.5 : 1.1;
+      ctx.beginPath();
+      ctx.moveTo(xR, yC);
+      ctx.bezierCurveTo(xR - (xR - xL) * 0.14, yC + arcDrop, xL + (xR - xL) * 0.14, yC + arcDrop, xL, yC);
+      ctx.stroke();
+      ctx.restore();
+
+      comets.forEach((c) => {
+        if (!snap) {
+          const prevU = c.u;
+          c.u = (c.u + c.speed * (rightOn ? 1.55 : 1.0)) % 1;
+          if (c.u < prevU && Math.random() < 0.55) {
+            emitLxRipple(0.075, 0.48, [124, 183, 232]);
           }
         }
-      }, { threshold: 0.2 }).observe(loopxStage);
+        const [cx, cy] = arcPt(c.u, xR, xL, yC, arcDrop);
+        const [tx, ty] = arcPt(Math.max(0, c.u - 0.055), xR, xL, yC, arcDrop);
+        const cGrad = ctx.createLinearGradient(tx, ty, cx, cy);
+        cGrad.addColorStop(0, 'rgba(180, 154, 248, 0)');
+        cGrad.addColorStop(1, rightOn ? 'rgba(240, 236, 228, 0.88)' : 'rgba(180, 154, 248, 0.52)');
+        ctx.strokeStyle = cGrad;
+        ctx.lineWidth = rightOn ? 2.0 : 1.3;
+        ctx.beginPath();
+        ctx.moveTo(tx, ty);
+        ctx.lineTo(cx, cy);
+        ctx.stroke();
+
+        ctx.fillStyle = rightOn ? '#f5ead6' : 'rgba(196, 174, 255, 0.8)';
+        ctx.beginPath();
+        ctx.arc(cx, cy, rightOn ? 2.3 : 1.6, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // 6. 52 Signal Particles: Diverge -> Falsify -> Refract -> Prototype -> Ship
+      for (let i = 0; i < STREAM_N; i++) {
+        const p = streams[i];
+        if (!snap) {
+          p.u = (p.u + p.speed * (lxIdx === 2 ? 1.15 : 1.0)) % 1;
+        }
+        const inLeft = p.u < 0.5;
+        let x, y, alpha, r, g, b;
+
+        if (inLeft) {
+          const lu = p.u * 2; // 0..1 inside Diamond 1
+          x = xL + (xC - xL) * lu;
+          const env = diamondEnvelope(lu);
+          if (!p.validated && lu > 0.48) {
+            // Falsified assumption scatters gently and fades away
+            const fade = Math.max(0, 1 - (lu - 0.48) / 0.34);
+            y = yC + p.lane * env * amp + (lu - 0.48) * amp * (0.7 + p.dropDrift);
+            alpha = fade * (leftOn ? 0.55 : 0.25);
+            [r, g, b] = [140, 156, 184];
+          } else {
+            y = yC + p.lane * env * amp + (snap ? 0 : Math.sin(t * 2.4 + p.phase) * 2.2);
+            alpha = p.validated ? (leftOn ? 0.92 : 0.62) : (leftOn ? 0.46 : 0.24);
+            [r, g, b] = p.validated ? [188, 166, 255] : [124, 183, 232];
+          }
+        } else {
+          // Only validated insights enter Solution Space
+          if (!p.validated) continue;
+          const ru = (p.u - 0.5) * 2; // 0..1 inside Diamond 2
+          x = xC + (xR - xC) * ru;
+          const env = diamondEnvelope(ru);
+          y = yC + p.protoTrack * env * amp + (snap ? 0 : Math.cos(t * 2.2 + p.phase) * 1.8);
+          alpha = rightOn ? 0.95 : (centerOn ? 0.78 : 0.56);
+          // Smooth spectrum shift from violet-gold to warm brass-ice
+          r = Math.round(223 - ru * 42);
+          g = Math.round(176 + ru * 14);
+          b = Math.round(122 + ru * 90);
+        }
+
+        if (alpha < 0.03) continue;
+
+        // Subtle pointer magnetic bend when hovering canvas
+        if (lxPtr.inside && !snap) {
+          const dx = lxPtr.x - x;
+          const dy = lxPtr.y - y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 82 && dist > 4) {
+            const pull = (1 - dist / 82) * 7;
+            x += (dx / dist) * pull;
+            y += (dy / dist) * pull;
+          }
+        }
+
+        // Tapered motion trail on validated signals
+        if (p.validated && !snap) {
+          const trailLen = (rightOn || leftOn) ? 18 : 12;
+          const tGrad = ctx.createLinearGradient(x - trailLen, y, x, y);
+          tGrad.addColorStop(0, `rgba(${r}, ${g}, ${b}, 0)`);
+          tGrad.addColorStop(1, `rgba(${r}, ${g}, ${b}, ${(alpha * 0.52).toFixed(3)})`);
+          ctx.strokeStyle = tGrad;
+          ctx.lineWidth = p.size * 0.8;
+          ctx.beginPath();
+          ctx.moveTo(x - trailLen, y);
+          ctx.lineTo(x, y);
+          ctx.stroke();
+        }
+
+        // Soft halo on validated signals
+        if (p.validated) {
+          ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${(alpha * 0.22).toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(x, y, p.size * 2.8, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${alpha.toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(x, y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // 7. Central Reframe Optical Aperture Gyroscope (3 counter-rotating rings)
+      ctx.save();
+      ctx.translate(xC, yC);
+      const gyroR = centerOn ? 25 : 19;
+
+      // Outer dashed ring
+      ctx.save();
+      ctx.rotate(snap ? 0 : t * (centerOn ? 0.55 : 0.2));
+      ctx.setLineDash([5, 6]);
+      ctx.strokeStyle = centerOn ? 'rgba(223, 176, 122, 0.85)' : 'rgba(223, 176, 122, 0.34)';
+      ctx.lineWidth = centerOn ? 1.5 : 1.0;
+      ctx.beginPath();
+      ctx.arc(0, 0, gyroR, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+
+      // Middle counter-rotating segmented ring
+      ctx.save();
+      ctx.rotate(snap ? 0 : -t * (centerOn ? 0.85 : 0.32));
+      ctx.setLineDash([12, 8]);
+      ctx.strokeStyle = centerOn ? 'rgba(180, 154, 248, 0.82)' : 'rgba(124, 183, 232, 0.32)';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.arc(0, 0, gyroR * 0.68, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+
+      // Core lens glow
+      const coreGlow = ctx.createRadialGradient(0, 0, 1, 0, 0, gyroR * 0.65);
+      coreGlow.addColorStop(0, centerOn ? 'rgba(240, 236, 228, 0.95)' : 'rgba(124, 183, 232, 0.85)');
+      coreGlow.addColorStop(0.35, centerOn ? 'rgba(223, 176, 122, 0.55)' : 'rgba(124, 183, 232, 0.25)');
+      coreGlow.addColorStop(1, 'rgba(6, 9, 16, 0)');
+      ctx.fillStyle = coreGlow;
+      ctx.beginPath();
+      ctx.arc(0, 0, gyroR * 0.65, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = centerOn ? '#f5ead6' : '#9ccaf0';
+      ctx.beginPath();
+      ctx.arc(0, 0, centerOn ? 4.2 : 3.4, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      // Intake & Ship terminal beacons
+      [[xL, yC, '#7cb7e8', leftOn], [xR, yC, '#dfb07a', rightOn]].forEach(([bx, by, col, active]) => {
+        ctx.fillStyle = active ? 'rgba(223, 176, 122, 0.22)' : 'rgba(124, 183, 232, 0.12)';
+        ctx.beginPath();
+        ctx.arc(bx, by, active ? 10 : 7, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = col;
+        ctx.beginPath();
+        ctx.arc(bx, by, active ? 3.8 : 3.0, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // 8. Shockwave ripples on stage switch / loop arrival
+      if (!snap && lxRipples.length) {
+        for (let k = lxRipples.length - 1; k >= 0; k--) {
+          const rp = lxRipples[k];
+          rp.r += (rp.maxR - rp.r) * 0.1 + 1.2;
+          rp.alpha *= 0.91;
+          if (rp.alpha < 0.01) {
+            lxRipples.splice(k, 1);
+            continue;
+          }
+          ctx.strokeStyle = `rgba(${rp.rgb[0]}, ${rp.rgb[1]}, ${rp.rgb[2]}, ${rp.alpha.toFixed(3)})`;
+          ctx.lineWidth = 1.3;
+          ctx.beginPath();
+          ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+      }
+    };
+
+    // Scroll-triggered one-shot portrait light sweep + visibility gating
+    if ('IntersectionObserver' in window) {
+      let swept = false;
+      new IntersectionObserver((entries) => {
+        lxInView = !!entries[0]?.isIntersecting;
+        if (lxInView && !swept) {
+          swept = true;
+          lxStart = performance.now();
+          if (lxSheen && hasGsap && !reducedMotion) {
+            window.gsap.fromTo(
+              lxSheen,
+              { xPercent: -115, opacity: 0.85 },
+              { xPercent: 120, opacity: 0, duration: 1.05, delay: 0.2, ease: 'power2.inOut' }
+            );
+          }
+          if (!reducedMotion) emitLxRipple(0.29, 0.48, [180, 154, 248]);
+        }
+      }, { threshold: 0.15 }).observe(loopxStage);
     }
 
-    // Continuous figure-eight Keep Looping orbital particle + synced tab progress
-    if (!reducedMotion && orbitPath && pulseDot && pulseHalo && typeof orbitPath.getTotalLength === 'function') {
-      const totalLen = orbitPath.getTotalLength();
+    resizeLx();
+    activateLx(0, false, false);
+
+    if (reducedMotion) {
+      drawLoopx(performance.now(), true);
+    } else {
       const tickLoopx = (now) => {
         if (lxInView) {
-          const u = ((now * 0.00011) % 1);
-          const pt = orbitPath.getPointAtLength(u * totalLen);
-          pulseDot.setAttribute('cx', pt.x.toFixed(1));
-          pulseDot.setAttribute('cy', pt.y.toFixed(1));
-          pulseHalo.setAttribute('cx', pt.x.toFixed(1));
-          pulseHalo.setAttribute('cy', pt.y.toFixed(1));
-
+          drawLoopx(now, false);
           if (!lxPaused) {
             const elapsed = now - lxStart;
             if (elapsed > LX_MS) {
-              activateLx(lxIdx + 1, true);
+              activateLx(lxIdx + 1, true, true);
             } else if (lxBars[lxIdx]) {
               const ratio = Math.min(1, Math.max(0.03, elapsed / LX_MS));
               lxBars[lxIdx].style.transform = `scaleX(${ratio.toFixed(4)})`;
@@ -678,8 +1084,6 @@
       };
       requestAnimationFrame(tickLoopx);
     }
-
-    activateLx(0, false);
   }
 
   /* ============================================================
